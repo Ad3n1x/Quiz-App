@@ -97,6 +97,7 @@ function App() {
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [isHost, setIsHost] = useState(false);
+  const [hostToken, setHostToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [notice, setNotice] = useState('');
@@ -180,12 +181,12 @@ function App() {
     );
     const timer = window.setTimeout(() => {
       api
-        .post('/api/rooms/' + room.id + '/advance', { host_name: name })
+        .post('/api/rooms/' + room.id + '/advance', { host_token: hostToken })
         .then(res => setRoom(res.data.room))
         .catch(e => setErrorMsg(errText(e)));
     }, remaining + 100);
     return () => window.clearTimeout(timer);
-  }, [room, isHost, name]);
+  }, [room, isHost, hostToken]);
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     setErrorMsg('');
@@ -216,6 +217,8 @@ function App() {
         questions: customQuestions,
       });
       const r = res.data.room as Room;
+      if (typeof res.data.host_token !== 'string' || !res.data.host_token) throw new Error('The host authorization key was not returned. Please try creating the room again.');
+      setHostToken(res.data.host_token);
       setRoom(r);
       setIsHost(true);
       setPlayerId('');
@@ -235,6 +238,7 @@ function App() {
       setRoom(r);
       setPlayerId(res.data.player.id);
       setIsHost(false);
+      setHostToken('');
       setView('room');
       await connectRoom(r);
       setNotice(
@@ -245,7 +249,7 @@ function App() {
     room &&
     run(async () => {
       const res = await api.post('/api/rooms/' + room.id + '/start', {
-        host_name: name,
+        host_token: hostToken,
       });
       setRoom(res.data.room);
     });
@@ -274,6 +278,7 @@ function App() {
     setRoom(null);
     setPlayerId('');
     setIsHost(false);
+    setHostToken('');
     setSelected(null);
     setErrorMsg('');
     setNotice('');
