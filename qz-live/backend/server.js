@@ -1,22 +1,50 @@
 import express from 'express';
 import cors from 'cors';
 import http from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { randomInt as cryptoRandomInt, randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { Server } from 'socket.io';
 
 const { Pool } = pg;
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, {
-  cors: { origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(x => x.trim()) : true, methods: ['GET', 'POST'] },
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
+  .split(',')
+  .map(value => value.trim())
+  .filter(Boolean);
+if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) {
+  throw new Error('FRONTEND_ORIGIN must contain the exact production frontend origin(s).');
+}
+const corsOptions = {
+  origin(origin, callback) {
+    // Non-browser clients may omit Origin; browser origins must be explicitly allowlisted.
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS.'));
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+  optionsSuccessStatus: 204,
+};
+const io = new Server(server, { cors: corsOptions });
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cache-Control', 'no-store');
+  next();
 });
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(x => x.trim()) : true }));
-app.use(express.json({ limit: '1mb' }));
+app.use(cors(corsOptions));
+app.use(express.json({ limit: '64kb', strict: true }));
 
+if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL is required in production; in-memory storage is development-only.');
+}
 const pool = process.env.DATABASE_URL ? new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
+  ssl: /localhost|127\\.0\\.0\\.1/.test(process.env.DATABASE_URL) ? false : { rejectUnauthorized: true },
+  max: 10,
+  connectionTimeoutMillis: 5000,
+  idleTimeoutMillis: 30000,
 }) : null;
 const memoryRooms = new Map();
 const subscriptions = new Map();
@@ -71,11 +99,15 @@ function roomResponse(room) {
   return { room: safeRoom };
 }
 function cleanName(value) { return typeof value === 'string' ? value.trim().slice(0, 24) : ''; }
-function codeFor() { return String(Math.floor(100000 + Math.random() * 900000)); }
+function codeFor() { return String(cryptoRandomInt(100000, 1000000)); }
 async function route(req, res) {
   try {
     const { method, path } = req;
-    if (method === 'GET' && path === '/api/_healthcheck') return res.json({ message: 'Success' });
+    if (method === 'GET' && path === '/api/_healthcheck') {
+      if (pool) await pool.query('SELECT 1');
+      if (process.env.NODE_ENV === 'production' && !pool) return fail(res, 503, 'Persistent storage is unavailable.');
+      return res.json({ status: 'ok', storage: pool ? 'postgres' : 'development-memory' });
+    }
     if (method === 'GET' && path === '/api/daily/questions') {
       const day = String(req.query.day || new Date().toISOString().slice(0, 10));
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day !== new Date().toISOString().slice(0, 10)) return fail(res, 400, 'The news challenge is available for today only.');
