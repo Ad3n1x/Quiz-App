@@ -96,6 +96,7 @@ function roomResponse(room) {
   const safeRoom = {
     ...publicRoom,
     questions: room.questions.map(({ answer, ...question }) => question),
+    players: room.players.map(({ player_token_hash, ...player }) => player),
   };
   return { room: safeRoom };
 }
@@ -215,10 +216,12 @@ async function route(req, res) {
       const room = (await allRooms()).find(r => r.code === code && r.status === 'lobby');
       if (!room) return fail(res, 404, 'That PIN is invalid or the game has already started.');
       if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return fail(res, 409, 'That name is already taken in this room.');
-      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, score: 0, joined_at: Date.now() };
+      const playerToken = randomBytes(32).toString('base64url');
+      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, player_token_hash: tokenHash(playerToken).toString('hex'), score: 0, joined_at: Date.now() };
       room.players.push(player);
       await saveRoom(room);
-      return res.json({ room: roomResponse(room).room, player });
+      const publicPlayer = roomResponse(room).room.players.find(p => p.id === player.id);
+      return res.json({ room: roomResponse(room).room, player: publicPlayer, player_token: playerToken });
     }
     const match = path.match(/^\/api\/rooms\/([^/]+)\/(start|answer|advance)$/);
     if (method === 'POST' && match) {
@@ -235,7 +238,7 @@ async function route(req, res) {
         const answer = Number(req.body?.answer);
         const player = room.players.find(p => p.id === playerId);
         const question = room.questions[room.current_index];
-        if (!player || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 400, 'Invalid player or answer.');
+        if (!player || !validHostToken({ host_token_hash: player.player_token_hash }, req.body?.player_token) || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 403, 'Player authorization failed or answer is invalid.');
         if (room.status !== 'question' || !question) return fail(res, 409, 'This question is not accepting answers.');
         if (Date.now() > room.question_started_at + question.seconds * 1000) return fail(res, 409, 'Time is up.');
         if (room.answers[playerId] !== undefined) return fail(res, 409, 'Your answer is already locked.');
