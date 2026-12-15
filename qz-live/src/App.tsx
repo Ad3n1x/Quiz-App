@@ -269,7 +269,7 @@ function App() {
     room &&
     run(async () => {
       const res = await api.post('/api/rooms/' + room.id + '/advance', {
-        host_name: name,
+        host_token: hostToken,
       });
       setRoom(res.data.room);
     });
