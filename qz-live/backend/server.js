@@ -46,6 +46,7 @@ const pool = process.env.DATABASE_URL ? new Pool({
   connectionTimeoutMillis: 5000,
   idleTimeoutMillis: 30000,
 }) : null;
+const ROOM_CREDENTIAL_TTL_MS = 24 * 60 * 60 * 1000;
 const memoryRooms = new Map();
 const memoryDailyScores = new Map();
 let dailyNewsCache = { day: '', fetchedAt: 0, questions: [], sources: [] };
@@ -92,8 +93,8 @@ io.use(async (socket, next) => {
     if (!roomId || !token) return next(new Error('Room authorization required.'));
     const room = await getRoom(roomId);
     if (!room) return next(new Error('Room not found.'));
-    const isHost = validHostToken(room, token);
-    const player = room.players.find(item => validHostToken({ host_token_hash: item.player_token_hash }, token));
+    const isHost = validHostToken(room, token, 'host_token_hash', 'host_token_expires_at');
+    const player = room.players.find(item => validHostToken(item, token, 'player_token_hash', 'player_token_expires_at'));
     if (!isHost && !player) return next(new Error('Room authorization failed.'));
     socket.data.roomId = roomId;
     socket.data.isHost = isHost;
@@ -112,12 +113,12 @@ function roomResponse(room) {
   if (!room) return { room: null };
   // Never send answer keys to clients while a game is in progress.
   // The server remains the sole authority that checks answers and awards points.
-  const { host_token_hash, answers, ...publicRoom } = room;
+  const { host_token_hash, host_token_expires_at, answers, ...publicRoom } = room;
   const safeRoom = {
     ...publicRoom,
     questions: room.questions.map(({ answer, ...question }) => question),
     players: room.players.map(player => {
-      const { player_token_hash, last_answer, ...publicPlayer } = player;
+      const { player_token_hash, player_token_expires_at, last_answer, ...publicPlayer } = player;
       return room.status === 'results' || room.status === 'finished'
         ? { ...publicPlayer, last_answer }
         : publicPlayer;
@@ -128,10 +129,12 @@ function roomResponse(room) {
 function cleanName(value) { return typeof value === 'string' ? value.trim().slice(0, 24) : ''; }
 function codeFor() { return String(cryptoRandomInt(100000, 1000000)); }
 function tokenHash(token) { return createHash('sha256').update(token).digest(); }
-function validHostToken(room, token) {
-  if (typeof token !== 'string' || !room.host_token_hash) return false;
+function validHostToken(record, token, hashField = 'host_token_hash', expiryField = 'host_token_expires_at') {
+  if (typeof token !== 'string' || !record[hashField]) return false;
+  const expiresAt = Number(record[expiryField] || 0);
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false;
   try {
-    const expected = Buffer.from(room.host_token_hash, 'hex');
+    const expected = Buffer.from(record[hashField], 'hex');
     const supplied = tokenHash(token);
     return expected.length === supplied.length && timingSafeEqual(expected, supplied);
   } catch { return false; }
@@ -230,7 +233,7 @@ async function route(req, res) {
       const existing = await allRooms();
       for (let attempt = 0; attempt < 10 && existing.some(r => r.code === code && r.status !== 'finished'); attempt++) code = codeFor();
       const hostToken = randomBytes(32).toString('base64url');
-      const room = { id: randomUUID(), code, host_name: host, host_token_hash: tokenHash(hostToken).toString('hex'), status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
+      const room = { id: randomUUID(), code, host_name: host, host_token_hash: tokenHash(hostToken).toString('hex'), host_token_expires_at: Date.now() + ROOM_CREDENTIAL_TTL_MS, status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
       await saveRoom(room);
       return res.json({ ...roomResponse(room), host_token: hostToken });
     }
@@ -242,7 +245,7 @@ async function route(req, res) {
       if (!room) return fail(res, 404, 'That PIN is invalid or the game has already started.');
       if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return fail(res, 409, 'That name is already taken in this room.');
       const playerToken = randomBytes(32).toString('base64url');
-      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, player_token_hash: tokenHash(playerToken).toString('hex'), score: 0, joined_at: Date.now() };
+      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, player_token_hash: tokenHash(playerToken).toString('hex'), player_token_expires_at: Date.now() + ROOM_CREDENTIAL_TTL_MS, score: 0, joined_at: Date.now() };
       room.players.push(player);
       await saveRoom(room);
       const publicPlayer = roomResponse(room).room.players.find(p => p.id === player.id);
@@ -254,7 +257,7 @@ async function route(req, res) {
       if (!room) return fail(res, 404, 'Room not found.');
       const action = match[2];
       if (action === 'start') {
-        if (!validHostToken(room, req.body?.host_token)) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
+        if (!validHostToken(room, req.body?.host_token, 'host_token_hash', 'host_token_expires_at')) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
         if (room.status !== 'lobby') return fail(res, 409, 'This game has already started.');
         if (!room.players.length) return fail(res, 400, 'At least one player must join first.');
         room.status = 'question'; room.current_index = 0; room.answers = {}; room.question_started_at = Date.now();
@@ -263,7 +266,7 @@ async function route(req, res) {
         const answer = Number(req.body?.answer);
         const player = room.players.find(p => p.id === playerId);
         const question = room.questions[room.current_index];
-        if (!player || !validHostToken({ host_token_hash: player.player_token_hash }, req.body?.player_token) || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 403, 'Player authorization failed or answer is invalid.');
+        if (!player || !validHostToken(player, req.body?.player_token, 'player_token_hash', 'player_token_expires_at') || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 403, 'Player authorization failed or answer is invalid.');
         if (room.status !== 'question' || !question) return fail(res, 409, 'This question is not accepting answers.');
         if (Date.now() > room.question_started_at + question.seconds * 1000) return fail(res, 409, 'Time is up.');
         if (room.answers[playerId] !== undefined) return fail(res, 409, 'Your answer is already locked.');
