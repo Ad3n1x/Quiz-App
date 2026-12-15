@@ -236,7 +236,7 @@ function App() {
       setIsHost(false);
       setHostToken('');
       setView('room');
-      await connectRoom(r);
+      await connectRoom(r, res.data.player_token);
       setNotice(
         'You’re in! Keep this screen open while the host runs the game.'
       );
