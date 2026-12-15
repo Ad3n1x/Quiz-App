@@ -727,7 +727,7 @@ function App() {
                 {current && room.status === 'results' && (
                   <div className="correct-reveal">
                     <span>Correct answer</span>
-                    <strong>{current.options[current.answer]}</strong>
+                    <strong>{current.options[room.last_question_correct ?? -1] || 'Answer unavailable'}</strong>
                     <small>{current.explanation}</small>
                   </div>
                 )}
