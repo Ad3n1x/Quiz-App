@@ -26,7 +26,7 @@ permissions:
 
 concurrency:
   group: qz-app-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -86,3 +86,6 @@ jobs:
           grep -q 'host_token_hash' server.js
           grep -q 'player_token_hash' server.js
           grep -q "req.body?.player_token" server.js
+          grep -q "io.use(async (socket, next)" server.js
+          grep -q "socket.join('room:' + roomId)" server.js
+          ! grep -q "path === '/api/subscriptions'" server.js
