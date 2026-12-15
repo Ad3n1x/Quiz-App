@@ -63,7 +63,6 @@ test('live room credentials protect host actions, player answers and public room
     assert.equal(publicRoom.status, 200);
     assert.equal('answer' in publicRoom.data.room.questions[0], false);
     assert.equal('answers' in publicRoom.data.room, false);
-    assert.equal('last_answer' in publicRoom.data.room.players[0] || false, false);
 
     const joined = await request('/api/rooms/join', { code: room.code, name: 'Player' });
     assert.equal(joined.status, 200);
@@ -71,6 +70,9 @@ test('live room credentials protect host actions, player answers and public room
     const playerToken = joined.data.player_token;
     assert.ok(playerToken);
     assert.equal('player_token_hash' in joined.data.player, false);
+    const roomWithPlayer = await request('/api/rooms/' + room.id);
+    assert.equal('last_answer' in roomWithPlayer.data.room.players[0], false);
+    assert.equal('player_token_hash' in roomWithPlayer.data.room.players[0], false);
 
     const invalidStart = await request('/api/rooms/' + room.id + '/start', { host_name: 'Host' });
     assert.equal(invalidStart.status, 403);
