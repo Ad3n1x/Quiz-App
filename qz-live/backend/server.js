@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import http from 'node:http';
-import { randomInt as cryptoRandomInt, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomInt as cryptoRandomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
 import { Server } from 'socket.io';
 
@@ -92,14 +92,24 @@ function roomResponse(room) {
   if (!room) return { room: null };
   // Never send answer keys to clients while a game is in progress.
   // The server remains the sole authority that checks answers and awards points.
+  const { host_token_hash, ...publicRoom } = room;
   const safeRoom = {
-    ...room,
+    ...publicRoom,
     questions: room.questions.map(({ answer, ...question }) => question),
   };
   return { room: safeRoom };
 }
 function cleanName(value) { return typeof value === 'string' ? value.trim().slice(0, 24) : ''; }
 function codeFor() { return String(cryptoRandomInt(100000, 1000000)); }
+function tokenHash(token) { return createHash('sha256').update(token).digest(); }
+function validHostToken(room, token) {
+  if (typeof token !== 'string' || !room.host_token_hash) return false;
+  try {
+    const expected = Buffer.from(room.host_token_hash, 'hex');
+    const supplied = tokenHash(token);
+    return expected.length === supplied.length && timingSafeEqual(expected, supplied);
+  } catch { return false; }
+}
 async function route(req, res) {
   try {
     const { method, path } = req;
@@ -193,9 +203,10 @@ async function route(req, res) {
       let code = codeFor();
       const existing = await allRooms();
       for (let attempt = 0; attempt < 10 && existing.some(r => r.code === code && r.status !== 'finished'); attempt++) code = codeFor();
-      const room = { id: randomUUID(), code, host_name: host, status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
+      const hostToken = randomBytes(32).toString('base64url');
+      const room = { id: randomUUID(), code, host_name: host, host_token_hash: tokenHash(hostToken).toString('hex'), status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
       await saveRoom(room);
-      return res.json(roomResponse(room));
+      return res.json({ ...roomResponse(room), host_token: hostToken });
     }
     if (method === 'POST' && path === '/api/rooms/join') {
       const code = String(req.body?.code || '').trim();
@@ -215,7 +226,7 @@ async function route(req, res) {
       if (!room) return fail(res, 404, 'Room not found.');
       const action = match[2];
       if (action === 'start') {
-        if (cleanName(req.body?.host_name) !== room.host_name) return fail(res, 403, 'Only the host can start this game.');
+        if (!validHostToken(room, req.body?.host_token)) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
         if (room.status !== 'lobby') return fail(res, 409, 'This game has already started.');
         if (!room.players.length) return fail(res, 400, 'At least one player must join first.');
         room.status = 'question'; room.current_index = 0; room.answers = {}; room.question_started_at = Date.now();
@@ -235,7 +246,7 @@ async function route(req, res) {
         room.answers[playerId] = answer;
         room.players = room.players.map(p => p.id === playerId ? { ...p, score: p.score + (correct ? (1000 + speedBonus) * multiplier : 0), last_answer: answer, answered: true } : p);
       } else {
-        if (cleanName(req.body?.host_name) !== room.host_name) return fail(res, 403, 'Only the host can advance the game.');
+        if (!validHostToken(room, req.body?.host_token)) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
         if (room.status === 'lobby' || room.status === 'finished') return fail(res, 409, 'The game cannot advance from this state.');
         if (room.status === 'question') {
           room.status = 'results';
