@@ -62,6 +62,8 @@ test('live room credentials protect host actions, player answers and public room
     const publicRoom = await request('/api/rooms/' + room.id);
     assert.equal(publicRoom.status, 200);
     assert.equal('answer' in publicRoom.data.room.questions[0], false);
+    assert.equal('answers' in publicRoom.data.room, false);
+    assert.equal('last_answer' in publicRoom.data.room.players[0] || false, false);
 
     const joined = await request('/api/rooms/join', { code: room.code, name: 'Player' });
     assert.equal(joined.status, 200);
