@@ -46,7 +46,7 @@ async function saveRoom(room) {
     );
   } else memoryRooms.set(room.id, room);
   const targets = [...(subscriptions.get(room.id) || [])];
-  if (targets.length) io.to(targets).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: room } });
+  if (targets.length) io.to(targets).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: roomResponse(room).room } });
 }
 async function getRoom(id) {
   if (pool) {
@@ -60,7 +60,16 @@ async function allRooms() {
   return [...memoryRooms.values()].slice(-500);
 }
 function fail(res, status, message) { return res.status(status).json({ error: message }); }
-function roomResponse(room) { return { room }; }
+function roomResponse(room) {
+  if (!room) return { room: null };
+  // Never send answer keys to clients while a game is in progress.
+  // The server remains the sole authority that checks answers and awards points.
+  const safeRoom = {
+    ...room,
+    questions: room.questions.map(({ answer, ...question }) => question),
+  };
+  return { room: safeRoom };
+}
 function cleanName(value) { return typeof value === 'string' ? value.trim().slice(0, 24) : ''; }
 function codeFor() { return String(Math.floor(100000 + Math.random() * 900000)); }
 async function route(req, res) {
@@ -180,7 +189,7 @@ async function route(req, res) {
       const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, score: 0, joined_at: Date.now() };
       room.players.push(player);
       await saveRoom(room);
-      return res.json({ room, player });
+      return res.json({ room: roomResponse(room).room, player });
     }
     const match = path.match(/^\/api\/rooms\/([^/]+)\/(start|answer|advance)$/);
     if (method === 'POST' && match) {
