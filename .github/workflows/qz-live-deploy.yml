@@ -70,3 +70,11 @@ jobs:
       - name: Check QZ Live backend syntax
         working-directory: qz-live/backend
         run: node --check server.js
+
+      - name: Verify multiplayer credential guards are present
+        working-directory: qz-live/backend
+        run: |
+          grep -q 'function validHostToken' server.js
+          grep -q 'host_token_hash' server.js
+          grep -q 'player_token_hash' server.js
+          grep -q "req.body?.player_token" server.js
