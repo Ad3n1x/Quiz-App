@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { randomInt } from 'node:crypto';
+import { io } from 'socket.io-client';
 
 test('live room credentials protect host actions, player answers and public room data', async () => {
   const port = randomInt(18000, 28000);
@@ -42,6 +43,21 @@ test('live room credentials protect host actions, player answers and public room
     assert.ok(hostToken);
     assert.equal('host_token_hash' in room, false);
     assert.equal('answer' in room.questions[0], false);
+
+    const rejectedSocket = io(base, { transports: ['websocket'], auth: { room_id: room.id, token: 'not-a-valid-room-token' }, reconnection: false, timeout: 2000 });
+    const rejected = await new Promise(resolve => {
+      rejectedSocket.once('connect', () => resolve(false));
+      rejectedSocket.once('connect_error', () => resolve(true));
+    });
+    rejectedSocket.disconnect();
+    assert.equal(rejected, true, 'unauthorized realtime clients must be rejected');
+
+    const hostSocket = io(base, { transports: ['websocket'], auth: { room_id: room.id, token: hostToken }, reconnection: false, timeout: 2000 });
+    await new Promise((resolve, reject) => {
+      hostSocket.once('connect', resolve);
+      hostSocket.once('connect_error', reject);
+    });
+    hostSocket.disconnect();
 
     const publicRoom = await request('/api/rooms/' + room.id);
     assert.equal(publicRoom.status, 200);
