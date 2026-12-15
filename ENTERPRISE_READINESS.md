@@ -10,10 +10,11 @@ This is an engineering roadmap, not a certification or a claim that the current 
 - [x] Remote PostgreSQL connections require certificate verification.
 - [x] Add baseline security headers, a bounded JSON body size and cryptographically generated room PINs.
 - [x] Disable unverified client-submitted daily scores until server-verifiable challenge attempts exist.
+- [x] Replace host-name-only start/advance checks with a 256-bit server-issued host token; store only its SHA-256 digest and compare digests in constant time. The token is returned only at room creation and excluded from room/realtime payloads.
 - [ ] Add automated regression tests proving no answer key appears in HTTP or realtime payloads.
 
 ## P0 — Integrity and security
-- [ ] Replace host-name-only authorization with unguessable, server-issued host credentials stored securely and rotated/revoked when appropriate.
+- [ ] Add host-token rotation/revocation and a safe host-recovery flow. Existing rooms created before this change have no host token; recreate those rooms.
 - [ ] Authenticate player answer submissions with server-issued player credentials; do not trust client-supplied player IDs alone.
 - [ ] Restore daily score submissions only after server-verifiable attempts exist: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent. Client score writes are deliberately disabled in the meantime.
 - [ ] Restrict HTTP, Socket.IO and subscription CORS to explicit production origins; remove permissive true defaults in production.
