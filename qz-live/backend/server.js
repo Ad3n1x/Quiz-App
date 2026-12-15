@@ -112,11 +112,16 @@ function roomResponse(room) {
   if (!room) return { room: null };
   // Never send answer keys to clients while a game is in progress.
   // The server remains the sole authority that checks answers and awards points.
-  const { host_token_hash, ...publicRoom } = room;
+  const { host_token_hash, answers, ...publicRoom } = room;
   const safeRoom = {
     ...publicRoom,
     questions: room.questions.map(({ answer, ...question }) => question),
-    players: room.players.map(({ player_token_hash, ...player }) => player),
+    players: room.players.map(player => {
+      const { player_token_hash, last_answer, ...publicPlayer } = player;
+      return room.status === 'results' || room.status === 'finished'
+        ? { ...publicPlayer, last_answer }
+        : publicPlayer;
+    }),
   };
   return { room: safeRoom };
 }
