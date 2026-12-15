@@ -19,7 +19,7 @@ This is an engineering roadmap, not a certification or a claim that the current 
 
 ## P0 — Integrity and security
 - [ ] Add host-token rotation/revocation and a safe host-recovery flow. Existing rooms created before this change have no host token; recreate those rooms.
-- [ ] Add token expiry and authenticated recovery/rejoin flows; tokens currently remain valid for the lifetime of the room and are held in the active client session.
+- [ ] Add host/player token rotation, revocation and authenticated recovery/rejoin flows. Credentials expire after 24 hours; tokens are held in the active client session, so losing one requires rejoining or recreating the room.
 - [ ] Add player-token rotation/revocation, reconnect recovery and expiry. A player who loses the in-memory token must rejoin; existing players in rooms created before this change cannot submit answers.
 - [ ] Restore daily score submissions only after server-verifiable attempts exist: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent. Client score writes are deliberately disabled in the meantime.
 - [ ] Restrict HTTP, Socket.IO and subscription CORS to explicit production origins; remove permissive true defaults in production.
