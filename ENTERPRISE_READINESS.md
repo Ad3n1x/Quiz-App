@@ -12,10 +12,14 @@ This is an engineering roadmap, not a certification or a claim that the current 
 - [x] Disable unverified client-submitted daily scores until server-verifiable challenge attempts exist.
 - [x] Replace host-name-only start/advance checks with a 256-bit server-issued host token; store only its SHA-256 digest and compare digests in constant time. The token is returned only at room creation and excluded from room/realtime payloads.
 - [x] Require a separate 256-bit player token for answer submissions; store only its digest and exclude it from room/realtime player objects. The token is returned only to the joining player.
+- [x] Authenticate Socket.IO handshakes using a valid host or player token, join only the authorized room channel, and remove the unauthenticated subscription registration/removal endpoints.
+- [x] Remove submitted-answer maps and per-player answer selections from public room/realtime payloads until results are revealed.
+- [x] Add backend integration tests covering host/player token separation, answer-key and live-answer privacy, and authorized/unauthorized socket handshakes.
 - [ ] Add automated regression tests proving no answer key appears in HTTP or realtime payloads.
 
 ## P0 — Integrity and security
 - [ ] Add host-token rotation/revocation and a safe host-recovery flow. Existing rooms created before this change have no host token; recreate those rooms.
+- [ ] Add token expiry and authenticated recovery/rejoin flows; tokens currently remain valid for the lifetime of the room and are held in the active client session.
 - [ ] Add player-token rotation/revocation, reconnect recovery and expiry. A player who loses the in-memory token must rejoin; existing players in rooms created before this change cannot submit answers.
 - [ ] Restore daily score submissions only after server-verifiable attempts exist: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent. Client score writes are deliberately disabled in the meantime.
 - [ ] Restrict HTTP, Socket.IO and subscription CORS to explicit production origins; remove permissive true defaults in production.
