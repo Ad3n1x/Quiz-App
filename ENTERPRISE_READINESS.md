@@ -1,0 +1,38 @@
+# QZ — Enterprise Readiness Programme
+
+This is an engineering roadmap, not a certification or a claim that the current product is enterprise-ready.
+
+## Completed in this branch
+- [x] Multiplayer room API responses now remove answer keys from question objects.
+- [x] Realtime room update events now use the same sanitized room representation.
+- [x] Room join responses now use the sanitized representation.
+- [ ] Add automated regression tests proving no answer key appears in HTTP or realtime payloads.
+
+## P0 — Integrity and security
+- [ ] Replace host-name-only authorization with unguessable, server-issued host credentials stored securely and rotated/revoked when appropriate.
+- [ ] Authenticate player answer submissions with server-issued player credentials; do not trust client-supplied player IDs alone.
+- [ ] Replace client-submitted daily scores with server-verifiable attempts: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent.
+- [ ] Restrict HTTP, Socket.IO and subscription CORS to explicit production origins; remove permissive true defaults in production.
+- [ ] Authorize every realtime subscription against a room/player credential; do not trust caller-supplied connection IDs.
+- [ ] Add shared rate limits for room creation/join, answer attempts, subscriptions and score submissions.
+- [ ] Validate room/question payloads, request sizes, state transitions and dates with a schema at every boundary.
+- [ ] Add audit metadata for privileged room actions without storing unnecessary personal data.
+
+## P1 — Learning quality and resilience
+- [ ] Keep the daily challenge category stable during feed outages; return a clear unavailable/retry state or a curated general-knowledge fallback, never unrelated subject questions.
+- [ ] Validate question count, answer index, unique options, duplicate questions, source URL and freshness before publishing a daily set.
+- [ ] Add curated, reviewed question banks with explanations and source/provenance metadata.
+- [ ] Implement the Adaptive Knowledge and Retention Engine: topic mastery, spaced retrieval, weak-area diagnosis, calibrated difficulty and progress over time.
+- [ ] Track learning outcomes (delayed retention and topic mastery), not only immediate scores.
+- [ ] Add fairness controls for ties, retries, duplicate identities and leaderboard abuse.
+
+## P2 — Platform operations
+- [ ] Require durable PostgreSQL storage in production; explicitly label in-memory mode as development-only.
+- [ ] Add database migrations, backups, restore drills and retention policies.
+- [ ] Add health/readiness checks, structured redacted logs, metrics, alerting and incident runbooks.
+- [ ] Add CI for lint/typecheck/unit/integration tests and deployment smoke tests.
+- [ ] Test keyboard, screen-reader, mobile, low-bandwidth and reduced-motion experiences.
+- [ ] Run load and concurrency tests for rooms, realtime subscriptions and leaderboard queries.
+
+## Release gate
+Do not claim enterprise readiness until P0 controls are deployed and independently verified, score integrity is server-enforced, the production persistence mode is confirmed, and P1/P2 evidence is recorded.
