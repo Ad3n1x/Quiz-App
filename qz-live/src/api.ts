@@ -24,11 +24,12 @@ type QZConnection = {
   disconnect: () => void;
 };
 export const ws = {
-  connect(): QZConnection {
+  connect(roomId: string, token: string): QZConnection {
     const socket: Socket = io(base || window.location.origin, {
       path: '/socket.io',
       transports: ['websocket', 'polling'],
       reconnection: true,
+      auth: { room_id: roomId, token },
     });
     let messageHandler: ((message: any) => void) | undefined;
     let errorHandler: ((error: unknown) => void) | undefined;

@@ -2,7 +2,7 @@ name: QZ App CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, enterprise-hardening-2026-12]
     paths:
       - "qz-live/**"
       - "*.html"
@@ -25,13 +25,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: qz-app-ci
-  cancel-in-progress: true
+  group: qz-app-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verify:
     name: Build and verify both QZ apps
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -63,6 +64,14 @@ jobs:
         working-directory: qz-live
         run: npm run build
 
+      - name: Verify responsive UI and accessibility styles
+        working-directory: qz-live
+        run: |
+          grep -q 'prefers-reduced-motion:reduce' src/index.css
+          grep -q 'focus-visible' src/index.css
+          grep -q 'max-width:620px' src/index.css
+          grep -q 'answer-option' src/index.css
+
       - name: Install QZ Live backend dependencies
         working-directory: qz-live/backend
         run: npm install
@@ -70,3 +79,18 @@ jobs:
       - name: Check QZ Live backend syntax
         working-directory: qz-live/backend
         run: node --check server.js
+
+      - name: Run QZ Live backend security integration tests
+        working-directory: qz-live/backend
+        run: npm test
+
+      - name: Verify multiplayer credential guards are present
+        working-directory: qz-live/backend
+        run: |
+          grep -q 'function validHostToken' server.js
+          grep -q 'host_token_hash' server.js
+          grep -q 'player_token_hash' server.js
+          grep -q "req.body?.player_token" server.js
+          grep -q "io.use(async (socket, next)" server.js
+          grep -q "socket.join('room:' + roomId)" server.js
+          ! grep -q "path === '/api/subscriptions'" server.js

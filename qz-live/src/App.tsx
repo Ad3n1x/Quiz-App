@@ -94,9 +94,11 @@ function App() {
   const [view, setView] = useState<'home' | 'host' | 'join' | 'room'>('home');
   const [room, setRoom] = useState<Room | null>(null);
   const [playerId, setPlayerId] = useState('');
+  const [playerToken, setPlayerToken] = useState('');
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [isHost, setIsHost] = useState(false);
+  const [hostToken, setHostToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [notice, setNotice] = useState('');
@@ -136,9 +138,9 @@ function App() {
   useEffect(() => {
     isHostRef.current = isHost;
   }, [isHost]);
-  const connectRoom = useCallback(async (r: Room) => {
+  const connectRoom = useCallback(async (r: Room, token: string) => {
     if (!connRef.current) {
-      const conn = ws.connect();
+      const conn = ws.connect(r.id, token);
       connRef.current = conn;
       conn.onMessage((msg: any) => {
         if (
@@ -156,13 +158,6 @@ function App() {
       );
       await conn.ready;
     }
-    const connection_id = connRef.current?.connectionId;
-    if (connection_id)
-      await api.post('/api/subscriptions', {
-        entity_type: 'room',
-        entity_id: r.id,
-        connection_id,
-      });
   }, []);
   useEffect(
     () => () => {
@@ -180,12 +175,12 @@ function App() {
     );
     const timer = window.setTimeout(() => {
       api
-        .post('/api/rooms/' + room.id + '/advance', { host_name: name })
+        .post('/api/rooms/' + room.id + '/advance', { host_token: hostToken })
         .then(res => setRoom(res.data.room))
         .catch(e => setErrorMsg(errText(e)));
     }, remaining + 100);
     return () => window.clearTimeout(timer);
-  }, [room, isHost, name]);
+  }, [room, isHost, hostToken]);
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     setErrorMsg('');
@@ -216,11 +211,13 @@ function App() {
         questions: customQuestions,
       });
       const r = res.data.room as Room;
+      if (typeof res.data.host_token !== 'string' || !res.data.host_token) throw new Error('The host authorization key was not returned. Please try creating the room again.');
+      setHostToken(res.data.host_token);
       setRoom(r);
       setIsHost(true);
       setPlayerId('');
       setView('room');
-      await connectRoom(r);
+      await connectRoom(r, res.data.host_token);
       setNotice('Room created. Share the PIN so everyone can join.');
     });
   const joinGame = () =>
@@ -233,10 +230,13 @@ function App() {
       });
       const r = res.data.room as Room;
       setRoom(r);
+      if (typeof res.data.player_token !== 'string' || !res.data.player_token) throw new Error('The player authorization key was not returned. Please rejoin the room.');
       setPlayerId(res.data.player.id);
+      setPlayerToken(res.data.player_token);
       setIsHost(false);
+      setHostToken('');
       setView('room');
-      await connectRoom(r);
+      await connectRoom(r, res.data.player_token);
       setNotice(
         'You’re in! Keep this screen open while the host runs the game.'
       );
@@ -245,7 +245,7 @@ function App() {
     room &&
     run(async () => {
       const res = await api.post('/api/rooms/' + room.id + '/start', {
-        host_name: name,
+        host_token: hostToken,
       });
       setRoom(res.data.room);
     });
@@ -257,6 +257,7 @@ function App() {
       setSelected(idx);
       const res = await api.post('/api/rooms/' + room.id + '/answer', {
         player_id: playerId,
+        player_token: playerToken,
         answer: idx,
       });
       setRoom(res.data.room);
@@ -265,7 +266,7 @@ function App() {
     room &&
     run(async () => {
       const res = await api.post('/api/rooms/' + room.id + '/advance', {
-        host_name: name,
+        host_token: hostToken,
       });
       setRoom(res.data.room);
     });
@@ -273,7 +274,9 @@ function App() {
     setView('home');
     setRoom(null);
     setPlayerId('');
+    setPlayerToken('');
     setIsHost(false);
+    setHostToken('');
     setSelected(null);
     setErrorMsg('');
     setNotice('');
@@ -727,7 +730,7 @@ function App() {
                 {current && room.status === 'results' && (
                   <div className="correct-reveal">
                     <span>Correct answer</span>
-                    <strong>{current.options[current.answer]}</strong>
+                    <strong>{current.options[room.last_question_correct ?? -1] || 'Answer unavailable'}</strong>
                     <small>{current.explanation}</small>
                   </div>
                 )}

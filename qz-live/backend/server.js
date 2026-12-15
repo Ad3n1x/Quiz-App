@@ -1,25 +1,53 @@
 import express from 'express';
 import cors from 'cors';
 import http from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomInt as cryptoRandomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
 import { Server } from 'socket.io';
 
 const { Pool } = pg;
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, {
-  cors: { origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(x => x.trim()) : true, methods: ['GET', 'POST'] },
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
+  .split(',')
+  .map(value => value.trim())
+  .filter(Boolean);
+if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) {
+  throw new Error('FRONTEND_ORIGIN must contain the exact production frontend origin(s).');
+}
+const corsOptions = {
+  origin(origin, callback) {
+    // Non-browser clients may omit Origin; browser origins must be explicitly allowlisted.
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS.'));
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+  optionsSuccessStatus: 204,
+};
+const io = new Server(server, { cors: corsOptions });
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cache-Control', 'no-store');
+  next();
 });
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN ? process.env.FRONTEND_ORIGIN.split(',').map(x => x.trim()) : true }));
-app.use(express.json({ limit: '1mb' }));
+app.use(cors(corsOptions));
+app.use(express.json({ limit: '64kb', strict: true }));
 
+if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL is required in production; in-memory storage is development-only.');
+}
 const pool = process.env.DATABASE_URL ? new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
+  ssl: (process.env.DATABASE_URL.includes('localhost') || process.env.DATABASE_URL.includes('127.0.0.1')) ? false : { rejectUnauthorized: true },
+  max: 10,
+  connectionTimeoutMillis: 5000,
+  idleTimeoutMillis: 30000,
 }) : null;
+const ROOM_CREDENTIAL_TTL_MS = 24 * 60 * 60 * 1000;
 const memoryRooms = new Map();
-const subscriptions = new Map();
 const memoryDailyScores = new Map();
 let dailyNewsCache = { day: '', fetchedAt: 0, questions: [], sources: [] };
 async function init() {
@@ -45,8 +73,7 @@ async function saveRoom(room) {
       [room.id, room.code, room.status, JSON.stringify(room), room.created_at]
     );
   } else memoryRooms.set(room.id, room);
-  const targets = [...(subscriptions.get(room.id) || [])];
-  if (targets.length) io.to(targets).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: room } });
+  io.to('room:' + room.id).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: roomResponse(room).room } });
 }
 async function getRoom(id) {
   if (pool) {
@@ -59,14 +86,67 @@ async function allRooms() {
   if (pool) return (await pool.query('SELECT data FROM qz_rooms ORDER BY created_at DESC LIMIT 500')).rows.map(r => r.data);
   return [...memoryRooms.values()].slice(-500);
 }
+io.use(async (socket, next) => {
+  try {
+    const roomId = typeof socket.handshake.auth?.room_id === 'string' ? socket.handshake.auth.room_id : '';
+    const token = typeof socket.handshake.auth?.token === 'string' ? socket.handshake.auth.token : '';
+    if (!roomId || !token) return next(new Error('Room authorization required.'));
+    const room = await getRoom(roomId);
+    if (!room) return next(new Error('Room not found.'));
+    const isHost = validHostToken(room, token, 'host_token_hash', 'host_token_expires_at');
+    const player = room.players.find(item => validHostToken(item, token, 'player_token_hash', 'player_token_expires_at'));
+    if (!isHost && !player) return next(new Error('Room authorization failed.'));
+    socket.data.roomId = roomId;
+    socket.data.isHost = isHost;
+    socket.data.playerId = player?.id || null;
+    return next();
+  } catch {
+    return next(new Error('Room authorization unavailable.'));
+  }
+});
+io.on('connection', socket => {
+  const roomId = socket.data.roomId;
+  socket.join('room:' + roomId);
+});
 function fail(res, status, message) { return res.status(status).json({ error: message }); }
-function roomResponse(room) { return { room }; }
+function roomResponse(room) {
+  if (!room) return { room: null };
+  // Never send answer keys to clients while a game is in progress.
+  // The server remains the sole authority that checks answers and awards points.
+  const { host_token_hash, host_token_expires_at, answers, ...publicRoom } = room;
+  const safeRoom = {
+    ...publicRoom,
+    questions: room.questions.map(({ answer, ...question }) => question),
+    players: room.players.map(player => {
+      const { player_token_hash, player_token_expires_at, last_answer, ...publicPlayer } = player;
+      return room.status === 'results' || room.status === 'finished'
+        ? { ...publicPlayer, last_answer }
+        : publicPlayer;
+    }),
+  };
+  return { room: safeRoom };
+}
 function cleanName(value) { return typeof value === 'string' ? value.trim().slice(0, 24) : ''; }
-function codeFor() { return String(Math.floor(100000 + Math.random() * 900000)); }
+function codeFor() { return String(cryptoRandomInt(100000, 1000000)); }
+function tokenHash(token) { return createHash('sha256').update(token).digest(); }
+function validHostToken(record, token, hashField = 'host_token_hash', expiryField = 'host_token_expires_at') {
+  if (typeof token !== 'string' || !record[hashField]) return false;
+  const expiresAt = Number(record[expiryField] || 0);
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false;
+  try {
+    const expected = Buffer.from(record[hashField], 'hex');
+    const supplied = tokenHash(token);
+    return expected.length === supplied.length && timingSafeEqual(expected, supplied);
+  } catch { return false; }
+}
 async function route(req, res) {
   try {
     const { method, path } = req;
-    if (method === 'GET' && path === '/api/_healthcheck') return res.json({ message: 'Success' });
+    if (method === 'GET' && path === '/api/_healthcheck') {
+      if (pool) await pool.query('SELECT 1');
+      if (process.env.NODE_ENV === 'production' && !pool) return fail(res, 503, 'Persistent storage is unavailable.');
+      return res.json({ status: 'ok', storage: pool ? 'postgres' : 'development-memory' });
+    }
     if (method === 'GET' && path === '/api/daily/questions') {
       const day = String(req.query.day || new Date().toISOString().slice(0, 10));
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day !== new Date().toISOString().slice(0, 10)) return fail(res, 400, 'The news challenge is available for today only.');
@@ -126,24 +206,10 @@ async function route(req, res) {
       return res.json({ day, entries });
     }
     if (method === 'POST' && path === '/api/daily/score') {
-      const day = String(req.body?.day || '');
-      const player_id = String(req.body?.player_id || '').trim().slice(0, 100);
-      const name = cleanName(req.body?.name).slice(0, 18);
-      const score = Number(req.body?.score);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day !== new Date().toISOString().slice(0,10)) return fail(res, 400, 'Scores can only be submitted for today’s challenge.');
-      if (!player_id || !name || !Number.isInteger(score) || score < 0 || score > 20) return fail(res, 400, 'Enter a leaderboard name and a score from 0 to 20.');
-      const updated_at = Date.now();
-      let best_score = score;
-      if (pool) {
-        const result = await pool.query('INSERT INTO qz_daily_scores(day, player_id, name, score, updated_at) VALUES($1,$2,$3,$4,$5) ON CONFLICT(day,player_id) DO UPDATE SET name=EXCLUDED.name, score=GREATEST(qz_daily_scores.score,EXCLUDED.score), updated_at=CASE WHEN EXCLUDED.score > qz_daily_scores.score THEN EXCLUDED.updated_at ELSE qz_daily_scores.updated_at END RETURNING score', [day,player_id,name,score,updated_at]);
-        best_score = Number(result.rows[0].score);
-      } else {
-        const key = day + ':' + player_id;
-        const prior = memoryDailyScores.get(key);
-        best_score = Math.max(prior?.score || 0, score);
-        memoryDailyScores.set(key, { day, player_id, name, score: best_score, updated_at: prior && prior.score >= score ? prior.updated_at : updated_at });
-      }
-      return res.json({ ok: true, best_score });
+      // Client-supplied scores are not proof of completed attempts.
+      // Keep leaderboard reads available, but disable writes until signed,
+      // server-verified challenge attempts are implemented.
+      return fail(res, 503, 'Leaderboard submissions are temporarily paused while score verification is upgraded.');
     }
     if (method === 'GET' && path.startsWith('/api/rooms/')) {
       const id = decodeURIComponent(path.slice('/api/rooms/'.length));
@@ -166,9 +232,10 @@ async function route(req, res) {
       let code = codeFor();
       const existing = await allRooms();
       for (let attempt = 0; attempt < 10 && existing.some(r => r.code === code && r.status !== 'finished'); attempt++) code = codeFor();
-      const room = { id: randomUUID(), code, host_name: host, status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
+      const hostToken = randomBytes(32).toString('base64url');
+      const room = { id: randomUUID(), code, host_name: host, host_token_hash: tokenHash(hostToken).toString('hex'), host_token_expires_at: Date.now() + ROOM_CREDENTIAL_TTL_MS, status: 'lobby', current_index: 0, questions, players: [], answers: {}, question_started_at: 0, created_at: Date.now() };
       await saveRoom(room);
-      return res.json(roomResponse(room));
+      return res.json({ ...roomResponse(room), host_token: hostToken });
     }
     if (method === 'POST' && path === '/api/rooms/join') {
       const code = String(req.body?.code || '').trim();
@@ -177,10 +244,12 @@ async function route(req, res) {
       const room = (await allRooms()).find(r => r.code === code && r.status === 'lobby');
       if (!room) return fail(res, 404, 'That PIN is invalid or the game has already started.');
       if (room.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return fail(res, 409, 'That name is already taken in this room.');
-      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, score: 0, joined_at: Date.now() };
+      const playerToken = randomBytes(32).toString('base64url');
+      const player = { id: 'p_' + randomUUID().replaceAll('-', '').slice(0, 12), room_id: room.id, name, player_token_hash: tokenHash(playerToken).toString('hex'), player_token_expires_at: Date.now() + ROOM_CREDENTIAL_TTL_MS, score: 0, joined_at: Date.now() };
       room.players.push(player);
       await saveRoom(room);
-      return res.json({ room, player });
+      const publicPlayer = roomResponse(room).room.players.find(p => p.id === player.id);
+      return res.json({ room: roomResponse(room).room, player: publicPlayer, player_token: playerToken });
     }
     const match = path.match(/^\/api\/rooms\/([^/]+)\/(start|answer|advance)$/);
     if (method === 'POST' && match) {
@@ -188,7 +257,7 @@ async function route(req, res) {
       if (!room) return fail(res, 404, 'Room not found.');
       const action = match[2];
       if (action === 'start') {
-        if (cleanName(req.body?.host_name) !== room.host_name) return fail(res, 403, 'Only the host can start this game.');
+        if (!validHostToken(room, req.body?.host_token, 'host_token_hash', 'host_token_expires_at')) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
         if (room.status !== 'lobby') return fail(res, 409, 'This game has already started.');
         if (!room.players.length) return fail(res, 400, 'At least one player must join first.');
         room.status = 'question'; room.current_index = 0; room.answers = {}; room.question_started_at = Date.now();
@@ -197,7 +266,7 @@ async function route(req, res) {
         const answer = Number(req.body?.answer);
         const player = room.players.find(p => p.id === playerId);
         const question = room.questions[room.current_index];
-        if (!player || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 400, 'Invalid player or answer.');
+        if (!player || !validHostToken(player, req.body?.player_token, 'player_token_hash', 'player_token_expires_at') || !Number.isInteger(answer) || answer < 0 || answer > 3) return fail(res, 403, 'Player authorization failed or answer is invalid.');
         if (room.status !== 'question' || !question) return fail(res, 409, 'This question is not accepting answers.');
         if (Date.now() > room.question_started_at + question.seconds * 1000) return fail(res, 409, 'Time is up.');
         if (room.answers[playerId] !== undefined) return fail(res, 409, 'Your answer is already locked.');
@@ -208,7 +277,7 @@ async function route(req, res) {
         room.answers[playerId] = answer;
         room.players = room.players.map(p => p.id === playerId ? { ...p, score: p.score + (correct ? (1000 + speedBonus) * multiplier : 0), last_answer: answer, answered: true } : p);
       } else {
-        if (cleanName(req.body?.host_name) !== room.host_name) return fail(res, 403, 'Only the host can advance the game.');
+        if (!validHostToken(room, req.body?.host_token)) return fail(res, 403, 'Host authorization failed. Recreate the room if the host key was lost.');
         if (room.status === 'lobby' || room.status === 'finished') return fail(res, 409, 'The game cannot advance from this state.');
         if (room.status === 'question') {
           room.status = 'results';
@@ -223,20 +292,6 @@ async function route(req, res) {
       await saveRoom(room);
       return res.json(roomResponse(room));
     }
-    if (method === 'POST' && path === '/api/subscriptions') {
-      const { entity_type, entity_id, connection_id } = req.body || {};
-      if (!entity_type || !entity_id || !connection_id) return fail(res, 400, 'entity_type, entity_id and connection_id are required.');
-      if (entity_type === 'room') {
-        if (!subscriptions.has(entity_id)) subscriptions.set(entity_id, new Set());
-        subscriptions.get(entity_id).add(connection_id);
-      }
-      return res.json({ ok: true });
-    }
-    if (method === 'POST' && path === '/api/subscriptions/remove') {
-      const { entity_id, connection_id } = req.body || {};
-      subscriptions.get(entity_id)?.delete(connection_id);
-      return res.json({ ok: true });
-    }
     return fail(res, 404, 'Route not found.');
   } catch (error) {
     console.error(error);
@@ -244,11 +299,6 @@ async function route(req, res) {
   }
 }
 app.use(route);
-io.on('connection', socket => {
-  socket.on('disconnect', () => {
-    for (const ids of subscriptions.values()) ids.delete(socket.id);
-  });
-});
 const port = Number(process.env.PORT || 10000);
 init().then(() => server.listen(port, '0.0.0.0', () => console.log('QZ API listening on ' + port))).catch(error => {
   console.error('Database initialization failed', error);
