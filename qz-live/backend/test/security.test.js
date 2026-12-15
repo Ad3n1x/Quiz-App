@@ -42,6 +42,7 @@ test('live room credentials protect host actions, player answers and public room
     const hostToken = created.data.host_token;
     assert.ok(hostToken);
     assert.equal('host_token_hash' in room, false);
+    assert.equal('host_token_expires_at' in room, false);
     assert.equal('answer' in room.questions[0], false);
 
     const rejectedSocket = io(base, { transports: ['websocket'], auth: { room_id: room.id, token: 'not-a-valid-room-token' }, reconnection: false, timeout: 2000 });
@@ -70,9 +71,11 @@ test('live room credentials protect host actions, player answers and public room
     const playerToken = joined.data.player_token;
     assert.ok(playerToken);
     assert.equal('player_token_hash' in joined.data.player, false);
+    assert.equal('player_token_expires_at' in joined.data.player, false);
     const roomWithPlayer = await request('/api/rooms/' + room.id);
     assert.equal('last_answer' in roomWithPlayer.data.room.players[0], false);
     assert.equal('player_token_hash' in roomWithPlayer.data.room.players[0], false);
+    assert.equal('player_token_expires_at' in roomWithPlayer.data.room.players[0], false);
 
     const invalidStart = await request('/api/rooms/' + room.id + '/start', { host_name: 'Host' });
     assert.equal(invalidStart.status, 403);
