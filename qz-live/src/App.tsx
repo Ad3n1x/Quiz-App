@@ -138,9 +138,9 @@ function App() {
   useEffect(() => {
     isHostRef.current = isHost;
   }, [isHost]);
-  const connectRoom = useCallback(async (r: Room) => {
+  const connectRoom = useCallback(async (r: Room, token: string) => {
     if (!connRef.current) {
-      const conn = ws.connect();
+      const conn = ws.connect(r.id, token);
       connRef.current = conn;
       conn.onMessage((msg: any) => {
         if (
@@ -158,13 +158,6 @@ function App() {
       );
       await conn.ready;
     }
-    const connection_id = connRef.current?.connectionId;
-    if (connection_id)
-      await api.post('/api/subscriptions', {
-        entity_type: 'room',
-        entity_id: r.id,
-        connection_id,
-      });
   }, []);
   useEffect(
     () => () => {
@@ -224,7 +217,7 @@ function App() {
       setIsHost(true);
       setPlayerId('');
       setView('room');
-      await connectRoom(r);
+      await connectRoom(r, res.data.host_token);
       setNotice('Room created. Share the PIN so everyone can join.');
     });
   const joinGame = () =>
