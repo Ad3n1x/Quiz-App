@@ -63,6 +63,14 @@ jobs:
         working-directory: qz-live
         run: npm run build
 
+      - name: Verify responsive UI and accessibility styles
+        working-directory: qz-live
+        run: |
+          grep -q 'prefers-reduced-motion:reduce' src/index.css
+          grep -q 'focus-visible' src/index.css
+          grep -q 'max-width:620px' src/index.css
+          grep -q 'answer-option' src/index.css
+
       - name: Install QZ Live backend dependencies
         working-directory: qz-live/backend
         run: npm install
