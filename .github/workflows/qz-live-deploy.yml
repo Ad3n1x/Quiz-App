@@ -2,7 +2,7 @@ name: QZ App CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, enterprise-hardening-2026-12]
     paths:
       - "qz-live/**"
       - "*.html"
