@@ -6,12 +6,16 @@ This is an engineering roadmap, not a certification or a claim that the current 
 - [x] Multiplayer room API responses now remove answer keys from question objects.
 - [x] Realtime room update events now use the same sanitized room representation.
 - [x] Room join responses now use the sanitized representation.
+- [x] Production startup now fails closed without explicit frontend origins and persistent PostgreSQL storage.
+- [x] Remote PostgreSQL connections require certificate verification.
+- [x] Add baseline security headers, a bounded JSON body size and cryptographically generated room PINs.
+- [x] Disable unverified client-submitted daily scores until server-verifiable challenge attempts exist.
 - [ ] Add automated regression tests proving no answer key appears in HTTP or realtime payloads.
 
 ## P0 — Integrity and security
 - [ ] Replace host-name-only authorization with unguessable, server-issued host credentials stored securely and rotated/revoked when appropriate.
 - [ ] Authenticate player answer submissions with server-issued player credentials; do not trust client-supplied player IDs alone.
-- [ ] Replace client-submitted daily scores with server-verifiable attempts: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent.
+- [ ] Restore daily score submissions only after server-verifiable attempts exist: issue a challenge/attempt token, record answer events and timing server-side, calculate score on the server, and make submissions idempotent. Client score writes are deliberately disabled in the meantime.
 - [ ] Restrict HTTP, Socket.IO and subscription CORS to explicit production origins; remove permissive true defaults in production.
 - [ ] Authorize every realtime subscription against a room/player credential; do not trust caller-supplied connection IDs.
 - [ ] Add shared rate limits for room creation/join, answer attempts, subscriptions and score submissions.
