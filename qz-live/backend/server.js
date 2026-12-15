@@ -167,24 +167,10 @@ async function route(req, res) {
       return res.json({ day, entries });
     }
     if (method === 'POST' && path === '/api/daily/score') {
-      const day = String(req.body?.day || '');
-      const player_id = String(req.body?.player_id || '').trim().slice(0, 100);
-      const name = cleanName(req.body?.name).slice(0, 18);
-      const score = Number(req.body?.score);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day !== new Date().toISOString().slice(0,10)) return fail(res, 400, 'Scores can only be submitted for today’s challenge.');
-      if (!player_id || !name || !Number.isInteger(score) || score < 0 || score > 20) return fail(res, 400, 'Enter a leaderboard name and a score from 0 to 20.');
-      const updated_at = Date.now();
-      let best_score = score;
-      if (pool) {
-        const result = await pool.query('INSERT INTO qz_daily_scores(day, player_id, name, score, updated_at) VALUES($1,$2,$3,$4,$5) ON CONFLICT(day,player_id) DO UPDATE SET name=EXCLUDED.name, score=GREATEST(qz_daily_scores.score,EXCLUDED.score), updated_at=CASE WHEN EXCLUDED.score > qz_daily_scores.score THEN EXCLUDED.updated_at ELSE qz_daily_scores.updated_at END RETURNING score', [day,player_id,name,score,updated_at]);
-        best_score = Number(result.rows[0].score);
-      } else {
-        const key = day + ':' + player_id;
-        const prior = memoryDailyScores.get(key);
-        best_score = Math.max(prior?.score || 0, score);
-        memoryDailyScores.set(key, { day, player_id, name, score: best_score, updated_at: prior && prior.score >= score ? prior.updated_at : updated_at });
-      }
-      return res.json({ ok: true, best_score });
+      // Client-supplied scores are not proof of completed attempts.
+      // Keep leaderboard reads available, but disable writes until signed,
+      // server-verified challenge attempts are implemented.
+      return fail(res, 503, 'Leaderboard submissions are temporarily paused while score verification is upgraded.');
     }
     if (method === 'GET' && path.startsWith('/api/rooms/')) {
       const id = decodeURIComponent(path.slice('/api/rooms/'.length));
