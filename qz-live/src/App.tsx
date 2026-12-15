@@ -94,6 +94,7 @@ function App() {
   const [view, setView] = useState<'home' | 'host' | 'join' | 'room'>('home');
   const [room, setRoom] = useState<Room | null>(null);
   const [playerId, setPlayerId] = useState('');
+  const [playerToken, setPlayerToken] = useState('');
   const [name, setName] = useState('');
   const [pin, setPin] = useState('');
   const [isHost, setIsHost] = useState(false);
@@ -236,7 +237,9 @@ function App() {
       });
       const r = res.data.room as Room;
       setRoom(r);
+      if (typeof res.data.player_token !== 'string' || !res.data.player_token) throw new Error('The player authorization key was not returned. Please rejoin the room.');
       setPlayerId(res.data.player.id);
+      setPlayerToken(res.data.player_token);
       setIsHost(false);
       setHostToken('');
       setView('room');
@@ -261,6 +264,7 @@ function App() {
       setSelected(idx);
       const res = await api.post('/api/rooms/' + room.id + '/answer', {
         player_id: playerId,
+        player_token: playerToken,
         answer: idx,
       });
       setRoom(res.data.room);
@@ -277,6 +281,7 @@ function App() {
     setView('home');
     setRoom(null);
     setPlayerId('');
+    setPlayerToken('');
     setIsHost(false);
     setHostToken('');
     setSelected(null);
