@@ -47,7 +47,6 @@ const pool = process.env.DATABASE_URL ? new Pool({
   idleTimeoutMillis: 30000,
 }) : null;
 const memoryRooms = new Map();
-const subscriptions = new Map();
 const memoryDailyScores = new Map();
 let dailyNewsCache = { day: '', fetchedAt: 0, questions: [], sources: [] };
 async function init() {
@@ -73,8 +72,7 @@ async function saveRoom(room) {
       [room.id, room.code, room.status, JSON.stringify(room), room.created_at]
     );
   } else memoryRooms.set(room.id, room);
-  const targets = [...(subscriptions.get(room.id) || [])];
-  if (targets.length) io.to(targets).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: roomResponse(room).room } });
+  io.to('room:' + room.id).emit('entity.update', { v: 1, type: 'entity.update', payload: { entity_type: 'room', entity_id: room.id, data: roomResponse(room).room } });
 }
 async function getRoom(id) {
   if (pool) {
@@ -87,6 +85,28 @@ async function allRooms() {
   if (pool) return (await pool.query('SELECT data FROM qz_rooms ORDER BY created_at DESC LIMIT 500')).rows.map(r => r.data);
   return [...memoryRooms.values()].slice(-500);
 }
+io.use(async (socket, next) => {
+  try {
+    const roomId = typeof socket.handshake.auth?.room_id === 'string' ? socket.handshake.auth.room_id : '';
+    const token = typeof socket.handshake.auth?.token === 'string' ? socket.handshake.auth.token : '';
+    if (!roomId || !token) return next(new Error('Room authorization required.'));
+    const room = await getRoom(roomId);
+    if (!room) return next(new Error('Room not found.'));
+    const isHost = validHostToken(room, token);
+    const player = room.players.find(item => validHostToken({ host_token_hash: item.player_token_hash }, token));
+    if (!isHost && !player) return next(new Error('Room authorization failed.'));
+    socket.data.roomId = roomId;
+    socket.data.isHost = isHost;
+    socket.data.playerId = player?.id || null;
+    return next();
+  } catch {
+    return next(new Error('Room authorization unavailable.'));
+  }
+});
+io.on('connection', socket => {
+  const roomId = socket.data.roomId;
+  socket.join('room:' + roomId);
+});
 function fail(res, status, message) { return res.status(status).json({ error: message }); }
 function roomResponse(room) {
   if (!room) return { room: null };
@@ -264,20 +284,6 @@ async function route(req, res) {
       await saveRoom(room);
       return res.json(roomResponse(room));
     }
-    if (method === 'POST' && path === '/api/subscriptions') {
-      const { entity_type, entity_id, connection_id } = req.body || {};
-      if (!entity_type || !entity_id || !connection_id) return fail(res, 400, 'entity_type, entity_id and connection_id are required.');
-      if (entity_type === 'room') {
-        if (!subscriptions.has(entity_id)) subscriptions.set(entity_id, new Set());
-        subscriptions.get(entity_id).add(connection_id);
-      }
-      return res.json({ ok: true });
-    }
-    if (method === 'POST' && path === '/api/subscriptions/remove') {
-      const { entity_id, connection_id } = req.body || {};
-      subscriptions.get(entity_id)?.delete(connection_id);
-      return res.json({ ok: true });
-    }
     return fail(res, 404, 'Route not found.');
   } catch (error) {
     console.error(error);
@@ -285,11 +291,6 @@ async function route(req, res) {
   }
 }
 app.use(route);
-io.on('connection', socket => {
-  socket.on('disconnect', () => {
-    for (const ids of subscriptions.values()) ids.delete(socket.id);
-  });
-});
 const port = Number(process.env.PORT || 10000);
 init().then(() => server.listen(port, '0.0.0.0', () => console.log('QZ API listening on ' + port))).catch(error => {
   console.error('Database initialization failed', error);
