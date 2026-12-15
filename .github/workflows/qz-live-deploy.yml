@@ -79,6 +79,10 @@ jobs:
         working-directory: qz-live/backend
         run: node --check server.js
 
+      - name: Run QZ Live backend security integration tests
+        working-directory: qz-live/backend
+        run: npm test
+
       - name: Verify multiplayer credential guards are present
         working-directory: qz-live/backend
         run: |
