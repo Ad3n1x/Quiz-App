@@ -238,6 +238,22 @@
                 '<div class="qz-bar-track lg"><span style="width:' + progressPct + '%"></span></div>' +
                 '<p class="qz-muted-note" style="margin-top:10px;font-size:.8rem">Draft auto-saves on this device as you type.</p>' +
               '</div>' +
+              '<div class="qz-card qz-panel-pad" style="border-color:var(--accent)">' +
+                '<span class="qz-eyebrow"><span class="qz-dot"></span> LIVE INTERNET IMPORT</span>' +
+                '<h3 style="margin:6px 0 8px;font-size:1.08rem">🌐 Pull Questions From the Web</h3>' +
+                '<p class="qz-muted" style="margin:0 0 12px;font-size:.84rem">Type any topic on Earth to auto-generate verified questions from Wikipedia, NASA, REST Countries &amp; Open Library.</p>' +
+                '<div style="display:grid;gap:8px">' +
+                  '<input id="stWebTopic" class="qz-input" placeholder="e.g. Black Holes, Nigeria, AI, World Capitals...">' +
+                  '<button type="button" class="qz-btn primary sm wide" id="stWebImportBtn">🌐 Generate &amp; Add 5 Web Questions</button>' +
+                  '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
+                    '<button type="button" class="qz-web-topic-btn" style="font-size:.74rem;padding:5px 9px" data-st-web="countries">🌍 250 Countries</button>' +
+                    '<button type="button" class="qz-web-topic-btn" style="font-size:.74rem;padding:5px 9px" data-st-web="space">🚀 NASA Space</button>' +
+                    '<button type="button" class="qz-web-topic-btn" style="font-size:.74rem;padding:5px 9px" data-st-web="history">📜 On This Day</button>' +
+                    '<button type="button" class="qz-web-topic-btn" style="font-size:.74rem;padding:5px 9px" data-st-web="books">📚 Books</button>' +
+                  '</div>' +
+                  '<div id="stWebStatus" class="qz-muted-note" style="font-size:.8rem"></div>' +
+                '</div>' +
+              '</div>' +
               '<div class="qz-card qz-panel-pad">' +
                 '<h3 style="margin:0 0 10px;font-size:1rem">Quick Starter Templates</h3>' +
                 '<div style="display:grid;gap:8px">' + templatesHtml + '</div>' +
@@ -428,6 +444,69 @@
           QZ.toast('Loaded template: ' + tpl.name, 'success');
           render();
         });
+      });
+
+      // Live Internet Question Importer in Studio
+      async function importFromWeb(modeOrTopic) {
+        syncInputsToState();
+        const statusEl = mainEl.querySelector('#stWebStatus');
+        const QZInternet = global.QZInternet;
+        if (!QZInternet) return;
+        statusEl.textContent = 'Fetching fresh verified questions from the internet…';
+        let generated = [];
+        let suggestedTitle = state.title;
+        try {
+          if (modeOrTopic === 'countries') {
+            const list = await QZInternet.fetchAllCountries().catch(function () { return QZInternet.CORE_COUNTRIES; });
+            generated = QZInternet.generateCountriesQuiz(list, 5);
+            suggestedTitle = suggestedTitle || 'World Countries, Capitals & Flags';
+          } else if (modeOrTopic === 'space') {
+            const [nasa, apod] = await Promise.allSettled([QZInternet.fetchNasaLibrary('James Webb Space Telescope', 8), QZInternet.fetchNasaApodBatch(4)]);
+            const arts = [].concat(apod.status === 'fulfilled' ? apod.value : [], nasa.status === 'fulfilled' ? nasa.value : [], QZInternet.ENCYCLOPEDIA_VAULT.space);
+            generated = QZInternet.synthesizeQuizFromArticles(arts, 'NASA Space', 5, 'physics');
+            suggestedTitle = suggestedTitle || 'NASA Space & Astronomy Quiz';
+          } else if (modeOrTopic === 'history') {
+            const otd = await QZInternet.getOnThisDayBundle(new Date());
+            generated = QZInternet.synthesizeQuizFromArticles(otd.events, 'Today in History', 5, 'general');
+            suggestedTitle = suggestedTitle || ('Today in History · ' + otd.dayLabel);
+          } else if (modeOrTopic === 'books') {
+            generated = QZInternet.generateBooksQuiz(QZInternet.CORE_BOOKS, 5);
+            suggestedTitle = suggestedTitle || 'Famous Books & Literature Quiz';
+          } else {
+            const res = await QZInternet.searchInternetEverything(modeOrTopic, { limit: 10 });
+            generated = QZInternet.synthesizeQuizFromArticles(res.articles, modeOrTopic, 5, 'general');
+            suggestedTitle = suggestedTitle || (modeOrTopic + ' Web Quiz');
+          }
+        } catch (e) {
+          generated = QZInternet.synthesizeQuizFromArticles(QZInternet.ENCYCLOPEDIA_VAULT.general, 'General Knowledge', 5, 'general');
+        }
+        if (!generated.length) {
+          statusEl.textContent = 'No questions found — try another topic!';
+          return;
+        }
+        // Replace blank starter questions first, then append
+        const nonBlank = state.questions.filter(function (q) { return q.question.trim() || q.options.some(function (o) { return o.trim(); }); });
+        const added = generated.map(function (gq) {
+          return {
+            question: gq.q,
+            options: gq.a.slice(0, 4),
+            correctIndex: gq.correct,
+            explanation: (gq.why || '') + (gq.source && gq.source.url ? (' [Source: ' + gq.source.url + ']') : '')
+          };
+        });
+        state.questions = nonBlank.concat(added);
+        if (!state.title.trim()) state.title = suggestedTitle;
+        saveDraft(state);
+        QZ.toast('🌐 Added ' + added.length + ' verified internet questions!', 'success');
+        render();
+      }
+      mainEl.querySelector('#stWebImportBtn').addEventListener('click', function () {
+        const inp = mainEl.querySelector('#stWebTopic');
+        const topic = (inp && inp.value.trim()) || 'Science & World Knowledge';
+        importFromWeb(topic);
+      });
+      mainEl.querySelectorAll('[data-st-web]').forEach(function (btn) {
+        btn.addEventListener('click', function () { importFromWeb(btn.getAttribute('data-st-web')); });
       });
 
       // Export / Import / Clear

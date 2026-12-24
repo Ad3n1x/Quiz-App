@@ -1,0 +1,4191 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T15:50:23.249Z",
+  "sources": [
+    "Wikipedia",
+    "Wikipedia On This Day",
+    "Open Trivia DB (22 categories)",
+    "NASA APOD & Image Library",
+    "REST Countries",
+    "Open Library"
+  ],
+  "onThisDay": {
+    "events": [
+      {
+        "id": "hv-1",
+        "kind": "event",
+        "year": 1969,
+        "title": "1969 · Apollo 11 Moon Landing",
+        "summary": "NASA’s Apollo 11 mission landed the first humans—Neil Armstrong and Buzz Aldrin—on the Sea of Tranquility while Michael Collins orbited above.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/Apollo_11",
+        "tag": "Space · 1969"
+      },
+      {
+        "id": "hv-2",
+        "kind": "event",
+        "year": 1989,
+        "title": "1989 · Proposal of the World Wide Web",
+        "summary": "Tim Berners-Lee submitted \"Information Management: A Proposal\" at CERN, outlining the hypertext system that became the World Wide Web.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+        "tag": "Tech · 1989"
+      },
+      {
+        "id": "hv-3",
+        "kind": "event",
+        "year": 1953,
+        "title": "1953 · DNA Double Helix Structure Published",
+        "summary": "James Watson and Francis Crick published the double-helix structure of DNA in Nature, drawing crucial X-ray diffraction data from Rosalind Franklin.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+        "tag": "Science · 1953"
+      },
+      {
+        "id": "hv-4",
+        "kind": "event",
+        "year": 1859,
+        "title": "1859 · Darwin Publishes On the Origin of Species",
+        "summary": "Charles Darwin published his groundbreaking scientific work presenting evolution by natural selection.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+        "tag": "Biology · 1859"
+      },
+      {
+        "id": "hv-5",
+        "kind": "event",
+        "year": 1914,
+        "title": "1914 · Panama Canal Opens",
+        "summary": "The Panama Canal officially opened, linking the Atlantic and Pacific Oceans across the Isthmus of Panama.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+        "tag": "Engineering · 1914"
+      },
+      {
+        "id": "hv-6",
+        "kind": "event",
+        "year": 1957,
+        "title": "1957 · Launch of Sputnik 1",
+        "summary": "The Soviet Union launched Sputnik 1, the first artificial Earth satellite, ushering in the Space Age.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/Sputnik_1",
+        "tag": "Space · 1957"
+      },
+      {
+        "id": "hv-7",
+        "kind": "event",
+        "year": 1440,
+        "title": "c. 1440 · Gutenberg’s Movable-Type Press",
+        "summary": "Johannes Gutenberg developed movable-type printing in Europe, accelerating global literacy, science, and the Renaissance.",
+        "image": "",
+        "source": "Wikipedia · History Vault",
+        "url": "https://en.wikipedia.org/wiki/Printing_press",
+        "tag": "Innovation · 1440"
+      },
+      {
+        "id": "hv-8",
+        "kind": "event",
+        "year": 1945,
+        "title": "1945 · United Nations Founded",
+        "summary": "The United Nations officially came into existence with 51 founding nations committed to international peace and cooperation.",
+        "image": "",
+        "source": "United Nations",
+        "url": "https://en.wikipedia.org/wiki/United_Nations",
+        "tag": "World · 1945"
+      }
+    ],
+    "births": [
+      {
+        "id": "hb-1",
+        "kind": "birth",
+        "year": 1879,
+        "title": "Albert Einstein (1879)",
+        "summary": "Theoretical physicist who developed the special and general theories of relativity and won the 1921 Nobel Prize in Physics.",
+        "image": "",
+        "source": "Nobel / Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+        "tag": "Physics"
+      },
+      {
+        "id": "hb-2",
+        "kind": "birth",
+        "year": 1815,
+        "title": "Ada Lovelace (1815)",
+        "summary": "Mathematician and writer recognized as the first computer programmer for her work on Charles Babbage’s Analytical Engine.",
+        "image": "",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+        "tag": "Computing"
+      },
+      {
+        "id": "hb-3",
+        "kind": "birth",
+        "year": 1934,
+        "title": "Wole Soyinka (1934)",
+        "summary": "Nigerian playwright, poet, and essayist who became the first African laureate of the Nobel Prize in Literature in 1986.",
+        "image": "",
+        "source": "Nobel / Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wole_Soyinka",
+        "tag": "Literature"
+      },
+      {
+        "id": "hb-4",
+        "kind": "birth",
+        "year": 1867,
+        "title": "Marie Curie (1867)",
+        "summary": "Pioneer of radioactivity and the first person to win Nobel Prizes in two different sciences—Physics (1903) and Chemistry (1911).",
+        "image": "",
+        "source": "Nobel / Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+        "tag": "Science"
+      }
+    ],
+    "holidays": [
+      {
+        "id": "hh-1",
+        "kind": "holiday",
+        "title": "International Science & Learning",
+        "summary": "Explore how scholars, astronauts, and inventors expand human knowledge every single day across Wikipedia and NASA.",
+        "image": "",
+        "source": "QZ Knowledge",
+        "url": "https://en.wikipedia.org/wiki/Outline_of_science",
+        "tag": "Knowledge"
+      }
+    ],
+    "dayLabel": "December 24",
+    "mode": "verified-vault"
+  },
+  "countriesCount": 20,
+  "countries": [
+    {
+      "name": "Nigeria",
+      "capital": "Abuja",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "population": 223804632,
+      "currencies": "Nigerian naira (₦)",
+      "languages": "English",
+      "flag": "🇳🇬",
+      "area": 923768,
+      "wiki": "https://en.wikipedia.org/wiki/Nigeria"
+    },
+    {
+      "name": "Egypt",
+      "capital": "Cairo",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "population": 112716598,
+      "currencies": "Egyptian pound (E£)",
+      "languages": "Arabic",
+      "flag": "🇪🇬",
+      "area": 1002450,
+      "wiki": "https://en.wikipedia.org/wiki/Egypt"
+    },
+    {
+      "name": "South Africa",
+      "capital": "Pretoria",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "population": 60414495,
+      "currencies": "South African rand (R)",
+      "languages": "Zulu, Xhosa, English + 9 more",
+      "flag": "🇿🇦",
+      "area": 1221037,
+      "wiki": "https://en.wikipedia.org/wiki/South_Africa"
+    },
+    {
+      "name": "Kenya",
+      "capital": "Nairobi",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "population": 55100586,
+      "currencies": "Kenyan shilling (KSh)",
+      "languages": "Swahili, English",
+      "flag": "🇰🇪",
+      "area": 580367,
+      "wiki": "https://en.wikipedia.org/wiki/Kenya"
+    },
+    {
+      "name": "Ghana",
+      "capital": "Accra",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "population": 34121985,
+      "currencies": "Ghanaian cedi (₵)",
+      "languages": "English",
+      "flag": "🇬🇭",
+      "area": 238533,
+      "wiki": "https://en.wikipedia.org/wiki/Ghana"
+    },
+    {
+      "name": "Ethiopia",
+      "capital": "Addis Ababa",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "population": 126527060,
+      "currencies": "Ethiopian birr (Br)",
+      "languages": "Amharic",
+      "flag": "🇪🇹",
+      "area": 1104300,
+      "wiki": "https://en.wikipedia.org/wiki/Ethiopia"
+    },
+    {
+      "name": "Morocco",
+      "capital": "Rabat",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "population": 37840044,
+      "currencies": "Moroccan dirham",
+      "languages": "Arabic, Tamazight",
+      "flag": "🇲🇦",
+      "area": 446550,
+      "wiki": "https://en.wikipedia.org/wiki/Morocco"
+    },
+    {
+      "name": "Rwanda",
+      "capital": "Kigali",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "population": 14294683,
+      "currencies": "Rwandan franc (FRw)",
+      "languages": "Kinyarwanda, English, French",
+      "flag": "🇷🇼",
+      "area": 26338,
+      "wiki": "https://en.wikipedia.org/wiki/Rwanda"
+    },
+    {
+      "name": "Japan",
+      "capital": "Tokyo",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "population": 123294513,
+      "currencies": "Japanese yen (¥)",
+      "languages": "Japanese",
+      "flag": "🇯🇵",
+      "area": 377930,
+      "wiki": "https://en.wikipedia.org/wiki/Japan"
+    },
+    {
+      "name": "Brazil",
+      "capital": "Brasília",
+      "region": "Americas",
+      "subregion": "South America",
+      "population": 216422446,
+      "currencies": "Brazilian real (R$)",
+      "languages": "Portuguese",
+      "flag": "🇧🇷",
+      "area": 8515767,
+      "wiki": "https://en.wikipedia.org/wiki/Brazil"
+    },
+    {
+      "name": "Canada",
+      "capital": "Ottawa",
+      "region": "Americas",
+      "subregion": "North America",
+      "population": 38781291,
+      "currencies": "Canadian dollar ($)",
+      "languages": "English, French",
+      "flag": "🇨🇦",
+      "area": 9984670,
+      "wiki": "https://en.wikipedia.org/wiki/Canada"
+    },
+    {
+      "name": "Germany",
+      "capital": "Berlin",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "population": 83294633,
+      "currencies": "Euro (€)",
+      "languages": "German",
+      "flag": "🇩🇪",
+      "area": 357114,
+      "wiki": "https://en.wikipedia.org/wiki/Germany"
+    },
+    {
+      "name": "France",
+      "capital": "Paris",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "population": 64756584,
+      "currencies": "Euro (€)",
+      "languages": "French",
+      "flag": "🇫🇷",
+      "area": 551695,
+      "wiki": "https://en.wikipedia.org/wiki/France"
+    },
+    {
+      "name": "India",
+      "capital": "New Delhi",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "population": 1428627663,
+      "currencies": "Indian rupee (₹)",
+      "languages": "Hindi, English + 21 official",
+      "flag": "🇮🇳",
+      "area": 3287263,
+      "wiki": "https://en.wikipedia.org/wiki/India"
+    },
+    {
+      "name": "Australia",
+      "capital": "Canberra",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "population": 26439111,
+      "currencies": "Australian dollar ($)",
+      "languages": "English",
+      "flag": "🇦🇺",
+      "area": 7692024,
+      "wiki": "https://en.wikipedia.org/wiki/Australia"
+    },
+    {
+      "name": "Argentina",
+      "capital": "Buenos Aires",
+      "region": "Americas",
+      "subregion": "South America",
+      "population": 45773884,
+      "currencies": "Argentine peso ($)",
+      "languages": "Spanish",
+      "flag": "🇦🇷",
+      "area": 2780400,
+      "wiki": "https://en.wikipedia.org/wiki/Argentina"
+    },
+    {
+      "name": "Norway",
+      "capital": "Oslo",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "population": 5474360,
+      "currencies": "Norwegian krone (kr)",
+      "languages": "Norwegian, Sami",
+      "flag": "🇳🇴",
+      "area": 323802,
+      "wiki": "https://en.wikipedia.org/wiki/Norway"
+    },
+    {
+      "name": "South Korea",
+      "capital": "Seoul",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "population": 51784059,
+      "currencies": "South Korean won (₩)",
+      "languages": "Korean",
+      "flag": "🇰🇷",
+      "area": 100210,
+      "wiki": "https://en.wikipedia.org/wiki/South_Korea"
+    },
+    {
+      "name": "New Zealand",
+      "capital": "Wellington",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "population": 5228100,
+      "currencies": "New Zealand dollar ($)",
+      "languages": "English, Māori",
+      "flag": "🇳🇿",
+      "area": 268838,
+      "wiki": "https://en.wikipedia.org/wiki/New_Zealand"
+    },
+    {
+      "name": "Mexico",
+      "capital": "Mexico City",
+      "region": "Americas",
+      "subregion": "North America",
+      "population": 128455567,
+      "currencies": "Mexican peso ($)",
+      "languages": "Spanish",
+      "flag": "🇲🇽",
+      "area": 1964375,
+      "wiki": "https://en.wikipedia.org/wiki/Mexico"
+    }
+  ],
+  "sections": {
+    "math": {
+      "section": "math",
+      "name": "Mathematics",
+      "icon": "∑",
+      "color": "#d4ff3f",
+      "blurb": "Live encyclopedia articles, formulas, number theory breakthroughs & verified math trivia from across the web.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.113Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-ma-2",
+          "title": "The Pythagorean Theorem",
+          "summary": "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c². It underpins trigonometry, navigation, physics, and computer graphics.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pythagorean_theorem",
+          "tag": "Geometry"
+        },
+        {
+          "id": "enc-ma-6",
+          "title": "Gödel’s Incompleteness Theorems",
+          "summary": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
+          "tag": "Logic"
+        },
+        {
+          "id": "enc-ma-8",
+          "title": "Infinity & Cantor’s Uncountability",
+          "summary": "Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, strictly larger than all natural numbers.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument",
+          "tag": "Set Theory"
+        },
+        {
+          "id": "enc-ma-7",
+          "title": "Fractals & the Mandelbrot Set",
+          "summary": "Fractals are infinitely complex geometric patterns that exhibit self-similarity across every scale, famously modeled by Benoit Mandelbrot using simple iterative complex equations.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mandelbrot_set",
+          "tag": "Chaos & Geometry"
+        },
+        {
+          "id": "enc-ma-4",
+          "title": "The Fibonacci Sequence",
+          "summary": "Each number in the Fibonacci sequence is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…). The ratio between consecutive terms converges to the Golden Ratio φ ≈ 1.618.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+          "tag": "Patterns"
+        },
+        {
+          "id": "enc-ma-5",
+          "title": "Pi (π)",
+          "summary": "Pi is the ratio of a circle’s circumference to its diameter, approximately 3.14159. It is an irrational and transcendental number with infinite, non-repeating decimal digits.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pi",
+          "tag": "Geometry"
+        },
+        {
+          "id": "enc-ma-1",
+          "title": "Prime Numbers",
+          "summary": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. The Fundamental Theorem of Arithmetic states that every integer greater than 1 is uniquely a product of primes.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prime_number",
+          "tag": "Number Theory"
+        },
+        {
+          "id": "enc-ma-3",
+          "title": "Euler’s Identity",
+          "summary": "Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Euler%27s_identity",
+          "tag": "Analysis"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-35qc17",
+          "q": "Which topic matches this real Wikipedia summary: \"A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\"?",
+          "a": [
+            "Infinity & Cantor’s Uncountability",
+            "Gödel’s Incompleteness Theorems",
+            "Euler’s Identity",
+            "Prime Numbers"
+          ],
+          "correct": 3,
+          "why": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. The Fundamental Theorem of Arithmetic states that every integer greater than 1 is uniquely a product of primes.",
+          "hint": "Topic: Number Theory",
+          "subject": "math",
+          "topic": "Number Theory",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Prime Numbers",
+            "url": "https://en.wikipedia.org/wiki/Prime_number"
+          }
+        },
+        {
+          "id": "syn-1ucad0l",
+          "q": "Fill in the missing term from Wikipedia: \"Each number in _____ is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…).\"",
+          "a": [
+            "Pi (π)",
+            "The Fibonacci Sequence",
+            "Infinity & Cantor’s Uncountability",
+            "The Pythagorean Theorem"
+          ],
+          "correct": 1,
+          "why": "Each number in the Fibonacci sequence is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…). The ratio between consecutive terms converges to the Golden Ratio φ ≈ 1.618.",
+          "hint": "Topic: Patterns",
+          "subject": "math",
+          "topic": "Patterns",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Fibonacci Sequence",
+            "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+          }
+        },
+        {
+          "id": "syn-12jdlng",
+          "q": "Which topic matches this real Wikipedia summary: \"Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, stri\"?",
+          "a": [
+            "Infinity & Cantor’s Uncountability",
+            "Pi (π)",
+            "The Pythagorean Theorem",
+            "Fractals & the Mandelbrot Set"
+          ],
+          "correct": 0,
+          "why": "Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, strictly larger than all natural numbers.",
+          "hint": "Topic: Set Theory",
+          "subject": "math",
+          "topic": "Set Theory",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Infinity & Cantor’s Uncountability",
+            "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument"
+          }
+        },
+        {
+          "id": "syn-1fesghi",
+          "q": "Which topic matches this real Wikipedia summary: \"Fractals are infinitely complex geometric patterns that exhibit self-similarity across every scale, famously modeled by Benoit Mandelbrot using simple iterative complex equations.\"?",
+          "a": [
+            "Euler’s Identity",
+            "Fractals & the Mandelbrot Set",
+            "Gödel’s Incompleteness Theorems",
+            "The Pythagorean Theorem"
+          ],
+          "correct": 1,
+          "why": "Fractals are infinitely complex geometric patterns that exhibit self-similarity across every scale, famously modeled by Benoit Mandelbrot using simple iterative complex equations.",
+          "hint": "Topic: Chaos & Geometry",
+          "subject": "math",
+          "topic": "Chaos & Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Fractals & the Mandelbrot Set",
+            "url": "https://en.wikipedia.org/wiki/Mandelbrot_set"
+          }
+        },
+        {
+          "id": "syn-1t0b2ic",
+          "q": "Which topic matches this real Wikipedia summary: \"In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c².\"?",
+          "a": [
+            "The Pythagorean Theorem",
+            "The Fibonacci Sequence",
+            "Infinity & Cantor’s Uncountability",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 0,
+          "why": "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c². It underpins trigonometry, navigation, physics, and computer graphics.",
+          "hint": "Topic: Geometry",
+          "subject": "math",
+          "topic": "Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Pythagorean Theorem",
+            "url": "https://en.wikipedia.org/wiki/Pythagorean_theorem"
+          }
+        },
+        {
+          "id": "syn-uzmcad",
+          "q": "Which topic matches this real Wikipedia summary: \"Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.\"?",
+          "a": [
+            "Prime Numbers",
+            "Fractals & the Mandelbrot Set",
+            "Pi (π)",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 3,
+          "why": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "hint": "Topic: Logic",
+          "subject": "math",
+          "topic": "Logic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Gödel’s Incompleteness Theorems",
+            "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems"
+          }
+        },
+        {
+          "id": "syn-drrti2",
+          "q": "Which topic matches this real Wikipedia summary: \"Pi is the ratio of a circle’s circumference to its diameter, approximately 3.\"?",
+          "a": [
+            "Prime Numbers",
+            "The Pythagorean Theorem",
+            "The Fibonacci Sequence",
+            "Pi (π)"
+          ],
+          "correct": 3,
+          "why": "Pi is the ratio of a circle’s circumference to its diameter, approximately 3.14159. It is an irrational and transcendental number with infinite, non-repeating decimal digits.",
+          "hint": "Topic: Geometry",
+          "subject": "math",
+          "topic": "Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Pi (π)",
+            "url": "https://en.wikipedia.org/wiki/Pi"
+          }
+        },
+        {
+          "id": "syn-6dn01r",
+          "q": "Which topic matches this real Wikipedia summary: \"Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.\"?",
+          "a": [
+            "Pi (π)",
+            "The Pythagorean Theorem",
+            "Fractals & the Mandelbrot Set",
+            "Euler’s Identity"
+          ],
+          "correct": 3,
+          "why": "Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.",
+          "hint": "Topic: Analysis",
+          "subject": "math",
+          "topic": "Analysis",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Euler’s Identity",
+            "url": "https://en.wikipedia.org/wiki/Euler%27s_identity"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-35qc17",
+          "q": "Which topic matches this real Wikipedia summary: \"A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\"?",
+          "a": [
+            "Infinity & Cantor’s Uncountability",
+            "Gödel’s Incompleteness Theorems",
+            "Euler’s Identity",
+            "Prime Numbers"
+          ],
+          "correct": 3,
+          "why": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. The Fundamental Theorem of Arithmetic states that every integer greater than 1 is uniquely a product of primes.",
+          "hint": "Topic: Number Theory",
+          "subject": "math",
+          "topic": "Number Theory",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Prime Numbers",
+            "url": "https://en.wikipedia.org/wiki/Prime_number"
+          }
+        },
+        {
+          "id": "syn-1ucad0l",
+          "q": "Fill in the missing term from Wikipedia: \"Each number in _____ is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…).\"",
+          "a": [
+            "Pi (π)",
+            "The Fibonacci Sequence",
+            "Infinity & Cantor’s Uncountability",
+            "The Pythagorean Theorem"
+          ],
+          "correct": 1,
+          "why": "Each number in the Fibonacci sequence is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…). The ratio between consecutive terms converges to the Golden Ratio φ ≈ 1.618.",
+          "hint": "Topic: Patterns",
+          "subject": "math",
+          "topic": "Patterns",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Fibonacci Sequence",
+            "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+          }
+        },
+        {
+          "id": "syn-12jdlng",
+          "q": "Which topic matches this real Wikipedia summary: \"Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, stri\"?",
+          "a": [
+            "Infinity & Cantor’s Uncountability",
+            "Pi (π)",
+            "The Pythagorean Theorem",
+            "Fractals & the Mandelbrot Set"
+          ],
+          "correct": 0,
+          "why": "Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, strictly larger than all natural numbers.",
+          "hint": "Topic: Set Theory",
+          "subject": "math",
+          "topic": "Set Theory",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Infinity & Cantor’s Uncountability",
+            "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument"
+          }
+        },
+        {
+          "id": "syn-1fesghi",
+          "q": "Which topic matches this real Wikipedia summary: \"Fractals are infinitely complex geometric patterns that exhibit self-similarity across every scale, famously modeled by Benoit Mandelbrot using simple iterative complex equations.\"?",
+          "a": [
+            "Euler’s Identity",
+            "Fractals & the Mandelbrot Set",
+            "Gödel’s Incompleteness Theorems",
+            "The Pythagorean Theorem"
+          ],
+          "correct": 1,
+          "why": "Fractals are infinitely complex geometric patterns that exhibit self-similarity across every scale, famously modeled by Benoit Mandelbrot using simple iterative complex equations.",
+          "hint": "Topic: Chaos & Geometry",
+          "subject": "math",
+          "topic": "Chaos & Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Fractals & the Mandelbrot Set",
+            "url": "https://en.wikipedia.org/wiki/Mandelbrot_set"
+          }
+        },
+        {
+          "id": "syn-1t0b2ic",
+          "q": "Which topic matches this real Wikipedia summary: \"In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c².\"?",
+          "a": [
+            "The Pythagorean Theorem",
+            "The Fibonacci Sequence",
+            "Infinity & Cantor’s Uncountability",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 0,
+          "why": "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c². It underpins trigonometry, navigation, physics, and computer graphics.",
+          "hint": "Topic: Geometry",
+          "subject": "math",
+          "topic": "Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Pythagorean Theorem",
+            "url": "https://en.wikipedia.org/wiki/Pythagorean_theorem"
+          }
+        },
+        {
+          "id": "syn-uzmcad",
+          "q": "Which topic matches this real Wikipedia summary: \"Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.\"?",
+          "a": [
+            "Prime Numbers",
+            "Fractals & the Mandelbrot Set",
+            "Pi (π)",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 3,
+          "why": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "hint": "Topic: Logic",
+          "subject": "math",
+          "topic": "Logic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Gödel’s Incompleteness Theorems",
+            "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems"
+          }
+        },
+        {
+          "id": "syn-drrti2",
+          "q": "Which topic matches this real Wikipedia summary: \"Pi is the ratio of a circle’s circumference to its diameter, approximately 3.\"?",
+          "a": [
+            "Prime Numbers",
+            "The Pythagorean Theorem",
+            "The Fibonacci Sequence",
+            "Pi (π)"
+          ],
+          "correct": 3,
+          "why": "Pi is the ratio of a circle’s circumference to its diameter, approximately 3.14159. It is an irrational and transcendental number with infinite, non-repeating decimal digits.",
+          "hint": "Topic: Geometry",
+          "subject": "math",
+          "topic": "Geometry",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Pi (π)",
+            "url": "https://en.wikipedia.org/wiki/Pi"
+          }
+        },
+        {
+          "id": "syn-6dn01r",
+          "q": "Which topic matches this real Wikipedia summary: \"Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.\"?",
+          "a": [
+            "Pi (π)",
+            "The Pythagorean Theorem",
+            "Fractals & the Mandelbrot Set",
+            "Euler’s Identity"
+          ],
+          "correct": 3,
+          "why": "Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.",
+          "hint": "Topic: Analysis",
+          "subject": "math",
+          "topic": "Analysis",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Euler’s Identity",
+            "url": "https://en.wikipedia.org/wiki/Euler%27s_identity"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": ""
+      },
+      "books": []
+    },
+    "physics": {
+      "section": "physics",
+      "name": "Physics",
+      "icon": "⚛",
+      "color": "#38bdf8",
+      "blurb": "Live physics discoveries, quantum concepts, astrophysics & NASA space science from across the web.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.148Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-ph-8",
+          "title": "Double-Slit Experiment",
+          "summary": "Firing single electrons or photons through two slits produces an interference pattern, proving that quantum particles behave as both waves and particles until observed.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Double-slit_experiment",
+          "tag": "Quantum"
+        },
+        {
+          "id": "enc-ph-5",
+          "title": "Speed of Light in Vacuum",
+          "summary": "Light travels at exactly 299,792,458 metres per second in a vacuum—a universal cosmic speed limit denoted c that connects energy and mass via E = mc².",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+          "tag": "Light"
+        },
+        {
+          "id": "enc-ph-7",
+          "title": "Superconductivity",
+          "summary": "Below a critical temperature, certain materials exhibit exactly zero electrical resistance and expel magnetic fields completely, enabling MRI scanners and maglev trains.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Superconductivity",
+          "tag": "Modern Physics"
+        },
+        {
+          "id": "enc-ph-4",
+          "title": "Thermodynamics & Entropy",
+          "summary": "The Second Law of Thermodynamics states that the total entropy (disorder) of an isolated system always increases over time, defining the arrow of time and setting efficiency limits for every engine.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics",
+          "tag": "Heat & Energy"
+        },
+        {
+          "id": "enc-ph-2",
+          "title": "Quantum Entanglement",
+          "summary": "Two particles can share a quantum state so that measuring one instantly determines properties of the other across any distance—a phenomenon Einstein famously called \"spooky action at a distance\".",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Quantum_entanglement",
+          "tag": "Quantum"
+        },
+        {
+          "id": "enc-ph-3",
+          "title": "The Standard Model of Particle Physics",
+          "summary": "The Standard Model classifies all known elementary particles (quarks, leptons, and force-carrying bosons) and explains three of the four fundamental forces of nature: electromagnetism, weak, and strong interactions.",
+          "source": "CERN / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Standard_Model",
+          "tag": "Particles"
+        },
+        {
+          "id": "enc-ph-6",
+          "title": "Gravitational Waves",
+          "summary": "Ripples in spacetime caused by accelerating massive objects—such as colliding black holes—were predicted by Einstein in 1916 and first directly detected by LIGO in 2015.",
+          "source": "NASA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gravitational_wave",
+          "tag": "Astronomy"
+        },
+        {
+          "id": "enc-ph-1",
+          "title": "General Relativity",
+          "summary": "Albert Einstein’s 1915 theory describes gravity not as an invisible pulling force, but as the curvature of spacetime caused by mass and energy, predicting black holes and gravitational waves.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/General_relativity",
+          "tag": "Relativity"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-15okqoi",
+          "q": "Which topic matches this real Wikipedia summary: \"Light travels at exactly 299,792,458 metres per second in a vacuum—a universal cosmic speed limit denoted c that connects energy and mass via E = mc².\"?",
+          "a": [
+            "Thermodynamics & Entropy",
+            "Speed of Light in Vacuum",
+            "Double-Slit Experiment",
+            "The Standard Model of Particle Physics"
+          ],
+          "correct": 1,
+          "why": "Light travels at exactly 299,792,458 metres per second in a vacuum—a universal cosmic speed limit denoted c that connects energy and mass via E = mc².",
+          "hint": "Topic: Light",
+          "subject": "physics",
+          "topic": "Light",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Speed of Light in Vacuum",
+            "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+          }
+        },
+        {
+          "id": "syn-xmem1r",
+          "q": "Which topic matches this real Wikipedia summary: \"Albert Einstein’s 1915 theory describes gravity not as an invisible pulling force, but as the curvature of spacetime caused by mass and energy, predic\"?",
+          "a": [
+            "General Relativity",
+            "The Standard Model of Particle Physics",
+            "Quantum Entanglement",
+            "Gravitational Waves"
+          ],
+          "correct": 0,
+          "why": "Albert Einstein’s 1915 theory describes gravity not as an invisible pulling force, but as the curvature of spacetime caused by mass and energy, predicting black holes and gravitational waves.",
+          "hint": "Topic: Relativity",
+          "subject": "physics",
+          "topic": "Relativity",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "General Relativity",
+            "url": "https://en.wikipedia.org/wiki/General_relativity"
+          }
+        },
+        {
+          "id": "syn-1fw0kmt",
+          "q": "Which topic matches this real CERN / Wikipedia summary: \"The Standard Model classifies all known elementary particles (quarks, leptons, and force-carrying bosons) and explains three of the four fundamental f\"?",
+          "a": [
+            "Gravitational Waves",
+            "The Standard Model of Particle Physics",
+            "Speed of Light in Vacuum",
+            "Double-Slit Experiment"
+          ],
+          "correct": 1,
+          "why": "The Standard Model classifies all known elementary particles (quarks, leptons, and force-carrying bosons) and explains three of the four fundamental forces of nature: electromagnetism, weak, and strong interactions.",
+          "hint": "Topic: Particles",
+          "subject": "physics",
+          "topic": "Particles",
+          "difficulty": "medium",
+          "source": {
+            "label": "CERN / Wikipedia",
+            "title": "The Standard Model of Particle Physics",
+            "url": "https://en.wikipedia.org/wiki/Standard_Model"
+          }
+        },
+        {
+          "id": "syn-14r5hcb",
+          "q": "Which topic matches this real NASA / Wikipedia summary: \"Ripples in spacetime caused by accelerating massive objects—such as colliding black holes—were predicted by Einstein in 1916 and first directly detected by LIGO in 2015.\"?",
+          "a": [
+            "General Relativity",
+            "Speed of Light in Vacuum",
+            "The Standard Model of Particle Physics",
+            "Gravitational Waves"
+          ],
+          "correct": 3,
+          "why": "Ripples in spacetime caused by accelerating massive objects—such as colliding black holes—were predicted by Einstein in 1916 and first directly detected by LIGO in 2015.",
+          "hint": "Topic: Astronomy",
+          "subject": "physics",
+          "topic": "Astronomy",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA / Wikipedia",
+            "title": "Gravitational Waves",
+            "url": "https://en.wikipedia.org/wiki/Gravitational_wave"
+          }
+        },
+        {
+          "id": "syn-hodv20",
+          "q": "Which topic matches this real Wikipedia summary: \"Below a critical temperature, certain materials exhibit exactly zero electrical resistance and expel magnetic fields completely, enabling MRI scanners and maglev trains.\"?",
+          "a": [
+            "Superconductivity",
+            "Gravitational Waves",
+            "General Relativity",
+            "Double-Slit Experiment"
+          ],
+          "correct": 0,
+          "why": "Below a critical temperature, certain materials exhibit exactly zero electrical resistance and expel magnetic fields completely, enabling MRI scanners and maglev trains.",
+          "hint": "Topic: Modern Physics",
+          "subject": "physics",
+          "topic": "Modern Physics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Superconductivity",
+            "url": "https://en.wikipedia.org/wiki/Superconductivity"
+          }
+        },
+        {
+          "id": "syn-11hpyiu",
+          "q": "Which topic matches this real Wikipedia summary: \"The Second Law of Thermodynamics states that the total entropy (disorder) of an isolated system always increases over time, defining the arrow of time\"?",
+          "a": [
+            "The Standard Model of Particle Physics",
+            "Superconductivity",
+            "General Relativity",
+            "Thermodynamics & Entropy"
+          ],
+          "correct": 3,
+          "why": "The Second Law of Thermodynamics states that the total entropy (disorder) of an isolated system always increases over time, defining the arrow of time and setting efficiency limits for every engine.",
+          "hint": "Topic: Heat & Energy",
+          "subject": "physics",
+          "topic": "Heat & Energy",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Thermodynamics & Entropy",
+            "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics"
+          }
+        },
+        {
+          "id": "syn-1akhk8m",
+          "q": "Which topic matches this real Wikipedia summary: \"Two particles can share a quantum state so that measuring one instantly determines properties of the other across any distance—a phenomenon Einstein f\"?",
+          "a": [
+            "Quantum Entanglement",
+            "The Standard Model of Particle Physics",
+            "General Relativity",
+            "Double-Slit Experiment"
+          ],
+          "correct": 0,
+          "why": "Two particles can share a quantum state so that measuring one instantly determines properties of the other across any distance—a phenomenon Einstein famously called \"spooky action at a distance\".",
+          "hint": "Topic: Quantum",
+          "subject": "physics",
+          "topic": "Quantum",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Quantum Entanglement",
+            "url": "https://en.wikipedia.org/wiki/Quantum_entanglement"
+          }
+        },
+        {
+          "id": "syn-1rxifej",
+          "q": "Which topic matches this real Wikipedia summary: \"Firing single electrons or photons through two slits produces an interference pattern, proving that quantum particles behave as both waves and particles until observed.\"?",
+          "a": [
+            "The Standard Model of Particle Physics",
+            "Double-Slit Experiment",
+            "Quantum Entanglement",
+            "Superconductivity"
+          ],
+          "correct": 1,
+          "why": "Firing single electrons or photons through two slits produces an interference pattern, proving that quantum particles behave as both waves and particles until observed.",
+          "hint": "Topic: Quantum",
+          "subject": "physics",
+          "topic": "Quantum",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Double-Slit Experiment",
+            "url": "https://en.wikipedia.org/wiki/Double-slit_experiment"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-15okqoi",
+          "q": "Which topic matches this real Wikipedia summary: \"Light travels at exactly 299,792,458 metres per second in a vacuum—a universal cosmic speed limit denoted c that connects energy and mass via E = mc².\"?",
+          "a": [
+            "Thermodynamics & Entropy",
+            "Speed of Light in Vacuum",
+            "Double-Slit Experiment",
+            "The Standard Model of Particle Physics"
+          ],
+          "correct": 1,
+          "why": "Light travels at exactly 299,792,458 metres per second in a vacuum—a universal cosmic speed limit denoted c that connects energy and mass via E = mc².",
+          "hint": "Topic: Light",
+          "subject": "physics",
+          "topic": "Light",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Speed of Light in Vacuum",
+            "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+          }
+        },
+        {
+          "id": "syn-xmem1r",
+          "q": "Which topic matches this real Wikipedia summary: \"Albert Einstein’s 1915 theory describes gravity not as an invisible pulling force, but as the curvature of spacetime caused by mass and energy, predic\"?",
+          "a": [
+            "General Relativity",
+            "The Standard Model of Particle Physics",
+            "Quantum Entanglement",
+            "Gravitational Waves"
+          ],
+          "correct": 0,
+          "why": "Albert Einstein’s 1915 theory describes gravity not as an invisible pulling force, but as the curvature of spacetime caused by mass and energy, predicting black holes and gravitational waves.",
+          "hint": "Topic: Relativity",
+          "subject": "physics",
+          "topic": "Relativity",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "General Relativity",
+            "url": "https://en.wikipedia.org/wiki/General_relativity"
+          }
+        },
+        {
+          "id": "syn-1fw0kmt",
+          "q": "Which topic matches this real CERN / Wikipedia summary: \"The Standard Model classifies all known elementary particles (quarks, leptons, and force-carrying bosons) and explains three of the four fundamental f\"?",
+          "a": [
+            "Gravitational Waves",
+            "The Standard Model of Particle Physics",
+            "Speed of Light in Vacuum",
+            "Double-Slit Experiment"
+          ],
+          "correct": 1,
+          "why": "The Standard Model classifies all known elementary particles (quarks, leptons, and force-carrying bosons) and explains three of the four fundamental forces of nature: electromagnetism, weak, and strong interactions.",
+          "hint": "Topic: Particles",
+          "subject": "physics",
+          "topic": "Particles",
+          "difficulty": "medium",
+          "source": {
+            "label": "CERN / Wikipedia",
+            "title": "The Standard Model of Particle Physics",
+            "url": "https://en.wikipedia.org/wiki/Standard_Model"
+          }
+        },
+        {
+          "id": "syn-14r5hcb",
+          "q": "Which topic matches this real NASA / Wikipedia summary: \"Ripples in spacetime caused by accelerating massive objects—such as colliding black holes—were predicted by Einstein in 1916 and first directly detected by LIGO in 2015.\"?",
+          "a": [
+            "General Relativity",
+            "Speed of Light in Vacuum",
+            "The Standard Model of Particle Physics",
+            "Gravitational Waves"
+          ],
+          "correct": 3,
+          "why": "Ripples in spacetime caused by accelerating massive objects—such as colliding black holes—were predicted by Einstein in 1916 and first directly detected by LIGO in 2015.",
+          "hint": "Topic: Astronomy",
+          "subject": "physics",
+          "topic": "Astronomy",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA / Wikipedia",
+            "title": "Gravitational Waves",
+            "url": "https://en.wikipedia.org/wiki/Gravitational_wave"
+          }
+        },
+        {
+          "id": "syn-hodv20",
+          "q": "Which topic matches this real Wikipedia summary: \"Below a critical temperature, certain materials exhibit exactly zero electrical resistance and expel magnetic fields completely, enabling MRI scanners and maglev trains.\"?",
+          "a": [
+            "Superconductivity",
+            "Gravitational Waves",
+            "General Relativity",
+            "Double-Slit Experiment"
+          ],
+          "correct": 0,
+          "why": "Below a critical temperature, certain materials exhibit exactly zero electrical resistance and expel magnetic fields completely, enabling MRI scanners and maglev trains.",
+          "hint": "Topic: Modern Physics",
+          "subject": "physics",
+          "topic": "Modern Physics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Superconductivity",
+            "url": "https://en.wikipedia.org/wiki/Superconductivity"
+          }
+        },
+        {
+          "id": "syn-11hpyiu",
+          "q": "Which topic matches this real Wikipedia summary: \"The Second Law of Thermodynamics states that the total entropy (disorder) of an isolated system always increases over time, defining the arrow of time\"?",
+          "a": [
+            "The Standard Model of Particle Physics",
+            "Superconductivity",
+            "General Relativity",
+            "Thermodynamics & Entropy"
+          ],
+          "correct": 3,
+          "why": "The Second Law of Thermodynamics states that the total entropy (disorder) of an isolated system always increases over time, defining the arrow of time and setting efficiency limits for every engine.",
+          "hint": "Topic: Heat & Energy",
+          "subject": "physics",
+          "topic": "Heat & Energy",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Thermodynamics & Entropy",
+            "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics"
+          }
+        },
+        {
+          "id": "syn-1akhk8m",
+          "q": "Which topic matches this real Wikipedia summary: \"Two particles can share a quantum state so that measuring one instantly determines properties of the other across any distance—a phenomenon Einstein f\"?",
+          "a": [
+            "Quantum Entanglement",
+            "The Standard Model of Particle Physics",
+            "General Relativity",
+            "Double-Slit Experiment"
+          ],
+          "correct": 0,
+          "why": "Two particles can share a quantum state so that measuring one instantly determines properties of the other across any distance—a phenomenon Einstein famously called \"spooky action at a distance\".",
+          "hint": "Topic: Quantum",
+          "subject": "physics",
+          "topic": "Quantum",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Quantum Entanglement",
+            "url": "https://en.wikipedia.org/wiki/Quantum_entanglement"
+          }
+        },
+        {
+          "id": "syn-1rxifej",
+          "q": "Which topic matches this real Wikipedia summary: \"Firing single electrons or photons through two slits produces an interference pattern, proving that quantum particles behave as both waves and particles until observed.\"?",
+          "a": [
+            "The Standard Model of Particle Physics",
+            "Double-Slit Experiment",
+            "Quantum Entanglement",
+            "Superconductivity"
+          ],
+          "correct": 1,
+          "why": "Firing single electrons or photons through two slits produces an interference pattern, proving that quantum particles behave as both waves and particles until observed.",
+          "hint": "Topic: Quantum",
+          "subject": "physics",
+          "topic": "Quantum",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Double-Slit Experiment",
+            "url": "https://en.wikipedia.org/wiki/Double-slit_experiment"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": ""
+      },
+      "books": []
+    },
+    "chemistry": {
+      "section": "chemistry",
+      "name": "Chemistry",
+      "icon": "⌬",
+      "color": "#c084fc",
+      "blurb": "Periodic table insights, elements, organic reactions & molecular breakthroughs pulled live from the web.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.157Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-ch-4",
+          "title": "Carbon Chemistry & Organic Molecules",
+          "summary": "Carbon can form four strong covalent bonds with itself and other elements, creating over ten million known organic compounds that form the foundation of all life on Earth.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Organic_chemistry",
+          "tag": "Organic"
+        },
+        {
+          "id": "enc-ch-2",
+          "title": "Chemical Bonding & the Octet Rule",
+          "summary": "Atoms bond by sharing electrons (covalent bonds) or transferring electrons (ionic bonds) to achieve stable valence electron configurations like noble gases.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chemical_bond",
+          "tag": "Bonding"
+        },
+        {
+          "id": "enc-ch-8",
+          "title": "Electrochemistry & Batteries",
+          "summary": "Electrochemistry converts chemical energy into electrical energy through redox reactions—the principle powering lithium-ion batteries in phones and electric vehicles, pioneered in part by 2019 Nobel winners.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Electrochemistry",
+          "tag": "Energy"
+        },
+        {
+          "id": "enc-ch-1",
+          "title": "The Periodic Table",
+          "summary": "Organized by Dmitri Mendeleev in 1869 and refined by atomic number, the Periodic Table arranges all 118 known chemical elements by recurring electron-shell properties.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Periodic_table",
+          "tag": "Elements"
+        },
+        {
+          "id": "enc-ch-7",
+          "title": "Noble Gases",
+          "summary": "Group 18 elements—helium, neon, argon, krypton, xenon, and radon—have full outer electron shells, making them extraordinarily stable and largely unreactive under normal conditions.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Noble_gas",
+          "tag": "Elements"
+        },
+        {
+          "id": "enc-ch-3",
+          "title": "Water’s Anomalous Density",
+          "summary": "Unlike almost every other substance, solid water (ice) is less dense than liquid water because hydrogen bonds lock molecules into an open hexagonal crystal lattice—allowing ice to float and lakes to freeze from the top down.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ice",
+          "tag": "Molecules"
+        },
+        {
+          "id": "enc-ch-6",
+          "title": "Catalysis & Enzymes",
+          "summary": "Catalysts speed up chemical reactions by lowering activation energy without being consumed. In living organisms, protein enzymes act as precision biological catalysts.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Catalysis",
+          "tag": "Kinetics"
+        },
+        {
+          "id": "enc-ch-5",
+          "title": "Acids, Bases & the pH Scale",
+          "summary": "The pH scale from 0 to 14 measures hydrogen ion concentration: pH 7 is neutral pure water, values below 7 are acidic (like stomach acid ~1.5), and values above 7 are alkaline (like bleach ~13).",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/PH",
+          "tag": "Reactions"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-nbmz1b",
+          "q": "Which topic matches this real Wikipedia summary: \"Catalysts speed up chemical reactions by lowering activation energy without being consumed.\"?",
+          "a": [
+            "The Periodic Table",
+            "Catalysis & Enzymes",
+            "Chemical Bonding & the Octet Rule",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 1,
+          "why": "Catalysts speed up chemical reactions by lowering activation energy without being consumed. In living organisms, protein enzymes act as precision biological catalysts.",
+          "hint": "Topic: Kinetics",
+          "subject": "chemistry",
+          "topic": "Kinetics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Catalysis & Enzymes",
+            "url": "https://en.wikipedia.org/wiki/Catalysis"
+          }
+        },
+        {
+          "id": "syn-1fvbqn0",
+          "q": "Fill in the missing term from Wikipedia: \"Organized by Dmitri Mendeleev in 1869 and refined by atomic number, _____ arranges all 118 known chemical elements by recurring electron-shell properties.\"",
+          "a": [
+            "Noble Gases",
+            "The Periodic Table",
+            "Catalysis & Enzymes",
+            "Carbon Chemistry & Organic Molecules"
+          ],
+          "correct": 1,
+          "why": "Organized by Dmitri Mendeleev in 1869 and refined by atomic number, the Periodic Table arranges all 118 known chemical elements by recurring electron-shell properties.",
+          "hint": "Topic: Elements",
+          "subject": "chemistry",
+          "topic": "Elements",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Periodic Table",
+            "url": "https://en.wikipedia.org/wiki/Periodic_table"
+          }
+        },
+        {
+          "id": "syn-e8zgnw",
+          "q": "Which topic matches this real Wikipedia summary: \"The pH scale from 0 to 14 measures hydrogen ion concentration: pH 7 is neutral pure water, values below 7 are acidic (like stomach acid ~1.\"?",
+          "a": [
+            "The Periodic Table",
+            "Carbon Chemistry & Organic Molecules",
+            "Noble Gases",
+            "Acids, Bases & the pH Scale"
+          ],
+          "correct": 3,
+          "why": "The pH scale from 0 to 14 measures hydrogen ion concentration: pH 7 is neutral pure water, values below 7 are acidic (like stomach acid ~1.5), and values above 7 are alkaline (like bleach ~13).",
+          "hint": "Topic: Reactions",
+          "subject": "chemistry",
+          "topic": "Reactions",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Acids, Bases & the pH Scale",
+            "url": "https://en.wikipedia.org/wiki/PH"
+          }
+        },
+        {
+          "id": "syn-aj7w46",
+          "q": "Which topic matches this real Wikipedia summary: \"Electrochemistry converts chemical energy into electrical energy through redox reactions—the principle powering lithium-ion batteries in phones and el\"?",
+          "a": [
+            "Water’s Anomalous Density",
+            "Catalysis & Enzymes",
+            "Electrochemistry & Batteries",
+            "Acids, Bases & the pH Scale"
+          ],
+          "correct": 2,
+          "why": "Electrochemistry converts chemical energy into electrical energy through redox reactions—the principle powering lithium-ion batteries in phones and electric vehicles, pioneered in part by 2019 Nobel winners.",
+          "hint": "Topic: Energy",
+          "subject": "chemistry",
+          "topic": "Energy",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Electrochemistry & Batteries",
+            "url": "https://en.wikipedia.org/wiki/Electrochemistry"
+          }
+        },
+        {
+          "id": "syn-gnpatq",
+          "q": "Which topic matches this real Wikipedia summary: \"Unlike almost every other substance, solid water (ice) is less dense than liquid water because hydrogen bonds lock molecules into an open hexagonal cr\"?",
+          "a": [
+            "Catalysis & Enzymes",
+            "Noble Gases",
+            "Water’s Anomalous Density",
+            "Chemical Bonding & the Octet Rule"
+          ],
+          "correct": 2,
+          "why": "Unlike almost every other substance, solid water (ice) is less dense than liquid water because hydrogen bonds lock molecules into an open hexagonal crystal lattice—allowing ice to float and lakes to freeze from the top down.",
+          "hint": "Topic: Molecules",
+          "subject": "chemistry",
+          "topic": "Molecules",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Water’s Anomalous Density",
+            "url": "https://en.wikipedia.org/wiki/Ice"
+          }
+        },
+        {
+          "id": "syn-ym5wnn",
+          "q": "Which topic matches this real Wikipedia summary: \"Group 18 elements—helium, neon, argon, krypton, xenon, and radon—have full outer electron shells, making them extraordinarily stable and largely unreactive under normal conditions.\"?",
+          "a": [
+            "Acids, Bases & the pH Scale",
+            "Carbon Chemistry & Organic Molecules",
+            "Noble Gases",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 2,
+          "why": "Group 18 elements—helium, neon, argon, krypton, xenon, and radon—have full outer electron shells, making them extraordinarily stable and largely unreactive under normal conditions.",
+          "hint": "Topic: Elements",
+          "subject": "chemistry",
+          "topic": "Elements",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Noble Gases",
+            "url": "https://en.wikipedia.org/wiki/Noble_gas"
+          }
+        },
+        {
+          "id": "syn-10rf6bt",
+          "q": "Which topic matches this real Wikipedia summary: \"Atoms bond by sharing electrons (covalent bonds) or transferring electrons (ionic bonds) to achieve stable valence electron configurations like noble gases.\"?",
+          "a": [
+            "Chemical Bonding & the Octet Rule",
+            "Acids, Bases & the pH Scale",
+            "Carbon Chemistry & Organic Molecules",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 0,
+          "why": "Atoms bond by sharing electrons (covalent bonds) or transferring electrons (ionic bonds) to achieve stable valence electron configurations like noble gases.",
+          "hint": "Topic: Bonding",
+          "subject": "chemistry",
+          "topic": "Bonding",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Chemical Bonding & the Octet Rule",
+            "url": "https://en.wikipedia.org/wiki/Chemical_bond"
+          }
+        },
+        {
+          "id": "syn-1u9gb78",
+          "q": "Which topic matches this real Wikipedia summary: \"Carbon can form four strong covalent bonds with itself and other elements, creating over ten million known organic compounds that form the foundation of all life on Earth.\"?",
+          "a": [
+            "Carbon Chemistry & Organic Molecules",
+            "Electrochemistry & Batteries",
+            "The Periodic Table",
+            "Catalysis & Enzymes"
+          ],
+          "correct": 0,
+          "why": "Carbon can form four strong covalent bonds with itself and other elements, creating over ten million known organic compounds that form the foundation of all life on Earth.",
+          "hint": "Topic: Organic",
+          "subject": "chemistry",
+          "topic": "Organic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Carbon Chemistry & Organic Molecules",
+            "url": "https://en.wikipedia.org/wiki/Organic_chemistry"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-nbmz1b",
+          "q": "Which topic matches this real Wikipedia summary: \"Catalysts speed up chemical reactions by lowering activation energy without being consumed.\"?",
+          "a": [
+            "The Periodic Table",
+            "Catalysis & Enzymes",
+            "Chemical Bonding & the Octet Rule",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 1,
+          "why": "Catalysts speed up chemical reactions by lowering activation energy without being consumed. In living organisms, protein enzymes act as precision biological catalysts.",
+          "hint": "Topic: Kinetics",
+          "subject": "chemistry",
+          "topic": "Kinetics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Catalysis & Enzymes",
+            "url": "https://en.wikipedia.org/wiki/Catalysis"
+          }
+        },
+        {
+          "id": "syn-1fvbqn0",
+          "q": "Fill in the missing term from Wikipedia: \"Organized by Dmitri Mendeleev in 1869 and refined by atomic number, _____ arranges all 118 known chemical elements by recurring electron-shell properties.\"",
+          "a": [
+            "Noble Gases",
+            "The Periodic Table",
+            "Catalysis & Enzymes",
+            "Carbon Chemistry & Organic Molecules"
+          ],
+          "correct": 1,
+          "why": "Organized by Dmitri Mendeleev in 1869 and refined by atomic number, the Periodic Table arranges all 118 known chemical elements by recurring electron-shell properties.",
+          "hint": "Topic: Elements",
+          "subject": "chemistry",
+          "topic": "Elements",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Periodic Table",
+            "url": "https://en.wikipedia.org/wiki/Periodic_table"
+          }
+        },
+        {
+          "id": "syn-e8zgnw",
+          "q": "Which topic matches this real Wikipedia summary: \"The pH scale from 0 to 14 measures hydrogen ion concentration: pH 7 is neutral pure water, values below 7 are acidic (like stomach acid ~1.\"?",
+          "a": [
+            "The Periodic Table",
+            "Carbon Chemistry & Organic Molecules",
+            "Noble Gases",
+            "Acids, Bases & the pH Scale"
+          ],
+          "correct": 3,
+          "why": "The pH scale from 0 to 14 measures hydrogen ion concentration: pH 7 is neutral pure water, values below 7 are acidic (like stomach acid ~1.5), and values above 7 are alkaline (like bleach ~13).",
+          "hint": "Topic: Reactions",
+          "subject": "chemistry",
+          "topic": "Reactions",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Acids, Bases & the pH Scale",
+            "url": "https://en.wikipedia.org/wiki/PH"
+          }
+        },
+        {
+          "id": "syn-aj7w46",
+          "q": "Which topic matches this real Wikipedia summary: \"Electrochemistry converts chemical energy into electrical energy through redox reactions—the principle powering lithium-ion batteries in phones and el\"?",
+          "a": [
+            "Water’s Anomalous Density",
+            "Catalysis & Enzymes",
+            "Electrochemistry & Batteries",
+            "Acids, Bases & the pH Scale"
+          ],
+          "correct": 2,
+          "why": "Electrochemistry converts chemical energy into electrical energy through redox reactions—the principle powering lithium-ion batteries in phones and electric vehicles, pioneered in part by 2019 Nobel winners.",
+          "hint": "Topic: Energy",
+          "subject": "chemistry",
+          "topic": "Energy",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Electrochemistry & Batteries",
+            "url": "https://en.wikipedia.org/wiki/Electrochemistry"
+          }
+        },
+        {
+          "id": "syn-gnpatq",
+          "q": "Which topic matches this real Wikipedia summary: \"Unlike almost every other substance, solid water (ice) is less dense than liquid water because hydrogen bonds lock molecules into an open hexagonal cr\"?",
+          "a": [
+            "Catalysis & Enzymes",
+            "Noble Gases",
+            "Water’s Anomalous Density",
+            "Chemical Bonding & the Octet Rule"
+          ],
+          "correct": 2,
+          "why": "Unlike almost every other substance, solid water (ice) is less dense than liquid water because hydrogen bonds lock molecules into an open hexagonal crystal lattice—allowing ice to float and lakes to freeze from the top down.",
+          "hint": "Topic: Molecules",
+          "subject": "chemistry",
+          "topic": "Molecules",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Water’s Anomalous Density",
+            "url": "https://en.wikipedia.org/wiki/Ice"
+          }
+        },
+        {
+          "id": "syn-ym5wnn",
+          "q": "Which topic matches this real Wikipedia summary: \"Group 18 elements—helium, neon, argon, krypton, xenon, and radon—have full outer electron shells, making them extraordinarily stable and largely unreactive under normal conditions.\"?",
+          "a": [
+            "Acids, Bases & the pH Scale",
+            "Carbon Chemistry & Organic Molecules",
+            "Noble Gases",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 2,
+          "why": "Group 18 elements—helium, neon, argon, krypton, xenon, and radon—have full outer electron shells, making them extraordinarily stable and largely unreactive under normal conditions.",
+          "hint": "Topic: Elements",
+          "subject": "chemistry",
+          "topic": "Elements",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Noble Gases",
+            "url": "https://en.wikipedia.org/wiki/Noble_gas"
+          }
+        },
+        {
+          "id": "syn-10rf6bt",
+          "q": "Which topic matches this real Wikipedia summary: \"Atoms bond by sharing electrons (covalent bonds) or transferring electrons (ionic bonds) to achieve stable valence electron configurations like noble gases.\"?",
+          "a": [
+            "Chemical Bonding & the Octet Rule",
+            "Acids, Bases & the pH Scale",
+            "Carbon Chemistry & Organic Molecules",
+            "Water’s Anomalous Density"
+          ],
+          "correct": 0,
+          "why": "Atoms bond by sharing electrons (covalent bonds) or transferring electrons (ionic bonds) to achieve stable valence electron configurations like noble gases.",
+          "hint": "Topic: Bonding",
+          "subject": "chemistry",
+          "topic": "Bonding",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Chemical Bonding & the Octet Rule",
+            "url": "https://en.wikipedia.org/wiki/Chemical_bond"
+          }
+        },
+        {
+          "id": "syn-1u9gb78",
+          "q": "Which topic matches this real Wikipedia summary: \"Carbon can form four strong covalent bonds with itself and other elements, creating over ten million known organic compounds that form the foundation of all life on Earth.\"?",
+          "a": [
+            "Carbon Chemistry & Organic Molecules",
+            "Electrochemistry & Batteries",
+            "The Periodic Table",
+            "Catalysis & Enzymes"
+          ],
+          "correct": 0,
+          "why": "Carbon can form four strong covalent bonds with itself and other elements, creating over ten million known organic compounds that form the foundation of all life on Earth.",
+          "hint": "Topic: Organic",
+          "subject": "chemistry",
+          "topic": "Organic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Carbon Chemistry & Organic Molecules",
+            "url": "https://en.wikipedia.org/wiki/Organic_chemistry"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": ""
+      },
+      "books": []
+    },
+    "general": {
+      "section": "general",
+      "name": "General Knowledge",
+      "icon": "🌍",
+      "color": "#fbbf24",
+      "blurb": "World history, countries, geography, culture, sports, mythology & Wikipedia daily highlights.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.186Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-gk-3",
+          "title": "The Renaissance",
+          "summary": "Flowering across Europe from the 14th to 17th century, the Renaissance revived classical learning and produced transformative figures like Leonardo da Vinci, Michelangelo, and Copernicus.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Renaissance",
+          "tag": "History"
+        },
+        {
+          "id": "enc-gk-4",
+          "title": "The International Space Station (ISS)",
+          "summary": "Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.",
+          "source": "NASA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "tag": "Human Achievement"
+        },
+        {
+          "id": "enc-gk-5",
+          "title": "World Heritage Sites",
+          "summary": "UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.",
+          "source": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/",
+          "tag": "Culture"
+        },
+        {
+          "id": "enc-gk-7",
+          "title": "The Rosetta Stone",
+          "summary": "Discovered in 1799, this inscribed granodiorite decree written in three scripts enabled Jean-François Champollion to decipher Egyptian hieroglyphics in 1822.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+          "tag": "Archaeology"
+        },
+        {
+          "id": "enc-gk-8",
+          "title": "The Works of William Shakespeare",
+          "summary": "Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spoken daily such as \"break the ice\" and \"wild-goose chase\".",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
+          "tag": "Literature"
+        },
+        {
+          "id": "enc-gk-1",
+          "title": "The Great Barrier Reef",
+          "summary": "Located off Queensland, Australia, the Great Barrier Reef is the world’s largest coral reef system—composed of over 2,900 individual reefs stretching more than 2,300 kilometres.",
+          "source": "UNESCO / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+          "tag": "World Wonders"
+        },
+        {
+          "id": "enc-gk-6",
+          "title": "The Olympic Rings",
+          "summary": "Designed by Pierre de Coubertin in 1913, the five interlocking Olympic rings represent the union of the five inhabited continents and the meeting of athletes from around the world.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Olympic_symbols",
+          "tag": "Sports"
+        },
+        {
+          "id": "enc-gk-2",
+          "title": "The Suez & Panama Canals",
+          "summary": "Opened in 1869 and 1914 respectively, the Suez Canal links the Mediterranean and Red Seas while the Panama Canal connects the Atlantic and Pacific Oceans, transforming global trade.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Suez_Canal",
+          "tag": "Geography"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-1xr77v0",
+          "q": "Which topic matches this real NASA / Wikipedia summary: \"Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.\"?",
+          "a": [
+            "World Heritage Sites",
+            "The Olympic Rings",
+            "The Renaissance",
+            "The International Space Station (ISS)"
+          ],
+          "correct": 3,
+          "why": "Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.",
+          "hint": "Topic: Human Achievement",
+          "subject": "general",
+          "topic": "Human Achievement",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA / Wikipedia",
+            "title": "The International Space Station (ISS)",
+            "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+          }
+        },
+        {
+          "id": "syn-1uur3jw",
+          "q": "Which topic matches this real Wikipedia summary: \"Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spo\"?",
+          "a": [
+            "The Great Barrier Reef",
+            "The Olympic Rings",
+            "The Works of William Shakespeare",
+            "The Rosetta Stone"
+          ],
+          "correct": 2,
+          "why": "Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spoken daily such as \"break the ice\" and \"wild-goose chase\".",
+          "hint": "Topic: Literature",
+          "subject": "general",
+          "topic": "Literature",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Works of William Shakespeare",
+            "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+          }
+        },
+        {
+          "id": "syn-1a5ygyu",
+          "q": "Which topic matches this real Wikipedia summary: \"Designed by Pierre de Coubertin in 1913, the five interlocking Olympic rings represent the union of the five inhabited continents and the meeting of athletes from around the world.\"?",
+          "a": [
+            "The Suez & Panama Canals",
+            "The Works of William Shakespeare",
+            "The International Space Station (ISS)",
+            "The Olympic Rings"
+          ],
+          "correct": 3,
+          "why": "Designed by Pierre de Coubertin in 1913, the five interlocking Olympic rings represent the union of the five inhabited continents and the meeting of athletes from around the world.",
+          "hint": "Topic: Sports",
+          "subject": "general",
+          "topic": "Sports",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Olympic Rings",
+            "url": "https://en.wikipedia.org/wiki/Olympic_symbols"
+          }
+        },
+        {
+          "id": "ctry-cap-alybni",
+          "q": "What is the capital city of Germany 🇩🇪?",
+          "a": [
+            "Ottawa",
+            "Berlin",
+            "Buenos Aires",
+            "Canberra"
+          ],
+          "correct": 1,
+          "why": "Berlin is the capital of Germany (Europe). Population: 83,294,633 · Currency: Euro (€).",
+          "hint": "Region: Europe · Western Europe",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Germany"
+          }
+        },
+        {
+          "id": "ctry-cap-1ckcs88",
+          "q": "What is the capital city of South Africa 🇿🇦?",
+          "a": [
+            "Ottawa",
+            "New Delhi",
+            "Pretoria",
+            "Nairobi"
+          ],
+          "correct": 2,
+          "why": "Pretoria is the capital of South Africa (Africa). Population: 60,414,495 · Currency: South African rand (R).",
+          "hint": "Region: Africa · Southern Africa",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "South Africa",
+            "url": "https://en.wikipedia.org/wiki/South_Africa"
+          }
+        },
+        {
+          "id": "syn-1r8ch5f",
+          "q": "Fill in the missing term from Wikipedia: \"Flowering across Europe from the 14th to 17th century, _____ revived classical learning and produced transformative figures like Leonardo da\"",
+          "a": [
+            "The Great Barrier Reef",
+            "The Suez & Panama Canals",
+            "World Heritage Sites",
+            "The Renaissance"
+          ],
+          "correct": 3,
+          "why": "Flowering across Europe from the 14th to 17th century, the Renaissance revived classical learning and produced transformative figures like Leonardo da Vinci, Michelangelo, and Copernicus.",
+          "hint": "Topic: History",
+          "subject": "general",
+          "topic": "History",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Renaissance",
+            "url": "https://en.wikipedia.org/wiki/Renaissance"
+          }
+        },
+        {
+          "id": "syn-zts490",
+          "q": "Which topic matches this real UNESCO summary: \"UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.\"?",
+          "a": [
+            "World Heritage Sites",
+            "The Great Barrier Reef",
+            "The Works of William Shakespeare",
+            "The Rosetta Stone"
+          ],
+          "correct": 0,
+          "why": "UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.",
+          "hint": "Topic: Culture",
+          "subject": "general",
+          "topic": "Culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO",
+            "title": "World Heritage Sites",
+            "url": "https://whc.unesco.org/en/list/"
+          }
+        },
+        {
+          "id": "syn-o6dm5g",
+          "q": "Fill in the missing term from UNESCO / Wikipedia: \"Located off Queensland, Australia, _____ is the world’s largest coral reef system—composed of over 2,900 individual reefs stretching more than 2,300 kilometres.\"",
+          "a": [
+            "The Rosetta Stone",
+            "The Great Barrier Reef",
+            "The Renaissance",
+            "The Olympic Rings"
+          ],
+          "correct": 1,
+          "why": "Located off Queensland, Australia, the Great Barrier Reef is the world’s largest coral reef system—composed of over 2,900 individual reefs stretching more than 2,300 kilometres.",
+          "hint": "Topic: World Wonders",
+          "subject": "general",
+          "topic": "World Wonders",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO / Wikipedia",
+            "title": "The Great Barrier Reef",
+            "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef"
+          }
+        },
+        {
+          "id": "syn-1ghwifq",
+          "q": "Which topic matches this real Wikipedia summary: \"Discovered in 1799, this inscribed granodiorite decree written in three scripts enabled Jean-François Champollion to decipher Egyptian hieroglyphics in 1822.\"?",
+          "a": [
+            "The Olympic Rings",
+            "World Heritage Sites",
+            "The Suez & Panama Canals",
+            "The Rosetta Stone"
+          ],
+          "correct": 3,
+          "why": "Discovered in 1799, this inscribed granodiorite decree written in three scripts enabled Jean-François Champollion to decipher Egyptian hieroglyphics in 1822.",
+          "hint": "Topic: Archaeology",
+          "subject": "general",
+          "topic": "Archaeology",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Rosetta Stone",
+            "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+          }
+        },
+        {
+          "id": "ctry-flg-1dme861",
+          "q": "Which nation uses the flag 🇷🇼 and is located in Africa?",
+          "a": [
+            "Germany",
+            "Rwanda",
+            "Nigeria",
+            "South Korea"
+          ],
+          "correct": 1,
+          "why": "Rwanda (🇷🇼) has its capital in Kigali and speaks Kinyarwanda, English, French.",
+          "hint": "Capital: Kigali",
+          "subject": "general",
+          "topic": "Flags & Nations",
+          "difficulty": "easy",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Rwanda",
+            "url": "https://en.wikipedia.org/wiki/Rwanda"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-1xr77v0",
+          "q": "Which topic matches this real NASA / Wikipedia summary: \"Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.\"?",
+          "a": [
+            "World Heritage Sites",
+            "The Olympic Rings",
+            "The Renaissance",
+            "The International Space Station (ISS)"
+          ],
+          "correct": 3,
+          "why": "Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.",
+          "hint": "Topic: Human Achievement",
+          "subject": "general",
+          "topic": "Human Achievement",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA / Wikipedia",
+            "title": "The International Space Station (ISS)",
+            "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+          }
+        },
+        {
+          "id": "syn-1uur3jw",
+          "q": "Which topic matches this real Wikipedia summary: \"Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spo\"?",
+          "a": [
+            "The Great Barrier Reef",
+            "The Olympic Rings",
+            "The Works of William Shakespeare",
+            "The Rosetta Stone"
+          ],
+          "correct": 2,
+          "why": "Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spoken daily such as \"break the ice\" and \"wild-goose chase\".",
+          "hint": "Topic: Literature",
+          "subject": "general",
+          "topic": "Literature",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Works of William Shakespeare",
+            "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+          }
+        },
+        {
+          "id": "syn-1a5ygyu",
+          "q": "Which topic matches this real Wikipedia summary: \"Designed by Pierre de Coubertin in 1913, the five interlocking Olympic rings represent the union of the five inhabited continents and the meeting of athletes from around the world.\"?",
+          "a": [
+            "The Suez & Panama Canals",
+            "The Works of William Shakespeare",
+            "The International Space Station (ISS)",
+            "The Olympic Rings"
+          ],
+          "correct": 3,
+          "why": "Designed by Pierre de Coubertin in 1913, the five interlocking Olympic rings represent the union of the five inhabited continents and the meeting of athletes from around the world.",
+          "hint": "Topic: Sports",
+          "subject": "general",
+          "topic": "Sports",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Olympic Rings",
+            "url": "https://en.wikipedia.org/wiki/Olympic_symbols"
+          }
+        },
+        {
+          "id": "ctry-cap-alybni",
+          "q": "What is the capital city of Germany 🇩🇪?",
+          "a": [
+            "Ottawa",
+            "Berlin",
+            "Buenos Aires",
+            "Canberra"
+          ],
+          "correct": 1,
+          "why": "Berlin is the capital of Germany (Europe). Population: 83,294,633 · Currency: Euro (€).",
+          "hint": "Region: Europe · Western Europe",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Germany"
+          }
+        },
+        {
+          "id": "ctry-cap-1ckcs88",
+          "q": "What is the capital city of South Africa 🇿🇦?",
+          "a": [
+            "Ottawa",
+            "New Delhi",
+            "Pretoria",
+            "Nairobi"
+          ],
+          "correct": 2,
+          "why": "Pretoria is the capital of South Africa (Africa). Population: 60,414,495 · Currency: South African rand (R).",
+          "hint": "Region: Africa · Southern Africa",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "South Africa",
+            "url": "https://en.wikipedia.org/wiki/South_Africa"
+          }
+        },
+        {
+          "id": "syn-1r8ch5f",
+          "q": "Fill in the missing term from Wikipedia: \"Flowering across Europe from the 14th to 17th century, _____ revived classical learning and produced transformative figures like Leonardo da\"",
+          "a": [
+            "The Great Barrier Reef",
+            "The Suez & Panama Canals",
+            "World Heritage Sites",
+            "The Renaissance"
+          ],
+          "correct": 3,
+          "why": "Flowering across Europe from the 14th to 17th century, the Renaissance revived classical learning and produced transformative figures like Leonardo da Vinci, Michelangelo, and Copernicus.",
+          "hint": "Topic: History",
+          "subject": "general",
+          "topic": "History",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Renaissance",
+            "url": "https://en.wikipedia.org/wiki/Renaissance"
+          }
+        },
+        {
+          "id": "syn-zts490",
+          "q": "Which topic matches this real UNESCO summary: \"UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.\"?",
+          "a": [
+            "World Heritage Sites",
+            "The Great Barrier Reef",
+            "The Works of William Shakespeare",
+            "The Rosetta Stone"
+          ],
+          "correct": 0,
+          "why": "UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.",
+          "hint": "Topic: Culture",
+          "subject": "general",
+          "topic": "Culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO",
+            "title": "World Heritage Sites",
+            "url": "https://whc.unesco.org/en/list/"
+          }
+        },
+        {
+          "id": "syn-o6dm5g",
+          "q": "Fill in the missing term from UNESCO / Wikipedia: \"Located off Queensland, Australia, _____ is the world’s largest coral reef system—composed of over 2,900 individual reefs stretching more than 2,300 kilometres.\"",
+          "a": [
+            "The Rosetta Stone",
+            "The Great Barrier Reef",
+            "The Renaissance",
+            "The Olympic Rings"
+          ],
+          "correct": 1,
+          "why": "Located off Queensland, Australia, the Great Barrier Reef is the world’s largest coral reef system—composed of over 2,900 individual reefs stretching more than 2,300 kilometres.",
+          "hint": "Topic: World Wonders",
+          "subject": "general",
+          "topic": "World Wonders",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO / Wikipedia",
+            "title": "The Great Barrier Reef",
+            "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef"
+          }
+        },
+        {
+          "id": "syn-1ghwifq",
+          "q": "Which topic matches this real Wikipedia summary: \"Discovered in 1799, this inscribed granodiorite decree written in three scripts enabled Jean-François Champollion to decipher Egyptian hieroglyphics in 1822.\"?",
+          "a": [
+            "The Olympic Rings",
+            "World Heritage Sites",
+            "The Suez & Panama Canals",
+            "The Rosetta Stone"
+          ],
+          "correct": 3,
+          "why": "Discovered in 1799, this inscribed granodiorite decree written in three scripts enabled Jean-François Champollion to decipher Egyptian hieroglyphics in 1822.",
+          "hint": "Topic: Archaeology",
+          "subject": "general",
+          "topic": "Archaeology",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Rosetta Stone",
+            "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+          }
+        },
+        {
+          "id": "ctry-flg-1dme861",
+          "q": "Which nation uses the flag 🇷🇼 and is located in Africa?",
+          "a": [
+            "Germany",
+            "Rwanda",
+            "Nigeria",
+            "South Korea"
+          ],
+          "correct": 1,
+          "why": "Rwanda (🇷🇼) has its capital in Kigali and speaks Kinyarwanda, English, French.",
+          "hint": "Capital: Kigali",
+          "subject": "general",
+          "topic": "Flags & Nations",
+          "difficulty": "easy",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Rwanda",
+            "url": "https://en.wikipedia.org/wiki/Rwanda"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [
+        {
+          "name": "Nigeria",
+          "capital": "Abuja",
+          "region": "Africa",
+          "subregion": "Western Africa",
+          "population": 223804632,
+          "currencies": "Nigerian naira (₦)",
+          "languages": "English",
+          "flag": "🇳🇬",
+          "area": 923768,
+          "wiki": "https://en.wikipedia.org/wiki/Nigeria"
+        },
+        {
+          "name": "Egypt",
+          "capital": "Cairo",
+          "region": "Africa",
+          "subregion": "Northern Africa",
+          "population": 112716598,
+          "currencies": "Egyptian pound (E£)",
+          "languages": "Arabic",
+          "flag": "🇪🇬",
+          "area": 1002450,
+          "wiki": "https://en.wikipedia.org/wiki/Egypt"
+        },
+        {
+          "name": "South Africa",
+          "capital": "Pretoria",
+          "region": "Africa",
+          "subregion": "Southern Africa",
+          "population": 60414495,
+          "currencies": "South African rand (R)",
+          "languages": "Zulu, Xhosa, English + 9 more",
+          "flag": "🇿🇦",
+          "area": 1221037,
+          "wiki": "https://en.wikipedia.org/wiki/South_Africa"
+        },
+        {
+          "name": "Kenya",
+          "capital": "Nairobi",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 55100586,
+          "currencies": "Kenyan shilling (KSh)",
+          "languages": "Swahili, English",
+          "flag": "🇰🇪",
+          "area": 580367,
+          "wiki": "https://en.wikipedia.org/wiki/Kenya"
+        },
+        {
+          "name": "Ghana",
+          "capital": "Accra",
+          "region": "Africa",
+          "subregion": "Western Africa",
+          "population": 34121985,
+          "currencies": "Ghanaian cedi (₵)",
+          "languages": "English",
+          "flag": "🇬🇭",
+          "area": 238533,
+          "wiki": "https://en.wikipedia.org/wiki/Ghana"
+        },
+        {
+          "name": "Ethiopia",
+          "capital": "Addis Ababa",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 126527060,
+          "currencies": "Ethiopian birr (Br)",
+          "languages": "Amharic",
+          "flag": "🇪🇹",
+          "area": 1104300,
+          "wiki": "https://en.wikipedia.org/wiki/Ethiopia"
+        },
+        {
+          "name": "Morocco",
+          "capital": "Rabat",
+          "region": "Africa",
+          "subregion": "Northern Africa",
+          "population": 37840044,
+          "currencies": "Moroccan dirham",
+          "languages": "Arabic, Tamazight",
+          "flag": "🇲🇦",
+          "area": 446550,
+          "wiki": "https://en.wikipedia.org/wiki/Morocco"
+        },
+        {
+          "name": "Rwanda",
+          "capital": "Kigali",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 14294683,
+          "currencies": "Rwandan franc (FRw)",
+          "languages": "Kinyarwanda, English, French",
+          "flag": "🇷🇼",
+          "area": 26338,
+          "wiki": "https://en.wikipedia.org/wiki/Rwanda"
+        },
+        {
+          "name": "Japan",
+          "capital": "Tokyo",
+          "region": "Asia",
+          "subregion": "Eastern Asia",
+          "population": 123294513,
+          "currencies": "Japanese yen (¥)",
+          "languages": "Japanese",
+          "flag": "🇯🇵",
+          "area": 377930,
+          "wiki": "https://en.wikipedia.org/wiki/Japan"
+        },
+        {
+          "name": "Brazil",
+          "capital": "Brasília",
+          "region": "Americas",
+          "subregion": "South America",
+          "population": 216422446,
+          "currencies": "Brazilian real (R$)",
+          "languages": "Portuguese",
+          "flag": "🇧🇷",
+          "area": 8515767,
+          "wiki": "https://en.wikipedia.org/wiki/Brazil"
+        },
+        {
+          "name": "Canada",
+          "capital": "Ottawa",
+          "region": "Americas",
+          "subregion": "North America",
+          "population": 38781291,
+          "currencies": "Canadian dollar ($)",
+          "languages": "English, French",
+          "flag": "🇨🇦",
+          "area": 9984670,
+          "wiki": "https://en.wikipedia.org/wiki/Canada"
+        },
+        {
+          "name": "Germany",
+          "capital": "Berlin",
+          "region": "Europe",
+          "subregion": "Western Europe",
+          "population": 83294633,
+          "currencies": "Euro (€)",
+          "languages": "German",
+          "flag": "🇩🇪",
+          "area": 357114,
+          "wiki": "https://en.wikipedia.org/wiki/Germany"
+        },
+        {
+          "name": "France",
+          "capital": "Paris",
+          "region": "Europe",
+          "subregion": "Western Europe",
+          "population": 64756584,
+          "currencies": "Euro (€)",
+          "languages": "French",
+          "flag": "🇫🇷",
+          "area": 551695,
+          "wiki": "https://en.wikipedia.org/wiki/France"
+        },
+        {
+          "name": "India",
+          "capital": "New Delhi",
+          "region": "Asia",
+          "subregion": "Southern Asia",
+          "population": 1428627663,
+          "currencies": "Indian rupee (₹)",
+          "languages": "Hindi, English + 21 official",
+          "flag": "🇮🇳",
+          "area": 3287263,
+          "wiki": "https://en.wikipedia.org/wiki/India"
+        },
+        {
+          "name": "Australia",
+          "capital": "Canberra",
+          "region": "Oceania",
+          "subregion": "Australia and New Zealand",
+          "population": 26439111,
+          "currencies": "Australian dollar ($)",
+          "languages": "English",
+          "flag": "🇦🇺",
+          "area": 7692024,
+          "wiki": "https://en.wikipedia.org/wiki/Australia"
+        },
+        {
+          "name": "Argentina",
+          "capital": "Buenos Aires",
+          "region": "Americas",
+          "subregion": "South America",
+          "population": 45773884,
+          "currencies": "Argentine peso ($)",
+          "languages": "Spanish",
+          "flag": "🇦🇷",
+          "area": 2780400,
+          "wiki": "https://en.wikipedia.org/wiki/Argentina"
+        },
+        {
+          "name": "Norway",
+          "capital": "Oslo",
+          "region": "Europe",
+          "subregion": "Northern Europe",
+          "population": 5474360,
+          "currencies": "Norwegian krone (kr)",
+          "languages": "Norwegian, Sami",
+          "flag": "🇳🇴",
+          "area": 323802,
+          "wiki": "https://en.wikipedia.org/wiki/Norway"
+        },
+        {
+          "name": "South Korea",
+          "capital": "Seoul",
+          "region": "Asia",
+          "subregion": "Eastern Asia",
+          "population": 51784059,
+          "currencies": "South Korean won (₩)",
+          "languages": "Korean",
+          "flag": "🇰🇷",
+          "area": 100210,
+          "wiki": "https://en.wikipedia.org/wiki/South_Korea"
+        },
+        {
+          "name": "New Zealand",
+          "capital": "Wellington",
+          "region": "Oceania",
+          "subregion": "Australia and New Zealand",
+          "population": 5228100,
+          "currencies": "New Zealand dollar ($)",
+          "languages": "English, Māori",
+          "flag": "🇳🇿",
+          "area": 268838,
+          "wiki": "https://en.wikipedia.org/wiki/New_Zealand"
+        },
+        {
+          "name": "Mexico",
+          "capital": "Mexico City",
+          "region": "Americas",
+          "subregion": "North America",
+          "population": 128455567,
+          "currencies": "Mexican peso ($)",
+          "languages": "Spanish",
+          "flag": "🇲🇽",
+          "area": 1964375,
+          "wiki": "https://en.wikipedia.org/wiki/Mexico"
+        }
+      ],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": "December 24"
+      },
+      "books": []
+    },
+    "biology": {
+      "section": "biology",
+      "name": "Biology",
+      "icon": "🧬",
+      "color": "#34d399",
+      "blurb": "Genetics, cells, human anatomy, wildlife & ecosystems fetched live from Wikipedia and global science databases.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.194Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-bi-6",
+          "title": "Bioluminescence in Nature",
+          "summary": "Fireflies, deep-sea anglerfish, and many jellyfish produce light through a chemical reaction involving luciferin and luciferase—used to lure prey, attract mates, or camouflage in deep oceans.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+          "tag": "Animals"
+        },
+        {
+          "id": "enc-bi-4",
+          "title": "CRISPR-Cas9 Gene Editing",
+          "summary": "Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle Charpentier the 2020 Nobel Prize in Chemistry.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/CRISPR",
+          "tag": "Biotechnology"
+        },
+        {
+          "id": "enc-bi-2",
+          "title": "Mitochondria & Cellular Energy",
+          "summary": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mitochondrion",
+          "tag": "Cells"
+        },
+        {
+          "id": "enc-bi-1",
+          "title": "DNA Double Helix & Genetic Code",
+          "summary": "Watson, Crick, Franklin, and Wilkins uncovered DNA’s double-helix structure in 1953. Human DNA contains roughly 3 billion base pairs across 23 pairs of chromosomes in nearly every cell.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/DNA",
+          "tag": "Genetics"
+        },
+        {
+          "id": "enc-bi-3",
+          "title": "Photosynthesis & Chloroplasts",
+          "summary": "Inside plant chloroplasts, chlorophyll absorbs sunlight to turn CO₂ and water into glucose and oxygen—forming the base of nearly every food chain on Earth.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+          "tag": "Plants"
+        },
+        {
+          "id": "enc-bi-5",
+          "title": "The Human Microbiome",
+          "summary": "Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Human_microbiome",
+          "tag": "Human Body"
+        },
+        {
+          "id": "enc-bi-7",
+          "title": "Coral Reef Symbiosis",
+          "summary": "Reef-building corals host microscopic algae called zooxanthellae inside their tissues; the algae photosynthesize and supply up to 90% of the coral’s energy.",
+          "source": "NOAA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coral_reef",
+          "tag": "Ecology"
+        },
+        {
+          "id": "enc-bi-8",
+          "title": "Tardigrades (Water Bears)",
+          "summary": "Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tardigrade",
+          "tag": "Extremophiles"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-11hjo42",
+          "q": "Which topic matches this real Wikipedia summary: \"Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.\"?",
+          "a": [
+            "DNA Double Helix & Genetic Code",
+            "The Human Microbiome",
+            "Mitochondria & Cellular Energy",
+            "Tardigrades (Water Bears)"
+          ],
+          "correct": 3,
+          "why": "Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.",
+          "hint": "Topic: Extremophiles",
+          "subject": "biology",
+          "topic": "Extremophiles",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Tardigrades (Water Bears)",
+            "url": "https://en.wikipedia.org/wiki/Tardigrade"
+          }
+        },
+        {
+          "id": "syn-en4cpy",
+          "q": "Which topic matches this real Wikipedia summary: \"Fireflies, deep-sea anglerfish, and many jellyfish produce light through a chemical reaction involving luciferin and luciferase—used to lure prey, att\"?",
+          "a": [
+            "Bioluminescence in Nature",
+            "DNA Double Helix & Genetic Code",
+            "Coral Reef Symbiosis",
+            "Tardigrades (Water Bears)"
+          ],
+          "correct": 0,
+          "why": "Fireflies, deep-sea anglerfish, and many jellyfish produce light through a chemical reaction involving luciferin and luciferase—used to lure prey, attract mates, or camouflage in deep oceans.",
+          "hint": "Topic: Animals",
+          "subject": "biology",
+          "topic": "Animals",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Bioluminescence in Nature",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence"
+          }
+        },
+        {
+          "id": "syn-veisgy",
+          "q": "Which topic matches this real Wikipedia summary: \"Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle\"?",
+          "a": [
+            "CRISPR-Cas9 Gene Editing",
+            "Bioluminescence in Nature",
+            "Coral Reef Symbiosis",
+            "DNA Double Helix & Genetic Code"
+          ],
+          "correct": 0,
+          "why": "Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle Charpentier the 2020 Nobel Prize in Chemistry.",
+          "hint": "Topic: Biotechnology",
+          "subject": "biology",
+          "topic": "Biotechnology",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "CRISPR-Cas9 Gene Editing",
+            "url": "https://en.wikipedia.org/wiki/CRISPR"
+          }
+        },
+        {
+          "id": "syn-91ya0b",
+          "q": "Which topic matches this real Wikipedia summary: \"Watson, Crick, Franklin, and Wilkins uncovered DNA’s double-helix structure in 1953.\"?",
+          "a": [
+            "DNA Double Helix & Genetic Code",
+            "Tardigrades (Water Bears)",
+            "The Human Microbiome",
+            "CRISPR-Cas9 Gene Editing"
+          ],
+          "correct": 0,
+          "why": "Watson, Crick, Franklin, and Wilkins uncovered DNA’s double-helix structure in 1953. Human DNA contains roughly 3 billion base pairs across 23 pairs of chromosomes in nearly every cell.",
+          "hint": "Topic: Genetics",
+          "subject": "biology",
+          "topic": "Genetics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "DNA Double Helix & Genetic Code",
+            "url": "https://en.wikipedia.org/wiki/DNA"
+          }
+        },
+        {
+          "id": "syn-nshwcl",
+          "q": "Which topic matches this real NOAA / Wikipedia summary: \"Reef-building corals host microscopic algae called zooxanthellae inside their tissues; the algae photosynthesize and supply up to 90% of the coral’s energy.\"?",
+          "a": [
+            "Coral Reef Symbiosis",
+            "CRISPR-Cas9 Gene Editing",
+            "Photosynthesis & Chloroplasts",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 0,
+          "why": "Reef-building corals host microscopic algae called zooxanthellae inside their tissues; the algae photosynthesize and supply up to 90% of the coral’s energy.",
+          "hint": "Topic: Ecology",
+          "subject": "biology",
+          "topic": "Ecology",
+          "difficulty": "medium",
+          "source": {
+            "label": "NOAA / Wikipedia",
+            "title": "Coral Reef Symbiosis",
+            "url": "https://en.wikipedia.org/wiki/Coral_reef"
+          }
+        },
+        {
+          "id": "syn-e2gmyg",
+          "q": "Which topic matches this real Wikipedia summary: \"Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DN\"?",
+          "a": [
+            "Coral Reef Symbiosis",
+            "Bioluminescence in Nature",
+            "Photosynthesis & Chloroplasts",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 3,
+          "why": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "hint": "Topic: Cells",
+          "subject": "biology",
+          "topic": "Cells",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Mitochondria & Cellular Energy",
+            "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+          }
+        },
+        {
+          "id": "syn-3zeo80",
+          "q": "Which topic matches this real Wikipedia summary: \"Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.\"?",
+          "a": [
+            "The Human Microbiome",
+            "CRISPR-Cas9 Gene Editing",
+            "DNA Double Helix & Genetic Code",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 0,
+          "why": "Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.",
+          "hint": "Topic: Human Body",
+          "subject": "biology",
+          "topic": "Human Body",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Human Microbiome",
+            "url": "https://en.wikipedia.org/wiki/Human_microbiome"
+          }
+        },
+        {
+          "id": "syn-1uhvvd7",
+          "q": "Which topic matches this real Wikipedia summary: \"Inside plant chloroplasts, chlorophyll absorbs sunlight to turn CO₂ and water into glucose and oxygen—forming the base of nearly every food chain on Earth.\"?",
+          "a": [
+            "Tardigrades (Water Bears)",
+            "The Human Microbiome",
+            "DNA Double Helix & Genetic Code",
+            "Photosynthesis & Chloroplasts"
+          ],
+          "correct": 3,
+          "why": "Inside plant chloroplasts, chlorophyll absorbs sunlight to turn CO₂ and water into glucose and oxygen—forming the base of nearly every food chain on Earth.",
+          "hint": "Topic: Plants",
+          "subject": "biology",
+          "topic": "Plants",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Photosynthesis & Chloroplasts",
+            "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-11hjo42",
+          "q": "Which topic matches this real Wikipedia summary: \"Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.\"?",
+          "a": [
+            "DNA Double Helix & Genetic Code",
+            "The Human Microbiome",
+            "Mitochondria & Cellular Energy",
+            "Tardigrades (Water Bears)"
+          ],
+          "correct": 3,
+          "why": "Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.",
+          "hint": "Topic: Extremophiles",
+          "subject": "biology",
+          "topic": "Extremophiles",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Tardigrades (Water Bears)",
+            "url": "https://en.wikipedia.org/wiki/Tardigrade"
+          }
+        },
+        {
+          "id": "syn-en4cpy",
+          "q": "Which topic matches this real Wikipedia summary: \"Fireflies, deep-sea anglerfish, and many jellyfish produce light through a chemical reaction involving luciferin and luciferase—used to lure prey, att\"?",
+          "a": [
+            "Bioluminescence in Nature",
+            "DNA Double Helix & Genetic Code",
+            "Coral Reef Symbiosis",
+            "Tardigrades (Water Bears)"
+          ],
+          "correct": 0,
+          "why": "Fireflies, deep-sea anglerfish, and many jellyfish produce light through a chemical reaction involving luciferin and luciferase—used to lure prey, attract mates, or camouflage in deep oceans.",
+          "hint": "Topic: Animals",
+          "subject": "biology",
+          "topic": "Animals",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Bioluminescence in Nature",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence"
+          }
+        },
+        {
+          "id": "syn-veisgy",
+          "q": "Which topic matches this real Wikipedia summary: \"Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle\"?",
+          "a": [
+            "CRISPR-Cas9 Gene Editing",
+            "Bioluminescence in Nature",
+            "Coral Reef Symbiosis",
+            "DNA Double Helix & Genetic Code"
+          ],
+          "correct": 0,
+          "why": "Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle Charpentier the 2020 Nobel Prize in Chemistry.",
+          "hint": "Topic: Biotechnology",
+          "subject": "biology",
+          "topic": "Biotechnology",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "CRISPR-Cas9 Gene Editing",
+            "url": "https://en.wikipedia.org/wiki/CRISPR"
+          }
+        },
+        {
+          "id": "syn-91ya0b",
+          "q": "Which topic matches this real Wikipedia summary: \"Watson, Crick, Franklin, and Wilkins uncovered DNA’s double-helix structure in 1953.\"?",
+          "a": [
+            "DNA Double Helix & Genetic Code",
+            "Tardigrades (Water Bears)",
+            "The Human Microbiome",
+            "CRISPR-Cas9 Gene Editing"
+          ],
+          "correct": 0,
+          "why": "Watson, Crick, Franklin, and Wilkins uncovered DNA’s double-helix structure in 1953. Human DNA contains roughly 3 billion base pairs across 23 pairs of chromosomes in nearly every cell.",
+          "hint": "Topic: Genetics",
+          "subject": "biology",
+          "topic": "Genetics",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "DNA Double Helix & Genetic Code",
+            "url": "https://en.wikipedia.org/wiki/DNA"
+          }
+        },
+        {
+          "id": "syn-nshwcl",
+          "q": "Which topic matches this real NOAA / Wikipedia summary: \"Reef-building corals host microscopic algae called zooxanthellae inside their tissues; the algae photosynthesize and supply up to 90% of the coral’s energy.\"?",
+          "a": [
+            "Coral Reef Symbiosis",
+            "CRISPR-Cas9 Gene Editing",
+            "Photosynthesis & Chloroplasts",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 0,
+          "why": "Reef-building corals host microscopic algae called zooxanthellae inside their tissues; the algae photosynthesize and supply up to 90% of the coral’s energy.",
+          "hint": "Topic: Ecology",
+          "subject": "biology",
+          "topic": "Ecology",
+          "difficulty": "medium",
+          "source": {
+            "label": "NOAA / Wikipedia",
+            "title": "Coral Reef Symbiosis",
+            "url": "https://en.wikipedia.org/wiki/Coral_reef"
+          }
+        },
+        {
+          "id": "syn-e2gmyg",
+          "q": "Which topic matches this real Wikipedia summary: \"Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DN\"?",
+          "a": [
+            "Coral Reef Symbiosis",
+            "Bioluminescence in Nature",
+            "Photosynthesis & Chloroplasts",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 3,
+          "why": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "hint": "Topic: Cells",
+          "subject": "biology",
+          "topic": "Cells",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Mitochondria & Cellular Energy",
+            "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+          }
+        },
+        {
+          "id": "syn-3zeo80",
+          "q": "Which topic matches this real Wikipedia summary: \"Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.\"?",
+          "a": [
+            "The Human Microbiome",
+            "CRISPR-Cas9 Gene Editing",
+            "DNA Double Helix & Genetic Code",
+            "Mitochondria & Cellular Energy"
+          ],
+          "correct": 0,
+          "why": "Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.",
+          "hint": "Topic: Human Body",
+          "subject": "biology",
+          "topic": "Human Body",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Human Microbiome",
+            "url": "https://en.wikipedia.org/wiki/Human_microbiome"
+          }
+        },
+        {
+          "id": "syn-1uhvvd7",
+          "q": "Which topic matches this real Wikipedia summary: \"Inside plant chloroplasts, chlorophyll absorbs sunlight to turn CO₂ and water into glucose and oxygen—forming the base of nearly every food chain on Earth.\"?",
+          "a": [
+            "Tardigrades (Water Bears)",
+            "The Human Microbiome",
+            "DNA Double Helix & Genetic Code",
+            "Photosynthesis & Chloroplasts"
+          ],
+          "correct": 3,
+          "why": "Inside plant chloroplasts, chlorophyll absorbs sunlight to turn CO₂ and water into glucose and oxygen—forming the base of nearly every food chain on Earth.",
+          "hint": "Topic: Plants",
+          "subject": "biology",
+          "topic": "Plants",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Photosynthesis & Chloroplasts",
+            "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": ""
+      },
+      "books": []
+    },
+    "tech": {
+      "section": "tech",
+      "name": "Tech & Logic",
+      "icon": "💻",
+      "color": "#22d3ee",
+      "blurb": "Computer science, AI, internet history, gadgets & engineering breakthroughs straight from the web.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.225Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-te-2",
+          "title": "Moore’s Law",
+          "summary": "Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+          "tag": "Hardware"
+        },
+        {
+          "id": "enc-te-6",
+          "title": "Open Source Software Movement",
+          "summary": "From Linux to Python and the Apache Web Server, open-source software publishes its source code under licenses that let anyone study, modify, and share improvements collaboratively.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Open-source_software",
+          "tag": "Software"
+        },
+        {
+          "id": "enc-te-7",
+          "title": "Fiber Optics & Total Internal Reflection",
+          "summary": "Hair-thin strands of ultra-pure glass transmit internet traffic across oceans as pulses of light bouncing via total internal reflection at near-light speed.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fiber-optic_communication",
+          "tag": "Telecom"
+        },
+        {
+          "id": "enc-te-5",
+          "title": "GPS & Relativity",
+          "summary": "GPS satellites orbit 20,200 km above Earth and must apply both Special and General Relativity clock corrections every day—otherwise location errors would drift by ~10 km daily!",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System",
+          "tag": "Engineering"
+        },
+        {
+          "id": "enc-te-3",
+          "title": "Public-Key Cryptography",
+          "summary": "Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+          "tag": "Security"
+        },
+        {
+          "id": "enc-te-8",
+          "title": "Quantum Computing & Qubits",
+          "summary": "Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Quantum_computing",
+          "tag": "Future Tech"
+        },
+        {
+          "id": "enc-te-1",
+          "title": "Architecture of the Internet",
+          "summary": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Internet",
+          "tag": "Networks"
+        },
+        {
+          "id": "enc-te-4",
+          "title": "Artificial Neural Networks",
+          "summary": "Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Artificial_neural_network",
+          "tag": "AI"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "syn-3msjb3",
+          "q": "Which topic matches this real Wikipedia summary: \"Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.\"?",
+          "a": [
+            "GPS & Relativity",
+            "Artificial Neural Networks",
+            "Open Source Software Movement",
+            "Quantum Computing & Qubits"
+          ],
+          "correct": 1,
+          "why": "Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.",
+          "hint": "Topic: AI",
+          "subject": "tech",
+          "topic": "AI",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Artificial Neural Networks",
+            "url": "https://en.wikipedia.org/wiki/Artificial_neural_network"
+          }
+        },
+        {
+          "id": "syn-ninu8c",
+          "q": "Which topic matches this real Wikipedia summary: \"Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.\"?",
+          "a": [
+            "Moore’s Law",
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Quantum Computing & Qubits"
+          ],
+          "correct": 3,
+          "why": "Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.",
+          "hint": "Topic: Future Tech",
+          "subject": "tech",
+          "topic": "Future Tech",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Quantum Computing & Qubits",
+            "url": "https://en.wikipedia.org/wiki/Quantum_computing"
+          }
+        },
+        {
+          "id": "syn-4w1qgx",
+          "q": "Which topic matches this real Wikipedia summary: \"From Linux to Python and the Apache Web Server, open-source software publishes its source code under licenses that let anyone study, modify, and share improvements collaboratively.\"?",
+          "a": [
+            "Open Source Software Movement",
+            "Artificial Neural Networks",
+            "Fiber Optics & Total Internal Reflection",
+            "Architecture of the Internet"
+          ],
+          "correct": 0,
+          "why": "From Linux to Python and the Apache Web Server, open-source software publishes its source code under licenses that let anyone study, modify, and share improvements collaboratively.",
+          "hint": "Topic: Software",
+          "subject": "tech",
+          "topic": "Software",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Open Source Software Movement",
+            "url": "https://en.wikipedia.org/wiki/Open-source_software"
+          }
+        },
+        {
+          "id": "syn-qdf2u0",
+          "q": "Which topic matches this real Wikipedia summary: \"GPS satellites orbit 20,200 km above Earth and must apply both Special and General Relativity clock corrections every day—otherwise location errors would drift by ~10 km daily!\"?",
+          "a": [
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Fiber Optics & Total Internal Reflection",
+            "Artificial Neural Networks"
+          ],
+          "correct": 1,
+          "why": "GPS satellites orbit 20,200 km above Earth and must apply both Special and General Relativity clock corrections every day—otherwise location errors would drift by ~10 km daily!",
+          "hint": "Topic: Engineering",
+          "subject": "tech",
+          "topic": "Engineering",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "GPS & Relativity",
+            "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+          }
+        },
+        {
+          "id": "syn-gwg5a2",
+          "q": "Which topic matches this real Wikipedia summary: \"The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.\"?",
+          "a": [
+            "Artificial Neural Networks",
+            "Moore’s Law",
+            "Architecture of the Internet",
+            "GPS & Relativity"
+          ],
+          "correct": 2,
+          "why": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "hint": "Topic: Networks",
+          "subject": "tech",
+          "topic": "Networks",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Architecture of the Internet",
+            "url": "https://en.wikipedia.org/wiki/Internet"
+          }
+        },
+        {
+          "id": "syn-1l13gy5",
+          "q": "Which topic matches this real Wikipedia summary: \"Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.\"?",
+          "a": [
+            "Artificial Neural Networks",
+            "Open Source Software Movement",
+            "Architecture of the Internet",
+            "Public-Key Cryptography"
+          ],
+          "correct": 3,
+          "why": "Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.",
+          "hint": "Topic: Security",
+          "subject": "tech",
+          "topic": "Security",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Public-Key Cryptography",
+            "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+          }
+        },
+        {
+          "id": "syn-1f4nt21",
+          "q": "Which topic matches this real Wikipedia summary: \"Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.\"?",
+          "a": [
+            "Open Source Software Movement",
+            "Architecture of the Internet",
+            "Public-Key Cryptography",
+            "Moore’s Law"
+          ],
+          "correct": 3,
+          "why": "Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.",
+          "hint": "Topic: Hardware",
+          "subject": "tech",
+          "topic": "Hardware",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Moore’s Law",
+            "url": "https://en.wikipedia.org/wiki/Moore%27s_law"
+          }
+        },
+        {
+          "id": "syn-rzxrha",
+          "q": "Which topic matches this real Wikipedia summary: \"Hair-thin strands of ultra-pure glass transmit internet traffic across oceans as pulses of light bouncing via total internal reflection at near-light speed.\"?",
+          "a": [
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Quantum Computing & Qubits",
+            "Fiber Optics & Total Internal Reflection"
+          ],
+          "correct": 3,
+          "why": "Hair-thin strands of ultra-pure glass transmit internet traffic across oceans as pulses of light bouncing via total internal reflection at near-light speed.",
+          "hint": "Topic: Telecom",
+          "subject": "tech",
+          "topic": "Telecom",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Fiber Optics & Total Internal Reflection",
+            "url": "https://en.wikipedia.org/wiki/Fiber-optic_communication"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "syn-3msjb3",
+          "q": "Which topic matches this real Wikipedia summary: \"Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.\"?",
+          "a": [
+            "GPS & Relativity",
+            "Artificial Neural Networks",
+            "Open Source Software Movement",
+            "Quantum Computing & Qubits"
+          ],
+          "correct": 1,
+          "why": "Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.",
+          "hint": "Topic: AI",
+          "subject": "tech",
+          "topic": "AI",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Artificial Neural Networks",
+            "url": "https://en.wikipedia.org/wiki/Artificial_neural_network"
+          }
+        },
+        {
+          "id": "syn-ninu8c",
+          "q": "Which topic matches this real Wikipedia summary: \"Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.\"?",
+          "a": [
+            "Moore’s Law",
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Quantum Computing & Qubits"
+          ],
+          "correct": 3,
+          "why": "Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.",
+          "hint": "Topic: Future Tech",
+          "subject": "tech",
+          "topic": "Future Tech",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Quantum Computing & Qubits",
+            "url": "https://en.wikipedia.org/wiki/Quantum_computing"
+          }
+        },
+        {
+          "id": "syn-4w1qgx",
+          "q": "Which topic matches this real Wikipedia summary: \"From Linux to Python and the Apache Web Server, open-source software publishes its source code under licenses that let anyone study, modify, and share improvements collaboratively.\"?",
+          "a": [
+            "Open Source Software Movement",
+            "Artificial Neural Networks",
+            "Fiber Optics & Total Internal Reflection",
+            "Architecture of the Internet"
+          ],
+          "correct": 0,
+          "why": "From Linux to Python and the Apache Web Server, open-source software publishes its source code under licenses that let anyone study, modify, and share improvements collaboratively.",
+          "hint": "Topic: Software",
+          "subject": "tech",
+          "topic": "Software",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Open Source Software Movement",
+            "url": "https://en.wikipedia.org/wiki/Open-source_software"
+          }
+        },
+        {
+          "id": "syn-qdf2u0",
+          "q": "Which topic matches this real Wikipedia summary: \"GPS satellites orbit 20,200 km above Earth and must apply both Special and General Relativity clock corrections every day—otherwise location errors would drift by ~10 km daily!\"?",
+          "a": [
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Fiber Optics & Total Internal Reflection",
+            "Artificial Neural Networks"
+          ],
+          "correct": 1,
+          "why": "GPS satellites orbit 20,200 km above Earth and must apply both Special and General Relativity clock corrections every day—otherwise location errors would drift by ~10 km daily!",
+          "hint": "Topic: Engineering",
+          "subject": "tech",
+          "topic": "Engineering",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "GPS & Relativity",
+            "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+          }
+        },
+        {
+          "id": "syn-gwg5a2",
+          "q": "Which topic matches this real Wikipedia summary: \"The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.\"?",
+          "a": [
+            "Artificial Neural Networks",
+            "Moore’s Law",
+            "Architecture of the Internet",
+            "GPS & Relativity"
+          ],
+          "correct": 2,
+          "why": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "hint": "Topic: Networks",
+          "subject": "tech",
+          "topic": "Networks",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Architecture of the Internet",
+            "url": "https://en.wikipedia.org/wiki/Internet"
+          }
+        },
+        {
+          "id": "syn-1l13gy5",
+          "q": "Which topic matches this real Wikipedia summary: \"Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.\"?",
+          "a": [
+            "Artificial Neural Networks",
+            "Open Source Software Movement",
+            "Architecture of the Internet",
+            "Public-Key Cryptography"
+          ],
+          "correct": 3,
+          "why": "Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.",
+          "hint": "Topic: Security",
+          "subject": "tech",
+          "topic": "Security",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Public-Key Cryptography",
+            "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+          }
+        },
+        {
+          "id": "syn-1f4nt21",
+          "q": "Which topic matches this real Wikipedia summary: \"Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.\"?",
+          "a": [
+            "Open Source Software Movement",
+            "Architecture of the Internet",
+            "Public-Key Cryptography",
+            "Moore’s Law"
+          ],
+          "correct": 3,
+          "why": "Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.",
+          "hint": "Topic: Hardware",
+          "subject": "tech",
+          "topic": "Hardware",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Moore’s Law",
+            "url": "https://en.wikipedia.org/wiki/Moore%27s_law"
+          }
+        },
+        {
+          "id": "syn-rzxrha",
+          "q": "Which topic matches this real Wikipedia summary: \"Hair-thin strands of ultra-pure glass transmit internet traffic across oceans as pulses of light bouncing via total internal reflection at near-light speed.\"?",
+          "a": [
+            "Architecture of the Internet",
+            "GPS & Relativity",
+            "Quantum Computing & Qubits",
+            "Fiber Optics & Total Internal Reflection"
+          ],
+          "correct": 3,
+          "why": "Hair-thin strands of ultra-pure glass transmit internet traffic across oceans as pulses of light bouncing via total internal reflection at near-light speed.",
+          "hint": "Topic: Telecom",
+          "subject": "tech",
+          "topic": "Telecom",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Fiber Optics & Total Internal Reflection",
+            "url": "https://en.wikipedia.org/wiki/Fiber-optic_communication"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": ""
+      },
+      "books": []
+    },
+    "daily": {
+      "section": "daily",
+      "name": "Daily Web Pulse",
+      "icon": "🌐",
+      "color": "#d4ff3f",
+      "blurb": "Daily aggregate of Wikipedia On This Day, Featured Article, NASA Space, World Countries & Open Trivia.",
+      "date": "2026-12-24",
+      "fetchedAt": "2026-12-24T15:50:23.240Z",
+      "liveWebCount": 0,
+      "sources": [
+        "QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)"
+      ],
+      "articles": [
+        {
+          "id": "enc-bi-2",
+          "title": "Mitochondria & Cellular Energy",
+          "summary": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mitochondrion",
+          "tag": "Cells"
+        },
+        {
+          "id": "enc-ma-8",
+          "title": "Infinity & Cantor’s Uncountability",
+          "summary": "Georg Cantor proved in 1891 that some infinities are strictly larger than others—the set of real numbers between 0 and 1 is uncountably infinite, strictly larger than all natural numbers.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument",
+          "tag": "Set Theory"
+        },
+        {
+          "id": "enc-af-3",
+          "title": "The Niger Delta & River Niger",
+          "summary": "At roughly 4,180 km, the River Niger is the third-longest river in Africa, curving in a giant boomerang through West Africa before emptying into the Gulf of Guinea through Nigeria’s vast delta.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Niger_River",
+          "tag": "Geography"
+        },
+        {
+          "id": "enc-ma-6",
+          "title": "Gödel’s Incompleteness Theorems",
+          "summary": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
+          "tag": "Logic"
+        },
+        {
+          "id": "enc-sp-2",
+          "title": "Mars & Perseverance Rover",
+          "summary": "NASA’s Perseverance rover landed in Jezero Crater on Mars in 2021 to search for ancient microbial fossils and cache rock samples for future return to Earth.",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
+          "tag": "Mars"
+        },
+        {
+          "id": "enc-bi-5",
+          "title": "The Human Microbiome",
+          "summary": "Trillions of bacteria, fungi, and microbes live on and inside the human body—especially the gut—aiding digestion, synthesizing vitamins, and training the immune system.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Human_microbiome",
+          "tag": "Human Body"
+        },
+        {
+          "id": "enc-ma-3",
+          "title": "Euler’s Identity",
+          "summary": "Euler’s equation e^(iπ) + 1 = 0 links five of the most fundamental constants in mathematics—e, i, π, 1, and 0—in a single astonishingly concise identity.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Euler%27s_identity",
+          "tag": "Analysis"
+        },
+        {
+          "id": "enc-sp-4",
+          "title": "Europa (Jupiter’s Icy Moon)",
+          "summary": "Beneath Europa’s cracked icy crust lies a vast salty liquid ocean that may hold more liquid water than all of Earth’s oceans combined—making it a prime target in the search for life.",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/jupiter/moons/europa/",
+          "tag": "Moons"
+        },
+        {
+          "id": "enc-te-4",
+          "title": "Artificial Neural Networks",
+          "summary": "Inspired loosely by biological neurons, deep neural networks stack layers of mathematical weights to learn patterns in language, images, code, and scientific data.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Artificial_neural_network",
+          "tag": "AI"
+        },
+        {
+          "id": "enc-te-2",
+          "title": "Moore’s Law",
+          "summary": "Observed by Intel co-founder Gordon Moore in 1965, the number of transistors on a microchip roughly doubles every two years, driving exponential growth in computing power.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+          "tag": "Hardware"
+        },
+        {
+          "id": "enc-te-3",
+          "title": "Public-Key Cryptography",
+          "summary": "Modern web security (HTTPS) and digital signatures rely on asymmetric key pairs—a public key to encrypt and a private key to decrypt—ensuring privacy across open networks.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+          "tag": "Security"
+        },
+        {
+          "id": "enc-gk-3",
+          "title": "The Renaissance",
+          "summary": "Flowering across Europe from the 14th to 17th century, the Renaissance revived classical learning and produced transformative figures like Leonardo da Vinci, Michelangelo, and Copernicus.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Renaissance",
+          "tag": "History"
+        },
+        {
+          "id": "enc-af-2",
+          "title": "Timbuktu & the Manuscripts of Mali",
+          "summary": "In the 15th and 16th centuries, Timbuktu’s Sankore Mosque and scholars preserved hundreds of thousands of manuscripts on astronomy, law, mathematics, and medicine.",
+          "source": "UNESCO / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Timbuktu_manuscripts",
+          "tag": "Scholarship"
+        },
+        {
+          "id": "enc-gk-4",
+          "title": "The International Space Station (ISS)",
+          "summary": "Orbiting Earth roughly every 90 minutes at ~28,000 km/h, the ISS is a multinational laboratory continuously inhabited by humans since November 2000.",
+          "source": "NASA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "tag": "Human Achievement"
+        },
+        {
+          "id": "enc-bi-8",
+          "title": "Tardigrades (Water Bears)",
+          "summary": "Microscopic eight-legged tardigrades can enter a dehydrated state called a tun, surviving extreme radiation, the vacuum of outer space, and temperatures near absolute zero.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tardigrade",
+          "tag": "Extremophiles"
+        },
+        {
+          "id": "enc-gk-8",
+          "title": "The Works of William Shakespeare",
+          "summary": "Widely regarded as the greatest writer in the English language, Shakespeare wrote 39 plays and over 150 sonnets, coining hundreds of phrases still spoken daily such as \"break the ice\" and \"wild-goose chase\".",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
+          "tag": "Literature"
+        },
+        {
+          "id": "enc-af-5",
+          "title": "Trans-Saharan Trade & Gold-Salt Routes",
+          "summary": "For over a millennium, camel caravans carried gold, salt, textiles, books, and ideas across the Sahara, linking West African empires like Ghana, Mali, and Songhai to North Africa and Europe.",
+          "source": "UNESCO / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Trans-Saharan_trade",
+          "tag": "Economy & History"
+        },
+        {
+          "id": "enc-ma-4",
+          "title": "The Fibonacci Sequence",
+          "summary": "Each number in the Fibonacci sequence is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, 13, 21…). The ratio between consecutive terms converges to the Golden Ratio φ ≈ 1.618.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+          "tag": "Patterns"
+        },
+        {
+          "id": "enc-te-8",
+          "title": "Quantum Computing & Qubits",
+          "summary": "Unlike classical bits (0 or 1), quantum computers use qubits that leverage superposition and entanglement to solve specialized optimization and molecular simulation problems.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Quantum_computing",
+          "tag": "Future Tech"
+        },
+        {
+          "id": "enc-sp-6",
+          "title": "The Aurora Borealis",
+          "summary": "Earth’s magnetic field guides charged solar wind particles toward the poles, where they collide with atmospheric oxygen and nitrogen to shimmer green, purple, and red.",
+          "source": "NASA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aurora",
+          "tag": "Earth & Sun"
+        },
+        {
+          "id": "enc-af-4",
+          "title": "Table Mountain, Cape Town",
+          "summary": "Over 600 million years old—older than the Himalayas and Andes—flat-topped Table Mountain is one of the world’s oldest mountains and hosts thousands of endemic fynbos plant species.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Table_Mountain",
+          "tag": "Natural Wonders"
+        },
+        {
+          "id": "enc-te-1",
+          "title": "Architecture of the Internet",
+          "summary": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Internet",
+          "tag": "Networks"
+        },
+        {
+          "id": "enc-sp-1",
+          "title": "Sagittarius A*",
+          "summary": "At the center of our Milky Way galaxy lies Sagittarius A*, a supermassive black hole roughly 4 million times the mass of our Sun, imaged by the Event Horizon Telescope in 2022.",
+          "source": "NASA / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+          "tag": "Black Holes"
+        },
+        {
+          "id": "enc-bi-4",
+          "title": "CRISPR-Cas9 Gene Editing",
+          "summary": "Adapted from a natural bacterial immune defense, CRISPR-Cas9 allows scientists to edit precise DNA sequences and earned Jennifer Doudna and Emmanuelle Charpentier the 2020 Nobel Prize in Chemistry.",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/CRISPR",
+          "tag": "Biotechnology"
+        }
+      ],
+      "triviaQuestions": [],
+      "quizQuestions": [
+        {
+          "id": "ctry-cur-nz12og",
+          "q": "What currency is used in India 🇮🇳?",
+          "a": [
+            "Indian rupee (₹)",
+            "New Zealand dollar ($)",
+            "Kenyan shilling (KSh)",
+            "Moroccan dirham"
+          ],
+          "correct": 0,
+          "why": "India uses the Indian rupee (₹). Its capital is New Delhi in Asia.",
+          "hint": "Think of the local currency of New Delhi.",
+          "subject": "general",
+          "topic": "World Currencies",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "India",
+            "url": "https://en.wikipedia.org/wiki/India"
+          }
+        },
+        {
+          "id": "ctry-flg-oamq59",
+          "q": "Which nation uses the flag 🇩🇪 and is located in Europe?",
+          "a": [
+            "Rwanda",
+            "Germany",
+            "Canada",
+            "Brazil"
+          ],
+          "correct": 1,
+          "why": "Germany (🇩🇪) has its capital in Berlin and speaks German.",
+          "hint": "Capital: Berlin",
+          "subject": "general",
+          "topic": "Flags & Nations",
+          "difficulty": "easy",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Germany"
+          }
+        },
+        {
+          "id": "syn-dwaaaa",
+          "q": "Which topic matches this real NASA summary: \"NASA’s Perseverance rover landed in Jezero Crater on Mars in 2021 to search for ancient microbial fossils and cache rock samples for future return to Earth.\"?",
+          "a": [
+            "Mars & Perseverance Rover",
+            "Architecture of the Internet",
+            "Artificial Neural Networks",
+            "CRISPR-Cas9 Gene Editing"
+          ],
+          "correct": 0,
+          "why": "NASA’s Perseverance rover landed in Jezero Crater on Mars in 2021 to search for ancient microbial fossils and cache rock samples for future return to Earth.",
+          "hint": "Topic: Mars",
+          "subject": "daily",
+          "topic": "Mars",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA",
+            "title": "Mars & Perseverance Rover",
+            "url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+          }
+        },
+        {
+          "id": "syn-zts490",
+          "q": "Which topic matches this real UNESCO summary: \"UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.\"?",
+          "a": [
+            "Great Zimbabwe",
+            "Table Mountain, Cape Town",
+            "World Heritage Sites",
+            "The James Webb Space Telescope"
+          ],
+          "correct": 2,
+          "why": "UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.",
+          "hint": "Topic: Culture",
+          "subject": "daily",
+          "topic": "Culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO",
+            "title": "World Heritage Sites",
+            "url": "https://whc.unesco.org/en/list/"
+          }
+        },
+        {
+          "id": "ctry-cap-2scw6g",
+          "q": "What is the capital city of South Korea 🇰🇷?",
+          "a": [
+            "Oslo",
+            "Tokyo",
+            "New Delhi",
+            "Seoul"
+          ],
+          "correct": 3,
+          "why": "Seoul is the capital of South Korea (Asia). Population: 51,784,059 · Currency: South Korean won (₩).",
+          "hint": "Region: Asia · Eastern Asia",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "South Korea",
+            "url": "https://en.wikipedia.org/wiki/South_Korea"
+          }
+        },
+        {
+          "id": "syn-gwg5a2",
+          "q": "Which topic matches this real Wikipedia summary: \"The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.\"?",
+          "a": [
+            "Great Zimbabwe",
+            "Architecture of the Internet",
+            "Mitochondria & Cellular Energy",
+            "The Works of William Shakespeare"
+          ],
+          "correct": 1,
+          "why": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "hint": "Topic: Networks",
+          "subject": "daily",
+          "topic": "Networks",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Architecture of the Internet",
+            "url": "https://en.wikipedia.org/wiki/Internet"
+          }
+        },
+        {
+          "id": "syn-idwrww",
+          "q": "Which topic matches this real Wikipedia summary: \"Opened in 1869 and 1914 respectively, the Suez Canal links the Mediterranean and Red Seas while the Panama Canal connects the Atlantic and Pacific Oceans, transforming global trade.\"?",
+          "a": [
+            "The Great Barrier Reef",
+            "Voyager 1 in Interstellar Space",
+            "The Suez & Panama Canals",
+            "DNA Double Helix & Genetic Code"
+          ],
+          "correct": 2,
+          "why": "Opened in 1869 and 1914 respectively, the Suez Canal links the Mediterranean and Red Seas while the Panama Canal connects the Atlantic and Pacific Oceans, transforming global trade.",
+          "hint": "Topic: Geography",
+          "subject": "daily",
+          "topic": "Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Suez & Panama Canals",
+            "url": "https://en.wikipedia.org/wiki/Suez_Canal"
+          }
+        },
+        {
+          "id": "syn-e2gmyg",
+          "q": "Which topic matches this real Wikipedia summary: \"Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DN\"?",
+          "a": [
+            "Fiber Optics & Total Internal Reflection",
+            "The International Space Station (ISS)",
+            "Mitochondria & Cellular Energy",
+            "Pi (π)"
+          ],
+          "correct": 2,
+          "why": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "hint": "Topic: Cells",
+          "subject": "daily",
+          "topic": "Cells",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Mitochondria & Cellular Energy",
+            "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+          }
+        },
+        {
+          "id": "syn-uzmcad",
+          "q": "Which topic matches this real Wikipedia summary: \"Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.\"?",
+          "a": [
+            "The Suez & Panama Canals",
+            "Artificial Neural Networks",
+            "The Human Microbiome",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 3,
+          "why": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "hint": "Topic: Logic",
+          "subject": "daily",
+          "topic": "Logic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Gödel’s Incompleteness Theorems",
+            "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems"
+          }
+        },
+        {
+          "id": "ctry-cap-1nwdpmw",
+          "q": "What is the capital city of Egypt 🇪🇬?",
+          "a": [
+            "Seoul",
+            "Wellington",
+            "Cairo",
+            "Abuja"
+          ],
+          "correct": 2,
+          "why": "Cairo is the capital of Egypt (Africa). Population: 112,716,598 · Currency: Egyptian pound (E£).",
+          "hint": "Region: Africa · Northern Africa",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Egypt",
+            "url": "https://en.wikipedia.org/wiki/Egypt"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "ctry-cur-nz12og",
+          "q": "What currency is used in India 🇮🇳?",
+          "a": [
+            "Indian rupee (₹)",
+            "New Zealand dollar ($)",
+            "Kenyan shilling (KSh)",
+            "Moroccan dirham"
+          ],
+          "correct": 0,
+          "why": "India uses the Indian rupee (₹). Its capital is New Delhi in Asia.",
+          "hint": "Think of the local currency of New Delhi.",
+          "subject": "general",
+          "topic": "World Currencies",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "India",
+            "url": "https://en.wikipedia.org/wiki/India"
+          }
+        },
+        {
+          "id": "ctry-flg-oamq59",
+          "q": "Which nation uses the flag 🇩🇪 and is located in Europe?",
+          "a": [
+            "Rwanda",
+            "Germany",
+            "Canada",
+            "Brazil"
+          ],
+          "correct": 1,
+          "why": "Germany (🇩🇪) has its capital in Berlin and speaks German.",
+          "hint": "Capital: Berlin",
+          "subject": "general",
+          "topic": "Flags & Nations",
+          "difficulty": "easy",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Germany"
+          }
+        },
+        {
+          "id": "syn-dwaaaa",
+          "q": "Which topic matches this real NASA summary: \"NASA’s Perseverance rover landed in Jezero Crater on Mars in 2021 to search for ancient microbial fossils and cache rock samples for future return to Earth.\"?",
+          "a": [
+            "Mars & Perseverance Rover",
+            "Architecture of the Internet",
+            "Artificial Neural Networks",
+            "CRISPR-Cas9 Gene Editing"
+          ],
+          "correct": 0,
+          "why": "NASA’s Perseverance rover landed in Jezero Crater on Mars in 2021 to search for ancient microbial fossils and cache rock samples for future return to Earth.",
+          "hint": "Topic: Mars",
+          "subject": "daily",
+          "topic": "Mars",
+          "difficulty": "medium",
+          "source": {
+            "label": "NASA",
+            "title": "Mars & Perseverance Rover",
+            "url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+          }
+        },
+        {
+          "id": "syn-zts490",
+          "q": "Which topic matches this real UNESCO summary: \"UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.\"?",
+          "a": [
+            "Great Zimbabwe",
+            "Table Mountain, Cape Town",
+            "World Heritage Sites",
+            "The James Webb Space Telescope"
+          ],
+          "correct": 2,
+          "why": "UNESCO designates cultural and natural sites around the globe—including the Pyramids of Giza, Great Wall of China, and Serengeti—as having outstanding universal value to humanity.",
+          "hint": "Topic: Culture",
+          "subject": "daily",
+          "topic": "Culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "UNESCO",
+            "title": "World Heritage Sites",
+            "url": "https://whc.unesco.org/en/list/"
+          }
+        },
+        {
+          "id": "ctry-cap-2scw6g",
+          "q": "What is the capital city of South Korea 🇰🇷?",
+          "a": [
+            "Oslo",
+            "Tokyo",
+            "New Delhi",
+            "Seoul"
+          ],
+          "correct": 3,
+          "why": "Seoul is the capital of South Korea (Asia). Population: 51,784,059 · Currency: South Korean won (₩).",
+          "hint": "Region: Asia · Eastern Asia",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "South Korea",
+            "url": "https://en.wikipedia.org/wiki/South_Korea"
+          }
+        },
+        {
+          "id": "syn-gwg5a2",
+          "q": "Which topic matches this real Wikipedia summary: \"The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.\"?",
+          "a": [
+            "Great Zimbabwe",
+            "Architecture of the Internet",
+            "Mitochondria & Cellular Energy",
+            "The Works of William Shakespeare"
+          ],
+          "correct": 1,
+          "why": "The Internet is a global network of networks communicating via standardized TCP/IP protocols—evolving from ARPANET (1969) into a fabric connecting over 5 billion people worldwide.",
+          "hint": "Topic: Networks",
+          "subject": "daily",
+          "topic": "Networks",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Architecture of the Internet",
+            "url": "https://en.wikipedia.org/wiki/Internet"
+          }
+        },
+        {
+          "id": "syn-idwrww",
+          "q": "Which topic matches this real Wikipedia summary: \"Opened in 1869 and 1914 respectively, the Suez Canal links the Mediterranean and Red Seas while the Panama Canal connects the Atlantic and Pacific Oceans, transforming global trade.\"?",
+          "a": [
+            "The Great Barrier Reef",
+            "Voyager 1 in Interstellar Space",
+            "The Suez & Panama Canals",
+            "DNA Double Helix & Genetic Code"
+          ],
+          "correct": 2,
+          "why": "Opened in 1869 and 1914 respectively, the Suez Canal links the Mediterranean and Red Seas while the Panama Canal connects the Atlantic and Pacific Oceans, transforming global trade.",
+          "hint": "Topic: Geography",
+          "subject": "daily",
+          "topic": "Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "The Suez & Panama Canals",
+            "url": "https://en.wikipedia.org/wiki/Suez_Canal"
+          }
+        },
+        {
+          "id": "syn-e2gmyg",
+          "q": "Which topic matches this real Wikipedia summary: \"Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DN\"?",
+          "a": [
+            "Fiber Optics & Total Internal Reflection",
+            "The International Space Station (ISS)",
+            "Mitochondria & Cellular Energy",
+            "Pi (π)"
+          ],
+          "correct": 2,
+          "why": "Known as the powerhouse of the cell, mitochondria generate most of a cell’s ATP energy through respiration and carry their own maternally inherited DNA—evidence of ancient endosymbiosis.",
+          "hint": "Topic: Cells",
+          "subject": "daily",
+          "topic": "Cells",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Mitochondria & Cellular Energy",
+            "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+          }
+        },
+        {
+          "id": "syn-uzmcad",
+          "q": "Which topic matches this real Wikipedia summary: \"Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.\"?",
+          "a": [
+            "The Suez & Panama Canals",
+            "Artificial Neural Networks",
+            "The Human Microbiome",
+            "Gödel’s Incompleteness Theorems"
+          ],
+          "correct": 3,
+          "why": "Kurt Gödel proved in 1931 that in any consistent mathematical system capable of basic arithmetic, there exist true statements that cannot be proven within the system itself.",
+          "hint": "Topic: Logic",
+          "subject": "daily",
+          "topic": "Logic",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia",
+            "title": "Gödel’s Incompleteness Theorems",
+            "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems"
+          }
+        },
+        {
+          "id": "ctry-cap-1nwdpmw",
+          "q": "What is the capital city of Egypt 🇪🇬?",
+          "a": [
+            "Seoul",
+            "Wellington",
+            "Cairo",
+            "Abuja"
+          ],
+          "correct": 2,
+          "why": "Cairo is the capital of Egypt (Africa). Population: 112,716,598 · Currency: Egyptian pound (E£).",
+          "hint": "Region: Africa · Northern Africa",
+          "subject": "general",
+          "topic": "World Geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "REST Countries / Wikipedia",
+            "title": "Egypt",
+            "url": "https://en.wikipedia.org/wiki/Egypt"
+          }
+        }
+      ],
+      "nasaItems": [],
+      "countries": [
+        {
+          "name": "Nigeria",
+          "capital": "Abuja",
+          "region": "Africa",
+          "subregion": "Western Africa",
+          "population": 223804632,
+          "currencies": "Nigerian naira (₦)",
+          "languages": "English",
+          "flag": "🇳🇬",
+          "area": 923768,
+          "wiki": "https://en.wikipedia.org/wiki/Nigeria"
+        },
+        {
+          "name": "Egypt",
+          "capital": "Cairo",
+          "region": "Africa",
+          "subregion": "Northern Africa",
+          "population": 112716598,
+          "currencies": "Egyptian pound (E£)",
+          "languages": "Arabic",
+          "flag": "🇪🇬",
+          "area": 1002450,
+          "wiki": "https://en.wikipedia.org/wiki/Egypt"
+        },
+        {
+          "name": "South Africa",
+          "capital": "Pretoria",
+          "region": "Africa",
+          "subregion": "Southern Africa",
+          "population": 60414495,
+          "currencies": "South African rand (R)",
+          "languages": "Zulu, Xhosa, English + 9 more",
+          "flag": "🇿🇦",
+          "area": 1221037,
+          "wiki": "https://en.wikipedia.org/wiki/South_Africa"
+        },
+        {
+          "name": "Kenya",
+          "capital": "Nairobi",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 55100586,
+          "currencies": "Kenyan shilling (KSh)",
+          "languages": "Swahili, English",
+          "flag": "🇰🇪",
+          "area": 580367,
+          "wiki": "https://en.wikipedia.org/wiki/Kenya"
+        },
+        {
+          "name": "Ghana",
+          "capital": "Accra",
+          "region": "Africa",
+          "subregion": "Western Africa",
+          "population": 34121985,
+          "currencies": "Ghanaian cedi (₵)",
+          "languages": "English",
+          "flag": "🇬🇭",
+          "area": 238533,
+          "wiki": "https://en.wikipedia.org/wiki/Ghana"
+        },
+        {
+          "name": "Ethiopia",
+          "capital": "Addis Ababa",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 126527060,
+          "currencies": "Ethiopian birr (Br)",
+          "languages": "Amharic",
+          "flag": "🇪🇹",
+          "area": 1104300,
+          "wiki": "https://en.wikipedia.org/wiki/Ethiopia"
+        },
+        {
+          "name": "Morocco",
+          "capital": "Rabat",
+          "region": "Africa",
+          "subregion": "Northern Africa",
+          "population": 37840044,
+          "currencies": "Moroccan dirham",
+          "languages": "Arabic, Tamazight",
+          "flag": "🇲🇦",
+          "area": 446550,
+          "wiki": "https://en.wikipedia.org/wiki/Morocco"
+        },
+        {
+          "name": "Rwanda",
+          "capital": "Kigali",
+          "region": "Africa",
+          "subregion": "Eastern Africa",
+          "population": 14294683,
+          "currencies": "Rwandan franc (FRw)",
+          "languages": "Kinyarwanda, English, French",
+          "flag": "🇷🇼",
+          "area": 26338,
+          "wiki": "https://en.wikipedia.org/wiki/Rwanda"
+        },
+        {
+          "name": "Japan",
+          "capital": "Tokyo",
+          "region": "Asia",
+          "subregion": "Eastern Asia",
+          "population": 123294513,
+          "currencies": "Japanese yen (¥)",
+          "languages": "Japanese",
+          "flag": "🇯🇵",
+          "area": 377930,
+          "wiki": "https://en.wikipedia.org/wiki/Japan"
+        },
+        {
+          "name": "Brazil",
+          "capital": "Brasília",
+          "region": "Americas",
+          "subregion": "South America",
+          "population": 216422446,
+          "currencies": "Brazilian real (R$)",
+          "languages": "Portuguese",
+          "flag": "🇧🇷",
+          "area": 8515767,
+          "wiki": "https://en.wikipedia.org/wiki/Brazil"
+        },
+        {
+          "name": "Canada",
+          "capital": "Ottawa",
+          "region": "Americas",
+          "subregion": "North America",
+          "population": 38781291,
+          "currencies": "Canadian dollar ($)",
+          "languages": "English, French",
+          "flag": "🇨🇦",
+          "area": 9984670,
+          "wiki": "https://en.wikipedia.org/wiki/Canada"
+        },
+        {
+          "name": "Germany",
+          "capital": "Berlin",
+          "region": "Europe",
+          "subregion": "Western Europe",
+          "population": 83294633,
+          "currencies": "Euro (€)",
+          "languages": "German",
+          "flag": "🇩🇪",
+          "area": 357114,
+          "wiki": "https://en.wikipedia.org/wiki/Germany"
+        },
+        {
+          "name": "France",
+          "capital": "Paris",
+          "region": "Europe",
+          "subregion": "Western Europe",
+          "population": 64756584,
+          "currencies": "Euro (€)",
+          "languages": "French",
+          "flag": "🇫🇷",
+          "area": 551695,
+          "wiki": "https://en.wikipedia.org/wiki/France"
+        },
+        {
+          "name": "India",
+          "capital": "New Delhi",
+          "region": "Asia",
+          "subregion": "Southern Asia",
+          "population": 1428627663,
+          "currencies": "Indian rupee (₹)",
+          "languages": "Hindi, English + 21 official",
+          "flag": "🇮🇳",
+          "area": 3287263,
+          "wiki": "https://en.wikipedia.org/wiki/India"
+        },
+        {
+          "name": "Australia",
+          "capital": "Canberra",
+          "region": "Oceania",
+          "subregion": "Australia and New Zealand",
+          "population": 26439111,
+          "currencies": "Australian dollar ($)",
+          "languages": "English",
+          "flag": "🇦🇺",
+          "area": 7692024,
+          "wiki": "https://en.wikipedia.org/wiki/Australia"
+        },
+        {
+          "name": "Argentina",
+          "capital": "Buenos Aires",
+          "region": "Americas",
+          "subregion": "South America",
+          "population": 45773884,
+          "currencies": "Argentine peso ($)",
+          "languages": "Spanish",
+          "flag": "🇦🇷",
+          "area": 2780400,
+          "wiki": "https://en.wikipedia.org/wiki/Argentina"
+        },
+        {
+          "name": "Norway",
+          "capital": "Oslo",
+          "region": "Europe",
+          "subregion": "Northern Europe",
+          "population": 5474360,
+          "currencies": "Norwegian krone (kr)",
+          "languages": "Norwegian, Sami",
+          "flag": "🇳🇴",
+          "area": 323802,
+          "wiki": "https://en.wikipedia.org/wiki/Norway"
+        },
+        {
+          "name": "South Korea",
+          "capital": "Seoul",
+          "region": "Asia",
+          "subregion": "Eastern Asia",
+          "population": 51784059,
+          "currencies": "South Korean won (₩)",
+          "languages": "Korean",
+          "flag": "🇰🇷",
+          "area": 100210,
+          "wiki": "https://en.wikipedia.org/wiki/South_Korea"
+        },
+        {
+          "name": "New Zealand",
+          "capital": "Wellington",
+          "region": "Oceania",
+          "subregion": "Australia and New Zealand",
+          "population": 5228100,
+          "currencies": "New Zealand dollar ($)",
+          "languages": "English, Māori",
+          "flag": "🇳🇿",
+          "area": 268838,
+          "wiki": "https://en.wikipedia.org/wiki/New_Zealand"
+        },
+        {
+          "name": "Mexico",
+          "capital": "Mexico City",
+          "region": "Americas",
+          "subregion": "North America",
+          "population": 128455567,
+          "currencies": "Mexican peso ($)",
+          "languages": "Spanish",
+          "flag": "🇲🇽",
+          "area": 1964375,
+          "wiki": "https://en.wikipedia.org/wiki/Mexico"
+        }
+      ],
+      "onThisDay": {
+        "events": [],
+        "births": [],
+        "holidays": [],
+        "dayLabel": "December 24"
+      },
+      "books": []
+    }
+  }
+}

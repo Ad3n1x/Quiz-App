@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="QZ Quiz Arenas — Choose from Mathematics, Physics, Chemistry, General Knowledge, Biology, Tech & Logic, Live Multiplayer, and Custom Quiz Studio — every subject powered by live internet knowledge.">
+  <title>Quiz Arenas — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main">
+      <div class="qz-sec-head" style="margin-bottom:18px">
+        <div>
+          <span class="qz-eyebrow"><span class="qz-dot"></span> ALL 12 QUIZ ARENAS · INTERNET-POWERED</span>
+          <h1 style="margin:6px 0 6px;font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em">Choose Your Arena</h1>
+          <p class="qz-muted" style="margin:0">Every subject arena combines curated verified question banks with live Wikipedia, Open Trivia &amp; NASA internet feeds.</p>
+        </div>
+        <a class="qz-btn secondary sm" href="./explore.html">📡 Open Internet Explorer →</a>
+      </div>
+
+      <div class="qz-segmented" role="tablist" aria-label="Filter arenas" style="margin-bottom:18px">
+        <button type="button" class="qz-seg-btn active" data-filter="all">All (12)</button>
+        <button type="button" class="qz-seg-btn" data-filter="core">Core Sciences (3)</button>
+        <button type="button" class="qz-seg-btn" data-filter="more">World Subjects (3)</button>
+        <button type="button" class="qz-seg-btn" data-filter="modes">Game Modes (6)</button>
+      </div>
+
+      <section id="qzArenaGrid" class="qz-arena-grid" aria-label="Quiz Arenas"></section>
+    </main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · All Arenas</span>
+      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./progress.html">Progress</a></span>
+    </footer>
+  </div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZData = window.QZData;
+      const QZInternet = window.QZInternet;
+      const esc = QZ.escapeHtml;
+      let activeFilter = 'all';
+
+      function subjTotalQs(key) {
+        const s = QZData.SUBJECTS[key];
+        if (!s) return 0;
+        return Object.values(s.difficulties).reduce((a, b) => a + b.length, 0);
+      }
+      function subjBestText(p, key) {
+        const sb = p.subjectBests[key];
+        if (!sb) return 'Start';
+        let top = 0;
+        Object.values(sb).forEach(d => { if (d && d.bestPct > top) top = d.bestPct; });
+        return top > 0 ? 'Best ' + top + '%' : 'Start';
+      }
+
+      function renderArenas() {
+        const p = QZ.getProfile();
+        const liveUrl = QZ.getLiveUrl();
+        const cards = [
+          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Algebra, geometry, calculus & number theory + live Wikipedia & Open Trivia Math feed.', tag: '54 Qs + LIVE WEB', color: '#d4ff3f', badge: subjBestText(p, 'math') },
+          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Mechanics, waves, quantum physics & NASA astrophysics discoveries from the web.', tag: '54 Qs + LIVE WEB', color: '#38bdf8', badge: subjBestText(p, 'physics') },
+          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Atomic structure, periodic table, organic reactions & live encyclopedia articles.', tag: '54 Qs + LIVE WEB', color: '#c084fc', badge: subjBestText(p, 'chemistry') },
+          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: 'World geography, live REST Countries (250+ nations), history, culture & trivia.', tag: subjTotalQs('general') + ' Qs + 250 NATIONS', color: '#fbbf24', badge: subjBestText(p, 'general') },
+          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Cells, genetics, CRISPR, animals & ecology pulled live from Wikipedia & Open Trivia.', tag: subjTotalQs('biology') + ' Qs + LIVE WEB', color: '#34d399', badge: subjBestText(p, 'biology') },
+          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computer science, AI, internet history, gadgets & Open Library tech books.', tag: subjTotalQs('tech') + ' Qs + LIVE WEB', color: '#22d3ee', badge: subjBestText(p, 'tech') },
+          { cat: 'modes', href: './web-daily.html', icon: '🌐', name: 'Daily Web Quiz', desc: 'Fresh daily quizzes generated from Wikipedia, On This Day, NASA & Open Trivia with citations.', tag: 'AUTO DAILY', color: '#d4ff3f', badge: '🧠 ' + (p.webFactsLearned || 0) + ' learned' },
+          { cat: 'modes', href: './explore.html', icon: '📡', name: 'Internet Explorer', desc: 'Search any topic on Earth across 6 live internet sources & turn anything into a quiz!', tag: 'UNLIMITED WEB', color: '#38bdf8', badge: '6 Sources' },
+          { cat: 'modes', href: './daily.html', icon: '✦', name: 'Daily Challenge & Blitz', desc: 'Today’s 10-question seeded puzzle, daily leaderboard, 60s Classic Blitz & 60s Live Web Blitz.', tag: 'DAILY + 60s', color: '#8b7cff', badge: '🔥 ' + p.dailyStreak + 'd' },
+          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host or join real-time PIN rooms — plus Offline Party Pass-and-Play & Solo Live Arcade!', tag: 'MULTIPLAYER', color: '#ff4d79', badge: '1–30 Players' },
+          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Quiz Studio', desc: 'Build custom quizzes with explanations, templates & 1-click Import Any Topic From the Internet!', tag: 'CREATE', color: '#fbbf24', badge: 'Web Import' },
+          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Custom Quiz', desc: 'Open a shared QZ link or enter a creator’s access code and play immediately.', tag: 'JOIN', color: '#c084fc', badge: 'Link or Code' }
+        ];
+
+        const filtered = activeFilter === 'all' ? cards : cards.filter(c => c.cat === activeFilter);
+        document.getElementById('qzArenaGrid').innerHTML = filtered.map(c =>
+          '<a class="qz-arena-card" style="--arena-color:' + c.color + '" href="' + esc(c.href) + '">' +
+            '<div class="qz-arena-top">' +
+              '<span class="qz-arena-icon" style="--arena-color:' + c.color + '">' + c.icon + '</span>' +
+              '<span class="qz-chip">' + esc(c.badge) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(c.name) + '</h3>' +
+            '<p>' + esc(c.desc) + '</p>' +
+            '<div class="qz-arena-foot"><span>' + esc(c.tag) + '</span><strong>Open →</strong></div>' +
+          '</a>'
+        ).join('');
+      }
+
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+          renderArenas();
+        });
+      });
+      QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Home', brandSub: '/ ARENAS' });
+      renderArenas();
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>

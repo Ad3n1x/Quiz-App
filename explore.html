@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="QZ Internet Knowledge Explorer — Search any topic across Wikipedia, On This Day, NASA Space, 250+ World Countries, Open Library & Open Trivia DB, and turn any topic into an instant quiz.">
+  <title>Internet Knowledge Explorer — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main">
+      <div id="qzInlineMount" class="hidden" style="padding-top:8px"></div>
+      <div id="qzExploreContent">
+        <!-- Compact Dedicated Header + Universal Internet Search Bar -->
+        <section class="qz-card qz-explore-hero">
+          <div class="qz-web-banner-head" style="margin-bottom:14px">
+            <div>
+              <span class="qz-eyebrow"><span class="qz-dot"></span> LIVE INTERNET KNOWLEDGE ENGINE · 6 OPEN SOURCES</span>
+              <h1 style="margin:6px 0 6px;font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:-.045em">Explore the Internet &amp; Learn Anything</h1>
+              <p class="qz-muted" style="margin:0;font-size:.92rem;max-width:660px">Pull as much real-world information as you want from <strong>Wikipedia (6.8M+ articles)</strong>, <strong>On This Day</strong>, <strong>NASA Space Library</strong>, <strong>250+ World Countries</strong>, <strong>Open Library</strong> &amp; <strong>Open Trivia DB (22 categories)</strong> — then turn any topic into an instant quiz!</p>
+            </div>
+            <div class="qz-web-status-stack">
+              <span class="qz-chip accent" id="qzExploreSourceStatus">● MULTI-SOURCE LIVE</span>
+              <span class="qz-chip gold" id="qzExploreCountChip">0 items loaded</span>
+            </div>
+          </div>
+
+          <form id="qzWebSearchForm" class="qz-explore-search-bar" role="search">
+            <input type="search" id="qzWebSearchInput" class="qz-input qz-explore-search-input" placeholder="Search ANY topic on the internet (e.g. Black Holes, Nigeria, DNA, AI, Ancient Rome, Planets, Coding)..." autocomplete="off">
+            <button type="submit" class="qz-btn primary" id="qzWebSearchBtn">🌐 Search Internet</button>
+            <button type="button" class="qz-btn flame" id="qzRandomWikiBtn">🎲 Random Wikipedia</button>
+          </form>
+
+          <div class="qz-explore-chips" id="qzQuickTopicChips">
+            <span class="qz-web-topic-label">Instant topic discovery · click to flood your screen with internet info</span>
+            <button type="button" class="qz-web-topic-btn" data-q="Quantum Physics">⚛ Quantum Physics</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Nigeria History & Culture">🇳🇬 Nigeria &amp; Africa</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Artificial Intelligence">🤖 Artificial Intelligence</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Solar System & Mars">🚀 Space &amp; Mars</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Human DNA Genetics">🧬 DNA &amp; Biology</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Ancient Civilizations">🏛️ Ancient History</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Mathematics & Geometry">∑ Mathematics</button>
+            <button type="button" class="qz-web-topic-btn" data-q="Chemistry Periodic Table">⌬ Chemistry</button>
+          </div>
+        </section>
+
+        <!-- Clean Source Tabs (Each tab is its own focused internet feed!) -->
+        <div class="qz-segmented qz-explore-tabs" role="tablist" aria-label="Internet Knowledge Sources">
+          <button type="button" class="qz-seg-btn active" data-exp-tab="search">🔎 Search &amp; Discover</button>
+          <button type="button" class="qz-seg-btn" data-exp-tab="history">📜 Today in History</button>
+          <button type="button" class="qz-seg-btn" data-exp-tab="space">🚀 NASA &amp; Space</button>
+          <button type="button" class="qz-seg-btn" data-exp-tab="countries">🌍 250+ Countries</button>
+          <button type="button" class="qz-seg-btn" data-exp-tab="books">📚 Books &amp; Library</button>
+          <button type="button" class="qz-seg-btn" data-exp-tab="trivia">🌐 22 Trivia Categories</button>
+        </div>
+
+        <!-- Dynamic Focused Workspace Panel for Active Tab -->
+        <section id="qzExplorePanel" class="qz-explore-panel" aria-live="polite"></section>
+      </div>
+    </main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Live Internet Knowledge Hub</span>
+      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Arenas</a> · <a href="./progress.html">Progress</a></span>
+    </footer>
+  </div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZEngine = window.QZEngine;
+      const QZInternet = window.QZInternet;
+      const esc = QZ.escapeHtml;
+
+      const inlineMount = document.getElementById('qzInlineMount');
+      const expContent = document.getElementById('qzExploreContent');
+      const panel = document.getElementById('qzExplorePanel');
+      const searchInput = document.getElementById('qzWebSearchInput');
+      const countChip = document.getElementById('qzExploreCountChip');
+      const srcChip = document.getElementById('qzExploreSourceStatus');
+
+      let activeTab = 'search';
+      let currentQuery = '';
+      let searchOffset = 0;
+      let loadedArticles = [];
+      let loadedBooks = [];
+      let loadedNasa = [];
+      let historySub = 'events';
+      let otdBundle = null;
+      let countriesAll = [];
+      let countryRegion = 'All';
+      let countryFilter = '';
+      let nasaQuery = 'James Webb Space Telescope';
+      let bookQuery = 'science history literature';
+
+      function launchInlineQuiz(config) {
+        expContent.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        const onExit = function () {
+          QZEngine.stopActive();
+          inlineMount.classList.add('hidden');
+          inlineMount.innerHTML = '';
+          expContent.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        QZEngine.mount(inlineMount, Object.assign({
+          backHref: './explore.html',
+          backLabel: '← Explore Web',
+          onQuit: onExit
+        }, config, { onQuit: config.onQuit || onExit }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function playQuiz(questions, title, eyebrow) {
+        if (!questions || !questions.length) {
+          QZ.toast('Load at least 4 facts or articles first so we can build your quiz!', 'info');
+          return;
+        }
+        launchInlineQuiz({
+          title: title,
+          eyebrow: eyebrow || '📡 LIVE INTERNET QUIZ',
+          mode: 'web-topic',
+          subject: 'general',
+          difficulty: 'web',
+          questions: questions,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#d4ff3f',
+          onRestart: function () { playQuiz(QZ.shuffle(questions), title, eyebrow); }
+        });
+      }
+
+      function renderArticleCards(list) {
+        if (!list.length) {
+          return '<div class="qz-card qz-panel-pad qz-muted">No results yet — try searching any topic above (like "Black Holes", "Nigeria", "DNA", or "Artificial Intelligence") or tap Random Wikipedia!</div>';
+        }
+        return '<div class="qz-net-grid">' + list.map((a, i) => {
+          const img = a.image
+            ? '<img class="qz-net-thumb" src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+            : '<div class="qz-net-thumb-fallback" aria-hidden="true">📡</div>';
+          return (
+            '<article class="qz-card qz-net-card">' +
+              '<div class="qz-net-card-top">' +
+                img +
+                '<div style="min-width:0;flex:1">' +
+                  '<span class="qz-chip" style="font-size:.68rem;margin-bottom:4px">' + esc(a.tag || a.source || 'Web') + '</span>' +
+                  '<h3>' + esc(a.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<p class="qz-muted">' + esc(a.summary) + '</p>' +
+              '<div class="qz-net-card-foot">' +
+                (a.url ? '<a class="qz-source-link sm" style="margin:0" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(a.source || 'Read') + ' ↗</a>' : '') +
+                '<button type="button" class="qz-btn primary sm" data-art-quiz="' + i + '">⚡ Quiz</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('') + '</div>';
+      }
+
+      function bindArticleQuizButtons(container, list, title) {
+        container.querySelectorAll('[data-art-quiz]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const art = list[Number(btn.getAttribute('data-art-quiz'))];
+            const related = [art, ...list.filter(x => x.title !== art.title).slice(0, 7)];
+            const qs = QZInternet.synthesizeQuizFromArticles(related, art.title.slice(0, 30), Math.min(8, related.length), 'general');
+            playQuiz(qs, 'Quiz: ' + art.title.slice(0, 32), '📡 INTERNET FACT QUIZ');
+          });
+        });
+      }
+
+      // --- TAB 1: Universal Internet Search & Discovery ---
+      async function loadSearchResults(query, append) {
+        if (!append) {
+          searchOffset = 0;
+          loadedArticles = [];
+          loadedBooks = [];
+          loadedNasa = [];
+        }
+        currentQuery = String(query || '').trim();
+        if (currentQuery) searchInput.value = currentQuery;
+        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">🌐 Searching Wikipedia, Open Library, NASA &amp; Open Trivia for "' + esc(currentQuery || 'discoveries') + '"…</div>';
+
+        if (!currentQuery) {
+          const [randWiki, feat] = await Promise.allSettled([
+            QZInternet.fetchWikipediaRandom(12),
+            QZInternet.fetchWikipediaFeatured(new Date())
+          ]);
+          const merged = [].concat(
+            randWiki.status === 'fulfilled' ? randWiki.value : [],
+            feat.status === 'fulfilled' ? feat.value : [],
+            QZInternet.ENCYCLOPEDIA_VAULT.space,
+            QZInternet.ENCYCLOPEDIA_VAULT.science || QZInternet.ENCYCLOPEDIA_VAULT.physics
+          );
+          const seen = new Set();
+          loadedArticles = merged.filter(a => { const k = (a.title || '').toLowerCase(); if (!a.title || !a.summary || seen.has(k)) return false; seen.add(k); return true; });
+          srcChip.textContent = '● WIKIPEDIA LIVE + DISCOVERY';
+          countChip.textContent = loadedArticles.length + ' live articles loaded';
+          renderSearchPanel();
+          return;
+        }
+
+        const res = await QZInternet.searchInternetEverything(currentQuery, { limit: 14, offset: searchOffset });
+        if (append) {
+          const seen = new Set(loadedArticles.map(a => a.title.toLowerCase()));
+          res.articles.forEach(a => { if (!seen.has(a.title.toLowerCase())) loadedArticles.push(a); });
+          const bSeen = new Set(loadedBooks.map(b => b.title.toLowerCase()));
+          res.books.forEach(b => { if (!bSeen.has(b.title.toLowerCase())) loadedBooks.push(b); });
+        } else {
+          loadedArticles = res.articles || [];
+          loadedBooks = res.books || [];
+          loadedNasa = res.nasaItems || [];
+        }
+        searchOffset += 14;
+        srcChip.textContent = '● ' + (res.sources && res.sources.length ? res.sources.join(' · ') : 'INTERNET LIVE');
+        countChip.textContent = loadedArticles.length + ' articles · ' + loadedBooks.length + ' books';
+        renderSearchPanel();
+      }
+
+      function renderSearchPanel() {
+        const titleLabel = currentQuery ? ('Internet Results for "' + currentQuery + '"') : 'Live Wikipedia Random & Featured Discoveries';
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>' + esc(titleLabel) + '</h2><p>Read real articles fetched live from the internet, open full sources, or generate an instant quiz from these exact results.</p></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="qz-btn primary sm" id="qzQuizSearchResults">⚡ Quiz Me on ' + esc((currentQuery || 'These Discoveries').slice(0, 24)) + '</button>' +
+              '<button type="button" class="qz-btn secondary sm" id="qzLoadMoreWeb">＋ Load 12 More From Web</button>' +
+            '</div>' +
+          '</div>' +
+          renderArticleCards(loadedArticles) +
+          (loadedBooks.length
+            ? '<div class="qz-section" style="margin-top:24px"><div class="qz-sec-head"><div><h2>📚 Related Books from Open Library</h2><p>Real books &amp; authors fetched from openlibrary.org.</p></div><button type="button" class="qz-btn gold sm" id="qzQuizRelatedBooks">⚡ Books Quiz</button></div><div class="qz-net-grid">' +
+                loadedBooks.map((b, i) =>
+                  '<article class="qz-card qz-net-card"><div class="qz-net-card-top">' +
+                    (b.image ? '<img class="qz-book-cover" src="' + esc(b.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="qz-net-thumb-fallback">📚</div>') +
+                    '<div style="min-width:0;flex:1"><span class="qz-chip" style="font-size:.68rem;margin-bottom:4px">' + esc(b.tag) + '</span><h3>' + esc(b.title) + '</h3><p class="qz-muted" style="margin:2px 0 0;font-size:.82rem">by ' + esc(b.author) + '</p></div>' +
+                  '</div><p class="qz-muted">' + esc(b.summary) + '</p><div class="qz-net-card-foot"><a class="qz-source-link sm" style="margin:0" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">📖 Open Library ↗</a></div></article>'
+                ).join('') +
+              '</div></div>'
+            : '');
+
+        bindArticleQuizButtons(panel, loadedArticles, currentQuery || 'Wikipedia Discovery');
+        document.getElementById('qzQuizSearchResults').addEventListener('click', () => {
+          const qs = QZInternet.synthesizeQuizFromArticles(loadedArticles, currentQuery || 'Wikipedia Discoveries', 10, 'general');
+          playQuiz(qs, 'Web Quiz: ' + (currentQuery || 'Wikipedia Discoveries'), '📡 LIVE SEARCH QUIZ');
+        });
+        document.getElementById('qzLoadMoreWeb').addEventListener('click', () => loadSearchResults(currentQuery, true));
+        const bkBtn = document.getElementById('qzQuizRelatedBooks');
+        if (bkBtn) bkBtn.addEventListener('click', () => playQuiz(QZInternet.generateBooksQuiz(loadedBooks, 6), 'Books Quiz: ' + currentQuery, '📚 OPEN LIBRARY QUIZ'));
+      }
+
+      // --- TAB 2: Wikipedia On This Day (Events, Births & Holidays) ---
+      async function loadHistoryTab() {
+        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">📜 Fetching Wikipedia On This Day events, famous births &amp; observances…</div>';
+        otdBundle = await QZInternet.getOnThisDayBundle(new Date());
+        srcChip.textContent = '● WIKIPEDIA ON THIS DAY · ' + otdBundle.dayLabel.toUpperCase();
+        renderHistoryTab();
+      }
+
+      function renderHistoryTab() {
+        const b = otdBundle || { events: [], births: [], holidays: [], dayLabel: 'Today' };
+        const items = historySub === 'births' ? b.births : historySub === 'holidays' ? b.holidays : b.events;
+        countChip.textContent = items.length + ' entries for ' + b.dayLabel;
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>📜 Today in History · ' + esc(b.dayLabel) + '</h2><p>Real historical events, famous birthdays &amp; observances pulled live from Wikipedia On This Day.</p></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="qz-btn primary sm" id="qzPlayOtdQuiz">📜 Play Today in History Quiz</button>' +
+              '<button type="button" class="qz-btn secondary sm" id="qzRefreshOtd">↻ Refresh</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="qz-explore-subtabs">' +
+            '<button type="button" class="qz-web-topic-btn' + (historySub === 'events' ? ' active' : '') + '" data-hsub="events">🏛️ Historical Events (' + b.events.length + ')</button>' +
+            '<button type="button" class="qz-web-topic-btn' + (historySub === 'births' ? ' active' : '') + '" data-hsub="births">🎂 Famous Births (' + b.births.length + ')</button>' +
+            '<button type="button" class="qz-web-topic-btn' + (historySub === 'holidays' ? ' active' : '') + '" data-hsub="holidays">🎉 Holidays &amp; Observances (' + b.holidays.length + ')</button>' +
+          '</div>' +
+          renderArticleCards(items);
+
+        panel.querySelectorAll('[data-hsub]').forEach(btn => {
+          btn.addEventListener('click', () => { historySub = btn.getAttribute('data-hsub'); renderHistoryTab(); });
+        });
+        bindArticleQuizButtons(panel, items, 'Today in History');
+        document.getElementById('qzPlayOtdQuiz').addEventListener('click', () => {
+          const qs = QZInternet.synthesizeQuizFromArticles(b.events, 'Today in History', 10, 'general');
+          playQuiz(qs, 'Today in History · ' + b.dayLabel, '📜 WIKIPEDIA ON THIS DAY');
+        });
+        document.getElementById('qzRefreshOtd').addEventListener('click', loadHistoryTab);
+      }
+
+      // --- TAB 3: NASA & Space Discoveries (APOD + NASA Image Library) ---
+      async function loadSpaceTab(q) {
+        if (q) nasaQuery = q;
+        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">🚀 Fetching NASA Astronomy Picture of the Day &amp; NASA Space Image Library…</div>';
+        const [apodRes, libRes] = await Promise.allSettled([
+          QZInternet.fetchNasaApodBatch(5),
+          QZInternet.fetchNasaLibrary(nasaQuery, 12)
+        ]);
+        loadedNasa = [].concat(
+          apodRes.status === 'fulfilled' ? apodRes.value : [],
+          libRes.status === 'fulfilled' ? libRes.value : [],
+          QZInternet.ENCYCLOPEDIA_VAULT.space
+        );
+        srcChip.textContent = '● NASA APOD + NASA IMAGE LIBRARY';
+        countChip.textContent = loadedNasa.length + ' space discoveries';
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>🚀 NASA Space &amp; Astronomy Hub</h2><p>Real NASA space photography, APOD science writeups, and mission archives straight from NASA’s open APIs.</p></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="qz-btn primary sm" id="qzPlayNasaQuiz">🚀 Play NASA Space Quiz</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="qz-explore-subtabs" id="qzNasaChips">' +
+            ['James Webb Space Telescope', 'Mars Perseverance', 'Black Hole', 'Apollo Moon', 'Jupiter Europa', 'Saturn Rings', 'Hubble Galaxy', 'Astronaut Spacewalk'].map(q =>
+              '<button type="button" class="qz-web-topic-btn' + (q === nasaQuery ? ' active' : '') + '" data-nasa-q="' + esc(q) + '">' + esc(q) + '</button>'
+            ).join('') +
+          '</div>' +
+          renderArticleCards(loadedNasa);
+
+        panel.querySelectorAll('[data-nasa-q]').forEach(btn => {
+          btn.addEventListener('click', () => loadSpaceTab(btn.getAttribute('data-nasa-q')));
+        });
+        bindArticleQuizButtons(panel, loadedNasa, 'NASA Space');
+        document.getElementById('qzPlayNasaQuiz').addEventListener('click', () => {
+          const qs = QZInternet.synthesizeQuizFromArticles(loadedNasa, 'NASA Space', 10, 'physics');
+          playQuiz(qs, 'NASA Space Discovery Quiz', '🚀 NASA APOD & LIBRARY');
+        });
+      }
+
+      // --- TAB 4: World Countries (Live 250+ REST Countries Database!) ---
+      async function loadCountriesTab() {
+        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">🌍 Fetching live global data for 250+ countries from REST Countries…</div>';
+        countriesAll = await QZInternet.fetchAllCountries().catch(() => QZInternet.CORE_COUNTRIES.slice());
+        srcChip.textContent = '● REST COUNTRIES LIVE (' + countriesAll.length + ' NATIONS)';
+        renderCountriesTab();
+      }
+
+      function renderCountriesTab() {
+        const regions = ['All', 'Africa', 'Europe', 'Asia', 'Americas', 'Oceania'];
+        const filtered = countriesAll.filter(c => {
+          if (countryRegion !== 'All' && c.region !== countryRegion) return false;
+          if (countryFilter) {
+            const q = countryFilter.toLowerCase();
+            return c.name.toLowerCase().includes(q) || c.capital.toLowerCase().includes(q) || c.currencies.toLowerCase().includes(q) || c.languages.toLowerCase().includes(q);
+          }
+          return true;
+        });
+        const showing = filtered.slice(0, 36);
+        countChip.textContent = filtered.length + ' countries available';
+
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>🌍 World Countries Encyclopedia (' + countriesAll.length + ' Nations)</h2><p>Live flags, capitals, populations, currencies &amp; languages pulled from REST Countries — play an unlimited geography quiz from any region!</p></div>' +
+            '<button type="button" class="qz-btn primary sm" id="qzPlayCountriesQuiz">🌍 Play World Countries Quiz</button>' +
+          '</div>' +
+          '<div class="qz-country-controls">' +
+            '<div class="qz-explore-subtabs">' +
+              regions.map(r => '<button type="button" class="qz-web-topic-btn' + (r === countryRegion ? ' active' : '') + '" data-reg="' + r + '">' + r + '</button>').join('') +
+            '</div>' +
+            '<input type="search" id="qzCountryFilter" class="qz-input" style="max-width:280px" value="' + esc(countryFilter) + '" placeholder="Filter country, capital, currency...">' +
+          '</div>' +
+          '<div class="qz-country-grid">' +
+            showing.map(c =>
+              '<article class="qz-card qz-country-card">' +
+                '<div class="qz-country-top">' +
+                  (c.flagImg ? '<img class="qz-country-flag" src="' + esc(c.flagImg) + '" alt="' + esc(c.name) + ' flag" loading="lazy" onerror="this.outerHTML=\'<span style=&quot;font-size:1.8rem&quot;>' + esc(c.flag || '🌍') + '</span>\'">' : '<span style="font-size:1.8rem">' + esc(c.flag || '🌍') + '</span>') +
+                  '<div><strong>' + esc(c.name) + '</strong><small class="qz-muted">' + esc(c.region + (c.subregion ? ' · ' + c.subregion : '')) + '</small></div>' +
+                '</div>' +
+                '<div class="qz-country-facts">' +
+                  '<span>🏛️ <strong>Capital:</strong> ' + esc(c.capital) + '</span>' +
+                  '<span>👥 <strong>Pop:</strong> ' + esc(c.populationText || Number(c.population).toLocaleString()) + '</span>' +
+                  '<span>💰 <strong>Currency:</strong> ' + esc(c.currencies) + '</span>' +
+                  '<span>🗣️ <strong>Lang:</strong> ' + esc(c.languages) + '</span>' +
+                '</div>' +
+                '<a class="qz-source-link sm" style="margin-top:8px" href="' + esc(c.wiki) + '" target="_blank" rel="noopener noreferrer">📚 Wikipedia ↗</a>' +
+              '</article>'
+            ).join('') +
+          '</div>' +
+          (filtered.length > showing.length ? '<p class="qz-muted" style="margin-top:12px;font-size:.84rem">Showing 36 of ' + filtered.length + ' matching nations — type above to filter any country, capital, or currency!</p>' : '');
+
+        panel.querySelectorAll('[data-reg]').forEach(btn => {
+          btn.addEventListener('click', () => { countryRegion = btn.getAttribute('data-reg'); renderCountriesTab(); });
+        });
+        const cf = document.getElementById('qzCountryFilter');
+        if (cf) {
+          cf.addEventListener('input', () => { countryFilter = cf.value; renderCountriesTab(); const el = document.getElementById('qzCountryFilter'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+        }
+        document.getElementById('qzPlayCountriesQuiz').addEventListener('click', () => {
+          const src = filtered.length >= 8 ? filtered : countriesAll;
+          const qs = QZInternet.generateCountriesQuiz(src, 10);
+          playQuiz(qs, 'World Countries Quiz · ' + countryRegion, '🌍 REST COUNTRIES LIVE');
+        });
+      }
+
+      // --- TAB 5: Books & Open Library ---
+      async function loadBooksTab(q) {
+        if (q) bookQuery = q;
+        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">📚 Searching Open Library for "' + esc(bookQuery) + '"…</div>';
+        const liveBooks = await QZInternet.searchOpenLibrary(bookQuery, 12).catch(() => []);
+        loadedBooks = liveBooks.length >= 4 ? liveBooks : [].concat(liveBooks, QZInternet.CORE_BOOKS);
+        srcChip.textContent = '● OPEN LIBRARY LIVE (openlibrary.org)';
+        countChip.textContent = loadedBooks.length + ' books loaded';
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>📚 Open Library · Books &amp; Literature</h2><p>Search millions of real books, authors &amp; publication dates from Open Library, then quiz yourself!</p></div>' +
+            '<button type="button" class="qz-btn primary sm" id="qzPlayBooksQuiz">📚 Play Books &amp; Authors Quiz</button>' +
+          '</div>' +
+          '<form id="qzBookSearchForm" class="qz-explore-search-bar" style="margin-bottom:16px">' +
+            '<input type="search" id="qzBookInput" class="qz-input qz-explore-search-input" value="' + esc(bookQuery) + '" placeholder="Search books by topic or author (e.g. African literature, Physics, History, Algorithms)...">' +
+            '<button type="submit" class="qz-btn primary sm">Search Books</button>' +
+          '</form>' +
+          '<div class="qz-net-grid">' +
+            loadedBooks.map((b, i) =>
+              '<article class="qz-card qz-net-card">' +
+                '<div class="qz-net-card-top">' +
+                  (b.image ? '<img class="qz-book-cover" src="' + esc(b.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="qz-net-thumb-fallback">📚</div>') +
+                  '<div style="min-width:0;flex:1"><span class="qz-chip" style="font-size:.68rem;margin-bottom:4px">' + esc(b.tag || 'Book') + '</span><h3>' + esc(b.title) + '</h3><p class="qz-muted" style="margin:2px 0 0;font-size:.84rem">by ' + esc(b.author) + '</p></div>' +
+                '</div>' +
+                '<p class="qz-muted">' + esc(b.summary) + '</p>' +
+                '<div class="qz-net-card-foot">' +
+                  '<a class="qz-source-link sm" style="margin:0" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">📖 View on Open Library ↗</a>' +
+                '</div>' +
+              '</article>'
+            ).join('') +
+          '</div>';
+
+        document.getElementById('qzBookSearchForm').addEventListener('submit', e => {
+          e.preventDefault();
+          loadBooksTab(document.getElementById('qzBookInput').value.trim() || 'science');
+        });
+        document.getElementById('qzPlayBooksQuiz').addEventListener('click', () => {
+          const qs = QZInternet.generateBooksQuiz(loadedBooks, 8);
+          playQuiz(qs, 'Books Quiz: ' + bookQuery, '📚 OPEN LIBRARY');
+        });
+      }
+
+      // --- TAB 6: All 22 Open Trivia DB Categories ---
+      function renderTriviaTab() {
+        srcChip.textContent = '● OPEN TRIVIA DB · ALL 22 LIVE CATEGORIES';
+        countChip.textContent = '22 live trivia feeds';
+        panel.innerHTML =
+          '<div class="qz-sec-head">' +
+            '<div><h2>🌐 22 Live Open Trivia DB Categories</h2><p>Pick ANY of the 22 official Open Trivia Database feeds — pulls 10 fresh questions straight from opentdb.com with Wikipedia learn-more links on every answer.</p></div>' +
+          '</div>' +
+          '<div class="qz-arena-grid">' +
+            QZInternet.ALL_TRIVIA_CATEGORIES.map(cat =>
+              '<button type="button" class="qz-arena-card" style="--arena-color:#d4ff3f;text-align:left;font-family:inherit;width:100%" data-tcat="' + cat.id + '" data-tname="' + esc(cat.name) + '">' +
+                '<div class="qz-arena-top"><span class="qz-arena-icon" style="--arena-color:#d4ff3f;font-family:var(--font-mono);font-size:.82rem">#' + cat.id + '</span><span class="qz-chip">LIVE API</span></div>' +
+                '<h3>' + esc(cat.name) + '</h3>' +
+                '<p>Pull 10 fresh ' + esc(cat.name) + ' questions from Open Trivia DB with instant explanations.</p>' +
+                '<div class="qz-arena-foot"><span>opentdb.com</span><strong>Play 10 Qs →</strong></div>' +
+              '</button>'
+            ).join('') +
+          '</div>';
+
+        panel.querySelectorAll('[data-tcat]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const catId = Number(btn.getAttribute('data-tcat'));
+            const catName = btn.getAttribute('data-tname');
+            QZ.toast('Fetching 10 fresh ' + catName + ' questions from Open Trivia DB…', 'info');
+            let qs = await QZInternet.fetchOpenTriviaCategory(catId, 10, null, 5000).catch(() => []);
+            if (qs.length < 4) {
+              const vault = [].concat(QZInternet.ENCYCLOPEDIA_VAULT.general, QZInternet.ENCYCLOPEDIA_VAULT.tech, QZInternet.ENCYCLOPEDIA_VAULT.space);
+              qs = QZInternet.synthesizeQuizFromArticles(vault, catName, 10, 'general');
+            }
+            playQuiz(qs, catName + ' · Open Trivia Live', '🌐 OPEN TRIVIA DB · ' + catName.toUpperCase());
+          });
+        });
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('[data-exp-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-exp-tab') === tab));
+        if (tab === 'search') loadSearchResults(currentQuery, false);
+        else if (tab === 'history') loadHistoryTab();
+        else if (tab === 'space') loadSpaceTab();
+        else if (tab === 'countries') loadCountriesTab();
+        else if (tab === 'books') loadBooksTab();
+        else if (tab === 'trivia') renderTriviaTab();
+      }
+
+      document.getElementById('qzWebSearchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        activeTab = 'search';
+        document.querySelectorAll('[data-exp-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-exp-tab') === 'search'));
+        loadSearchResults(searchInput.value.trim(), false);
+      });
+      document.getElementById('qzRandomWikiBtn').addEventListener('click', () => {
+        activeTab = 'search';
+        document.querySelectorAll('[data-exp-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-exp-tab') === 'search'));
+        searchInput.value = '';
+        loadSearchResults('', false);
+      });
+      document.querySelectorAll('[data-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q');
+          activeTab = 'search';
+          document.querySelectorAll('[data-exp-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-exp-tab') === 'search'));
+          loadSearchResults(q, false);
+        });
+      });
+      document.querySelectorAll('[data-exp-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-exp-tab')));
+      });
+      document.addEventListener('qz:toast', e => QZ.toast(e.detail.msg, e.detail.type));
+
+      QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Home', brandSub: '/ EXPLORE WEB' });
+
+      // Support deep links like explore.html?topic=physics or explore.html?tab=countries
+      const params = new URLSearchParams(location.search);
+      const initTopic = params.get('topic') || params.get('q');
+      const initTab = params.get('tab');
+      if (initTopic) {
+        searchInput.value = initTopic;
+        loadSearchResults(initTopic, false);
+      } else if (initTab && ['search', 'history', 'space', 'countries', 'books', 'trivia'].includes(initTab)) {
+        switchTab(initTab);
+      } else {
+        loadSearchResults('Science & World Discoveries', false);
+      }
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>

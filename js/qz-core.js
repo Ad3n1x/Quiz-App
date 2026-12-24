@@ -955,7 +955,7 @@
     if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.e2b.app') || host.endsWith('.local')) {
       return './qz-live/index.html';
     }
-    return 'https://qz-live-web.onrender.com/';
+    return './qz-live/';
   }
 
   // Compact UTF-8 safe Base64URL encoder/decoder for serverless shareable Custom Quizzes!
@@ -1101,6 +1101,11 @@
 
     const path = (location.pathname || '').toLowerCase();
     const isHome = /index\.html?$/.test(path) || path.endsWith('/');
+    const isWebDaily = /web-daily/.test(path);
+    const isExplore = /explore/.test(path);
+    const isDaily = /daily\.html?$/.test(path);
+    const isArenas = /arenas|math|phyquiz|chemquiz|general|biology|tech/.test(path);
+    const isProgress = /progress/.test(path);
     const isStudio = /customquiz|anscustom/.test(path);
     const liveHref = getLiveUrl();
 
@@ -1114,11 +1119,15 @@
           '</a>' +
         '</div>' +
         '<nav class="qz-topbar-nav" aria-label="Main navigation">' +
-          '<a class="qz-nav-link' + (isHome ? ' active' : '') + '" href="' + escapeHtml(homeHref) + '">Hub</a>' +
-          '<a class="qz-nav-link" href="' + escapeHtml(homeHref) + '#arenas">Arenas</a>' +
+          '<a class="qz-nav-link' + (isHome ? ' active' : '') + '" href="' + escapeHtml(homeHref) + '">Home</a>' +
+          '<a class="qz-nav-link' + (isWebDaily ? ' active' : '') + '" href="./web-daily.html">🌐 Daily Web</a>' +
+          '<a class="qz-nav-link' + (isExplore ? ' active' : '') + '" href="./explore.html">📡 Explore</a>' +
+          '<a class="qz-nav-link' + (isDaily ? ' active' : '') + '" href="./daily.html">✦ Daily &amp; Blitz</a>' +
+          '<a class="qz-nav-link' + (isArenas ? ' active' : '') + '" href="./arenas.html">Arenas</a>' +
+          '<a class="qz-nav-link' + (isProgress ? ' active' : '') + '" href="./progress.html">Progress</a>' +
           '<a class="qz-nav-link' + (isStudio ? ' active' : '') + '" href="./customquiz.html">Studio</a>' +
           '<a class="qz-nav-link" href="' + escapeHtml(liveHref) + '">● Live</a>' +
-          '<button type="button" class="qz-nav-link" data-open-mistakes>Weak Spots' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
+          '<button type="button" class="qz-nav-link" data-open-mistakes title="Open Mistakes Book">Weak' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
         '</nav>' +
         '<div class="qz-topbar-actions">' +
           '<button type="button" class="qz-icon-btn" data-qz-sound-toggle aria-label="Toggle sound"></button>' +

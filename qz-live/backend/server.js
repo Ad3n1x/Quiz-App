@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { Server } from 'socket.io';
 import { getDailyQuizPack, getDailyWorkerStatus, startDailyQuizScheduler } from './daily-worker.js';
+import { getInternetSection, searchInternet, getOnThisDay } from './internet-hub.js';
 
 const { Pool } = pg;
 const app = express();
@@ -187,6 +188,27 @@ async function route(req, res, next) {
       const refresh = req.query.refresh === '1' || req.query.refresh === 'true';
       const pack = await getDailyQuizPack({ topic, count, refresh });
       return res.json(pack);
+    }
+
+    if (method === 'GET' && path === '/api/internet/section') {
+      const section = String(req.query.section || 'general').toLowerCase();
+      const offset = Number(req.query.offset || 0);
+      const fresh = req.query.fresh === '1' || req.query.fresh === 'true';
+      const data = await getInternetSection(section, { offset, fresh });
+      return res.json(data);
+    }
+
+    if (method === 'GET' && path === '/api/internet/search') {
+      const q = String(req.query.q || '').trim();
+      const offset = Number(req.query.offset || 0);
+      const limit = Number(req.query.limit || 16);
+      const data = await searchInternet(q, { offset, limit });
+      return res.json(data);
+    }
+
+    if (method === 'GET' && path === '/api/internet/onthisday') {
+      const data = await getOnThisDay();
+      return res.json(data);
     }
 
     if (method === 'GET' && path === '/api/daily/questions') {

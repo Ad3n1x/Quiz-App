@@ -128,6 +128,50 @@ export function writeDailyBundleToRepo(bundle) {
   return { packPath, archivePath, archiveCount: archive.packs.length };
 }
 
+export async function buildDailyInternetFeed(opts = {}) {
+  const hubCode = fs.readFileSync(path.join(REPO_ROOT, 'js', 'qz-internet.js'), 'utf8');
+  const sandbox = { module: { exports: {} }, exports: {}, console, Date, Math, JSON, Object, Array, Set, Map, Number, String, Boolean, RegExp, encodeURIComponent, decodeURIComponent, AbortController, setTimeout, clearTimeout, fetch: globalThis.fetch };
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(hubCode, sandbox, { filename: 'qz-internet.js' });
+  const hub = sandbox.module.exports;
+
+  const targetDate = opts.date ? new Date(opts.date + 'T12:00:00Z') : new Date();
+  const dayKey = hub.utcDateKey(targetDate);
+  const allowNetwork = opts.allowNetwork !== false;
+
+  const sectionKeys = ['math', 'physics', 'chemistry', 'general', 'biology', 'tech', 'daily'];
+  const sections = {};
+  for (const key of sectionKeys) {
+    sections[key] = await hub.getSectionKnowledge(key, {
+      offset: 0,
+      fresh: allowNetwork,
+      limit: 24,
+      quizCount: 10,
+      allowBundled: false
+    });
+  }
+
+  const onThisDay = await hub.getOnThisDayBundle(targetDate);
+  const countries = allowNetwork ? await hub.fetchAllCountries(4500).catch(() => hub.CORE_COUNTRIES) : hub.CORE_COUNTRIES;
+
+  const feed = {
+    schemaVersion: 2,
+    date: dayKey,
+    generatedAt: new Date().toISOString(),
+    sources: ['Wikipedia', 'Wikipedia On This Day', 'Open Trivia DB (22 categories)', 'NASA APOD & Image Library', 'REST Countries', 'Open Library'],
+    onThisDay,
+    countriesCount: countries.length,
+    countries: countries.slice(0, 250),
+    sections
+  };
+
+  const dataDir = path.join(REPO_ROOT, 'data');
+  fs.mkdirSync(dataDir, { recursive: true });
+  const feedPath = path.join(dataDir, 'internet-feed.json');
+  fs.writeFileSync(feedPath, JSON.stringify(feed, null, 2) + '\n', 'utf8');
+  return { feedPath, sectionCount: sectionKeys.length, date: dayKey };
+}
+
 // Run directly when invoked via CLI
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const args = parseArgs(process.argv);
@@ -140,6 +184,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       if (args.write) {
         const written = writeDailyBundleToRepo(bundle);
         console.log('[QZ Daily Worker] Wrote:', path.relative(REPO_ROOT, written.packPath), '&', path.relative(REPO_ROOT, written.archivePath), '(' + written.archiveCount + ' archived days)');
+        return buildDailyInternetFeed(args);
+      }
+      return null;
+    })
+    .then(feedOut => {
+      if (feedOut) {
+        console.log('[QZ Daily Worker] Built multi-section internet feed:', path.relative(REPO_ROOT, feedOut.feedPath), '(' + feedOut.sectionCount + ' sections)');
       }
     })
     .catch(err => {

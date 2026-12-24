@@ -41,20 +41,22 @@ jobs:
             node scripts/daily-quiz-worker.mjs
           fi
 
-      - name: Validate generated daily quiz JSON
+      - name: Validate generated daily quiz & internet feed JSON
         run: |
           node -e "
             const fs = require('fs');
             const pack = JSON.parse(fs.readFileSync('data/daily-quiz-pack.json', 'utf8'));
             if (!pack.date || !pack.mixed || pack.mixed.questions.length < 5) throw new Error('Invalid daily pack');
-            console.log('Verified daily web pack for', pack.date, '—', pack.mixed.questions.length, 'questions from:', pack.sources.join(', '));
+            const feed = JSON.parse(fs.readFileSync('data/internet-feed.json', 'utf8'));
+            if (!feed.sections || Object.keys(feed.sections).length < 6) throw new Error('Invalid internet feed');
+            console.log('Verified daily web pack & multi-section internet feed for', pack.date, '— sections:', Object.keys(feed.sections).join(', '));
           "
 
-      - name: Commit and push fresh daily quiz pack
+      - name: Commit and push fresh daily quiz pack & internet feed
         run: |
           git config user.name "qz-daily-worker[bot]"
           git config user.email "qz-daily-worker[bot]@users.noreply.github.com"
-          git add data/daily-quiz-pack.json data/daily-archive.json
+          git add data/daily-quiz-pack.json data/daily-archive.json data/internet-feed.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(daily): fresh web-generated quiz pack for $(date -u +%Y-%m-%d)"
             git push origin main
