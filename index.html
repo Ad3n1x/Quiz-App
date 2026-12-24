@@ -70,7 +70,7 @@
                 <h2 style="margin:8px 0 6px;font-family:var(--font-display);font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.1">10 Fresh Mixed Questions</h2>
                 <p class="qz-muted" style="margin:0;font-size:.9rem">Same deterministic puzzle for everyone today. Keeps your streak alive with real explanations &amp; shareable emoji grid.</p>
               </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+              <div class="qz-daily-side-col">
                 <div class="qz-daily-cal" id="qzDailyCalBadge" aria-hidden="true">
                   <small id="qzDailyCalMon">DEC</small>
                   <strong id="qzDailyCalDay">24</strong>
@@ -86,11 +86,11 @@
 
             <!-- Inline Leaderboard + Nickname (No blocking prompt, never hangs!) -->
             <div id="qzDailyBoardPanel" class="qz-daily-board hidden">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div class="qz-progress-card-head">
                 <strong style="font-size:.92rem">Daily Leaderboard (<span id="qzBoardDate"></span>)</strong>
-                <div style="display:flex;align-items:center;gap:6px">
+                <div class="qz-daily-nick-row">
                   <label for="qzDailyNick" class="qz-muted" style="font-size:.8rem">Nick:</label>
-                  <input id="qzDailyNick" class="qz-input" style="width:145px;padding:6px 10px;font-size:.84rem" maxlength="24" placeholder="Your nickname">
+                  <input id="qzDailyNick" class="qz-input qz-daily-nick-input" maxlength="24" placeholder="Your nickname">
                 </div>
               </div>
               <div class="qz-board-tabs">
@@ -142,7 +142,7 @@
           </div>
           <div class="qz-progress-strip">
             <article class="qz-card qz-panel-pad">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div class="qz-progress-card-head">
                 <strong>7-Day Activity</strong>
                 <span class="qz-muted" style="font-size:.8rem" id="qzWeekTotal">0 Qs this week</span>
               </div>
@@ -151,24 +151,24 @@
 
             <article class="qz-card qz-panel-pad" style="display:flex;flex-direction:column;justify-content:space-between">
               <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div class="qz-progress-card-head" style="margin-bottom:8px">
                   <strong>🎯 Mistakes Book</strong>
                   <span class="qz-chip" id="qzMissedCountChip">0 saved</span>
                 </div>
                 <p class="qz-muted" style="margin:0;font-size:.86rem" id="qzMissedDesc">Miss a question and it lands here automatically so you can turn mistakes into strengths.</p>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
                 <button type="button" class="qz-btn primary sm" id="qzDrillMissedBtn">Drill Weak Spots →</button>
                 <button type="button" class="qz-btn secondary sm" id="qzDrillBookmarksBtn">★ Bookmarks (<span id="qzBmCount">0</span>)</button>
               </div>
             </article>
 
             <article class="qz-card qz-panel-pad">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div class="qz-progress-card-head" style="margin-bottom:12px">
                 <strong>🏅 Achievements</strong>
                 <button type="button" class="qz-link-btn" id="qzOpenStatsLink">Full stats →</button>
               </div>
-              <div id="qzBadgesList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+              <div id="qzBadgesList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
             </article>
           </div>
         </section>
@@ -283,7 +283,7 @@
             '<span class="qz-chip" style="font-size:.7rem;padding:3px 8px">Live Preview</span>' +
           '</div>' +
           '<div style="font-weight:750;font-size:.92rem;margin-bottom:10px">' + esc(sample.q) + '</div>' +
-          '<div id="qzDemoOpts" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>' +
+          '<div id="qzDemoOpts" class="qz-demo-opts"></div>' +
           '<div id="qzDemoExp" class="hidden" style="margin-top:10px;font-size:.8rem;padding:8px 10px;border-radius:10px;background:var(--accent-dim);color:var(--accent);line-height:1.4"></div>';
 
         const optsWrap = box.querySelector('#qzDemoOpts');

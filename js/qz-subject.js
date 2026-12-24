@@ -125,7 +125,7 @@
               '<p class="qz-muted" style="margin:0">' + esc(sub.tagline) + ' · ' + totalQs + ' curated questions with explanations.</p>' +
             '</div>' +
           '</div>' +
-          '<div style="min-width:210px;display:grid;gap:8px">' +
+          '<div class="qz-mastery-box" style="min-width:min(100%,220px);display:grid;gap:8px">' +
             '<div style="display:flex;justify-content:space-between;font-size:.84rem"><strong>Your Mastery</strong><span class="qz-muted">' +
               (freshMastery.attempts > 0 ? freshMastery.accuracyPct + '% avg (' + freshMastery.attempts + ' runs)' : 'Ready to start') +
             '</span></div>' +
@@ -300,8 +300,8 @@
                 '</div>' +
               '</div>' +
             '</div>' +
-            '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-              '<button type="button" class="qz-btn primary" id="qzStartDedicated" style="flex:1;min-width:180px">Start ' + esc(meta.label) + ' Quiz →</button>' +
+            '<div class="qz-action-row">' +
+              '<button type="button" class="qz-btn primary" id="qzStartDedicated" style="flex:1;min-width:min(100%,180px)">Start ' + esc(meta.label) + ' Quiz →</button>' +
               '<a class="qz-btn secondary" href="' + esc(sub.hubUrl) + '">← Back to ' + esc(sub.shortName) + '</a>' +
             '</div>' +
           '</section>' +

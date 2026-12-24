@@ -238,18 +238,18 @@
 
       mainEl.innerHTML =
         '<div class="qz-shell-narrow">' +
-          '<section class="qz-card qz-panel-pad" style="padding:clamp(22px,4vw,34px)">' +
+          '<section class="qz-ticket-card">' +
             '<span class="qz-eyebrow"><span class="qz-dot"></span> CUSTOM QUIZ READY</span>' +
-            '<h1 style="margin:10px 0 8px;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.05em">' + esc(quiz.title) + '</h1>' +
-            (quiz.description ? '<p class="qz-muted" style="margin:0 0 18px;font-size:1rem">' + esc(quiz.description) + '</p>' : '<div style="height:10px"></div>') +
+            '<h1 style="margin:12px 0 10px;font-size:clamp(1.85rem,4.5vw,2.85rem);letter-spacing:-.05em">' + esc(quiz.title) + '</h1>' +
+            (quiz.description ? '<p class="qz-muted" style="margin:0 0 20px;font-size:1rem">' + esc(quiz.description) + '</p>' : '<div style="height:10px"></div>') +
             '<div class="qz-result-metrics">' +
               '<div class="qz-metric"><strong>' + quiz.questions.length + '</strong><span>Questions</span></div>' +
               '<div class="qz-metric"><strong>' + (quiz.timerPerQ > 0 ? quiz.timerPerQ + 's / Q' : 'Relaxed') + '</strong><span>Timer</span></div>' +
               '<div class="qz-metric"><strong>' + (quiz.passingScore > 0 ? quiz.passingScore + '%' : 'Any score') + '</strong><span>Target</span></div>' +
               '<div class="qz-metric"><strong>' + (prevBest ? prevBest.score + '/' + prevBest.total : '—') + '</strong><span>Your best</span></div>' +
             '</div>' +
-            '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">' +
-              '<button type="button" class="qz-btn primary" id="qzStartCustom" style="flex:1;min-width:180px">Start Quiz →</button>' +
+            '<div class="qz-action-row" style="margin-top:20px">' +
+              '<button type="button" class="qz-btn primary" id="qzStartCustom" style="flex:1;min-width:min(100%,180px)">Start Quiz →</button>' +
               '<button type="button" class="qz-btn secondary" id="qzOtherCode">Try another code</button>' +
             '</div>' +
           '</section>' +
