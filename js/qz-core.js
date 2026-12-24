@@ -1099,24 +1099,42 @@
     document.addEventListener('qz:before-navigate', closeModal);
   }
 
-  // Unified Top Header & Player Stats Drawer
+  function resolveElement(target, fallbackId) {
+    if (!target) {
+      return fallbackId && typeof document !== 'undefined' ? document.getElementById(fallbackId) : null;
+    }
+    if (typeof target === 'string') {
+      return typeof document !== 'undefined' ? (document.getElementById(target) || document.querySelector(target)) : null;
+    }
+    return target;
+  }
+
+  // Unified Fully Styled Neo-Arcade Header & Player Stats Drawer
   function renderHeader(container, opts) {
+    container = resolveElement(container, 'qzHeader');
     if (!container) return;
+    if (opts && typeof opts === 'string') opts = { active: opts };
     opts = opts || {};
     const profile = getProfile();
     const rank = getRankInfo(profile.xp);
     const missedCount = profile.missed.length;
     const homeHref = opts.homeHref || './index.html';
 
+    if (container.classList && typeof container.classList.add === 'function') {
+      container.classList.add('qz-header', 'qz-topbar');
+    }
+
     const path = (location.pathname || '').toLowerCase();
-    const isHome = /index\.html?$/.test(path) || path.endsWith('/');
-    const isWebDaily = /web-daily/.test(path);
-    const isExplore = /explore/.test(path);
-    const isDaily = /daily\.html?$/.test(path);
-    const isArenas = /arenas|math|phyquiz|chemquiz|general|biology|tech/.test(path);
-    const isProgress = /progress/.test(path);
-    const isStudio = /customquiz|anscustom/.test(path);
+    const activeKey = (opts.active || '').toLowerCase();
+    const isHome = activeKey === 'home' || /index\.html?$/.test(path) || path.endsWith('/');
+    const isWebDaily = activeKey === 'web-daily' || /web-daily/.test(path);
+    const isExplore = activeKey === 'explore' || /explore/.test(path);
+    const isDaily = activeKey === 'daily' || /daily\.html?$/.test(path);
+    const isArenas = activeKey === 'arenas' || /arenas|math|phyquiz|chemquiz|general|biology|tech/.test(path);
+    const isProgress = activeKey === 'progress' || /progress/.test(path);
+    const isStudio = activeKey === 'studio' || /customquiz|anscustom/.test(path);
     const liveHref = getLiveUrl();
+    const brandTag = (opts.brandSub || 'ARENA').replace(/^\/\s*/, '');
 
     container.innerHTML =
       '<div class="qz-topbar-inner">' +
@@ -1124,7 +1142,7 @@
           (opts.backHref ? '<a class="qz-back-chip" href="' + escapeHtml(opts.backHref) + '">← ' + escapeHtml(opts.backLabel || 'Back') + '</a>' : '') +
           '<a class="qz-brand" href="' + escapeHtml(homeHref) + '" aria-label="QZ Home">' +
             '<span class="qz-brand-mark">⚡</span>' +
-            '<span class="qz-brand-name">QZ <small>' + escapeHtml(opts.brandSub || '/ ARENA') + '</small></span>' +
+            '<span class="qz-brand-name"><b>QZ</b> <small>' + escapeHtml(brandTag) + '</small></span>' +
           '</a>' +
         '</div>' +
         '<nav class="qz-topbar-nav" aria-label="Main navigation">' +
@@ -1135,12 +1153,13 @@
           '<a class="qz-nav-link' + (isArenas ? ' active' : '') + '" href="./arenas.html">Arenas</a>' +
           '<a class="qz-nav-link' + (isProgress ? ' active' : '') + '" href="./progress.html">Progress</a>' +
           '<a class="qz-nav-link' + (isStudio ? ' active' : '') + '" href="./customquiz.html">Studio</a>' +
-          '<a class="qz-nav-link" href="' + escapeHtml(liveHref) + '">● Live</a>' +
-          '<button type="button" class="qz-nav-link" data-open-mistakes title="Open Mistakes Book">Weak' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
+          '<a class="qz-nav-link live-link" href="' + escapeHtml(liveHref) + '"><span class="qz-live-dot" aria-hidden="true"></span>Live</a>' +
+          '<button type="button" class="qz-nav-link weak-link' + (missedCount > 0 ? ' has-mistakes' : '') + '" data-open-mistakes title="Open Mistakes Book">Weak' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
         '</nav>' +
         '<div class="qz-topbar-actions">' +
           '<button type="button" class="qz-icon-btn" data-qz-sound-toggle aria-label="Toggle sound"></button>' +
           '<button type="button" class="qz-icon-btn" data-qz-theme-toggle aria-label="Toggle theme"></button>' +
+          '<span class="qz-topbar-divider" aria-hidden="true"></span>' +
           '<button type="button" class="qz-profile-pill" data-open-profile title="View your QZ progress & badges">' +
             '<span class="qz-profile-avatar">' + rank.current.badge + '</span>' +
             '<span class="qz-profile-meta"><strong>Lv. ' + rank.current.level + '</strong><small>' + rank.current.title + '</small></span>' +
@@ -1326,24 +1345,118 @@
     }
   }
 
+  function getActiveSectionKey() {
+    const path = (location.pathname || '').toLowerCase();
+    if (/index\.html?$/.test(path) || path.endsWith('/')) return 'home';
+    if (/web-daily/.test(path)) return 'web-daily';
+    if (/explore/.test(path)) return 'explore';
+    if (/daily\.html?$/.test(path)) return 'daily';
+    if (/arenas|math|phyquiz|chemquiz|general|biology|tech/.test(path)) return 'arenas';
+    if (/progress/.test(path)) return 'progress';
+    if (/customquiz/.test(path)) return 'studio';
+    if (/anscustom/.test(path)) return 'custom-play';
+    if (/ad\.html?$/.test(path)) return 'ad';
+    return '';
+  }
+
   function renderFooter(target) {
-    if (!target) return;
-    target.innerHTML = `
-      <span>© ${new Date().getFullYear()} QZ Quiz Arena · Fresh Live Web Quizzes</span>
-      <span>
-        <a href="./index.html">Home</a> ·
-        <a href="./web-daily.html">Daily Web</a> ·
-        <a href="./daily.html">Daily Challenge</a> ·
-        <a href="./explore.html">Explore Web</a> ·
-        <a href="./arenas.html">Arenas</a> ·
-        <a href="./ad.html">✨ Ad Kit</a>
-      </span>
-    `;
+    let targets = [];
+    if (target) {
+      const el = resolveElement(target, 'qzFooter');
+      if (el) targets = [el];
+    } else if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+      targets = Array.prototype.slice.call(document.querySelectorAll('footer.qz-footer, #qzFooter'));
+    }
+    if (!targets.length) return;
+
+    const year = new Date().getFullYear();
+    const active = getActiveSectionKey();
+    const liveHref = getLiveUrl();
+    const act = function (k) { return active === k ? ' active' : ''; };
+
+    const footerMarkup =
+      '<div class="qz-footer-card">' +
+        '<div class="qz-footer-top">' +
+          '<div class="qz-footer-brand">' +
+            '<span class="qz-footer-mark" aria-hidden="true">⚡</span>' +
+            '<div class="qz-footer-brand-copy">' +
+              '<strong>QZ Quiz Arena</strong>' +
+              '<p>Fresh live quizzes pulled straight from the internet every day — play solo, master 10 arenas, or challenge friends with a 6-digit PIN.</p>' +
+              '<span class="qz-footer-status-pill"><span class="qz-live-dot" aria-hidden="true"></span>LIVE WEB ENGINE · NO SIGN-UP</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="qz-footer-ctas">' +
+            '<a class="qz-btn primary sm" href="./web-daily.html">🌐 Today\'s Daily Web</a>' +
+            '<a class="qz-btn gold sm" href="' + escapeHtml(liveHref) + '">⚡ QZ Live Rooms</a>' +
+            '<a class="qz-btn secondary sm" href="./ad.html">✨ Ad &amp; Media Kit</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="qz-footer-nav-grid">' +
+          '<div class="qz-footer-group">' +
+            '<span class="qz-footer-group-label">Play &amp; Explore</span>' +
+            '<nav class="qz-footer-pills" aria-label="Play &amp; Explore">' +
+              '<a class="qz-footer-pill' + act('home') + '" href="./index.html">Home</a>' +
+              '<a class="qz-footer-pill' + act('web-daily') + '" href="./web-daily.html">🌐 Daily Web</a>' +
+              '<a class="qz-footer-pill' + act('explore') + '" href="./explore.html">📡 Explore Web</a>' +
+              '<a class="qz-footer-pill' + act('daily') + '" href="./daily.html">✦ Daily &amp; Blitz</a>' +
+              '<a class="qz-footer-pill' + act('arenas') + '" href="./arenas.html">🏛️ Arenas</a>' +
+              '<a class="qz-footer-pill' + act('progress') + '" href="./progress.html">📈 Progress</a>' +
+            '</nav>' +
+          '</div>' +
+          '<div class="qz-footer-group">' +
+            '<span class="qz-footer-group-label">Create &amp; Share</span>' +
+            '<nav class="qz-footer-pills" aria-label="Create &amp; Share">' +
+              '<a class="qz-footer-pill' + act('studio') + '" href="./customquiz.html">🛠️ Quiz Studio</a>' +
+              '<a class="qz-footer-pill' + act('custom-play') + '" href="./anscustom.html">🎟️ Custom Player</a>' +
+              '<a class="qz-footer-pill accent-gold" href="' + escapeHtml(liveHref) + '">⚡ QZ Live PIN</a>' +
+              '<a class="qz-footer-pill' + act('ad') + '" href="./ad.html">✨ Ad Kit</a>' +
+            '</nav>' +
+          '</div>' +
+        '</div>' +
+        '<div class="qz-footer-bottom">' +
+          '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px">' +
+            '<span>© ' + year + ' QZ Quiz Arena · Fresh Live Web Quizzes</span>' +
+            '<span class="qz-footer-sources">' +
+              '<span class="qz-footer-src-tag">Wikipedia</span>' +
+              '<span class="qz-footer-src-tag">NASA</span>' +
+              '<span class="qz-footer-src-tag">Open Trivia DB</span>' +
+              '<span class="qz-footer-src-tag">250+ Countries</span>' +
+              '<span class="qz-footer-src-tag">Open Library</span>' +
+            '</span>' +
+          '</div>' +
+          '<button type="button" class="qz-footer-topbtn" data-qz-top>↑ Back to top</button>' +
+        '</div>' +
+      '</div>';
+
+    targets.forEach(function (el) {
+      if (el.classList && typeof el.classList.add === 'function') {
+        el.classList.add('qz-footer');
+      }
+      el.innerHTML = footerMarkup;
+      const topBtn = el.querySelector('[data-qz-top]');
+      if (topBtn && typeof topBtn.addEventListener === 'function') {
+        topBtn.addEventListener('click', function () {
+          if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+    });
   }
 
   // Initialize immediately
   applyTheme(getTheme());
   bindGlobalKeys();
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', function () { renderFooter(); });
+    } else {
+      renderFooter();
+    }
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('qz:after-navigate', function () { renderFooter(); });
+    }
+  }
 
   global.QZ = {
     escapeHtml: escapeHtml,
