@@ -103,7 +103,7 @@
             '<form id="qzTokenForm">' +
               '<label class="qz-field-label" for="qzTokenInput">QUIZ LINK OR ACCESS CODE</label>' +
               '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">' +
-                '<input id="qzTokenInput" class="qz-input" style="flex:1;min-width:220px" placeholder="Paste link or enter QZ-XXXXXX" autocomplete="off" spellcheck="false" value="' + esc(initialMsg || '') + '">' +
+                '<input id="qzTokenInput" class="qz-input" style="flex:1;min-width:min(100%,220px)" placeholder="Paste link or enter QZ-XXXXXX" autocomplete="off" spellcheck="false" value="' + esc(initialMsg || '') + '">' +
                 '<button type="submit" class="qz-btn primary" id="qzFindBtn">Open Quiz →</button>' +
               '</div>' +
               '<p class="qz-muted-note" style="margin-top:10px;font-size:.8rem">Tip: Shared direct links open automatically — paste the full URL here if your browser stripped it.</p>' +

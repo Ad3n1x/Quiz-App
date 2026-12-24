@@ -1335,7 +1335,8 @@
         <a href="./web-daily.html">Daily Web</a> ·
         <a href="./daily.html">Daily Challenge</a> ·
         <a href="./explore.html">Explore Web</a> ·
-        <a href="./arenas.html">Arenas</a>
+        <a href="./arenas.html">Arenas</a> ·
+        <a href="./ad.html">✨ Ad Kit</a>
       </span>
     `;
   }

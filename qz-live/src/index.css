@@ -502,10 +502,11 @@ h1 em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
+  flex-wrap: wrap;
 }
-.editor-head strong { font-family: var(--font-display); font-size: 1.05rem; }
-.editor-head span, .section-head > span { font: 800 11px var(--font-mono); color: var(--volt); }
+.editor-head strong { font-family: var(--font-display); font-size: 1.05rem; min-width: 0; }
+.editor-head span, .section-head > span { font: 800 11px var(--font-mono); color: var(--volt); flex-shrink: 0; }
 .editor-tools {
   display: flex;
   align-items: center;
@@ -581,7 +582,7 @@ h1 em {
   border-radius: 18px;
   padding: clamp(18px, 3vw, 26px);
 }
-.section-head h3 { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.08rem; margin: 0; }
+.section-head h3 { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.08rem; margin: 0; min-width: 0; flex: 1 1 200px; }
 .section-head h3 svg { color: var(--volt); }
 .empty { font-size: 0.9rem; color: var(--muted); line-height: 1.6; padding: 12px 0; }
 .player-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0; }
@@ -698,15 +699,24 @@ h1 em {
 
 .leaderboard { text-align: left; margin: 18px 0; }
 .leader-row { display: flex; align-items: center; gap: 11px; padding: 12px 4px; border-bottom: 2px solid var(--line); }
-.leader-row strong { font-size: 0.96rem; flex: 1; display: inline-flex; align-items: center; gap: 6px; }
-.rank { display: grid; place-items: center; width: 32px; height: 32px; background: var(--panel); border: 2px solid var(--line); border-radius: 10px; color: var(--text); font: 800 12px var(--font-mono); }
+img, svg, video, canvas { max-width: 100%; }
+.action-card, .panel, .room-wrap, .game-card, .players-card, .results-card { min-width: 0; }
+.answer-option, .leader-row strong, .podium-name, .correct-reveal strong, .question-title { overflow-wrap: anywhere; }
+
+.leader-row strong { font-size: 0.96rem; flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; }
+.rank { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; background: var(--panel); border: 2px solid var(--line); border-radius: 10px; color: var(--text); font: 800 12px var(--font-mono); }
 .rank-0 { background: var(--gold); color: #1c1302; border-color: #050609; }
 .rank-1 { background: var(--sky); color: #041822; border-color: #050609; }
 .rank-2 { background: var(--flame); color: #170802; border-color: #050609; }
-.points { font: 800 13px var(--font-mono); color: var(--volt); }
+.points { font: 800 13px var(--font-mono); color: var(--volt); flex-shrink: 0; }
 
-.player-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
-.player-input-row input { flex: 1; }
+.player-input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.player-input-row input { flex: 1; min-width: min(100%, 140px); }
+.podium-col { min-width: 0; }
+.podium-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pin-card strong { white-space: nowrap; }
+.web-fetch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.web-fetch-row input { flex: 1; min-width: min(100%, 180px); }
 
 footer {
   display: flex;
@@ -720,6 +730,8 @@ footer {
   font: 700 11px var(--font-mono);
   margin-top: auto;
 }
+footer a { color: var(--volt); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 
 @media (max-width: 960px) {
   .shell { width: calc(100% - 40px); }
@@ -735,6 +747,13 @@ footer {
     padding: 12px 14px;
     margin: 12px 0 18px;
   }
+  .feature-strip {
+    gap: 12px 18px;
+    padding: 14px 2px 4px;
+  }
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }
 
 @media (max-width: 580px) {
@@ -743,8 +762,9 @@ footer {
     top: max(8px, env(safe-area-inset-top));
     padding: 10px 12px;
     border-radius: 15px;
+    min-height: auto;
   }
-  .brand { font-size: 1.15rem; }
+  .brand { font-size: 1.12rem; }
   .brand-mark { width: 34px; height: 34px; font-size: 1rem; }
   .topbar-actions {
     width: 100%;
@@ -752,7 +772,8 @@ footer {
     gap: 8px;
   }
   .solo-link, .live-pill {
-    padding: 7px 11px;
+    padding: 8px 11px;
+    min-height: 40px;
     font-size: 0.8rem;
   }
   .hero {
@@ -772,8 +793,12 @@ footer {
     padding: 16px;
     gap: 14px;
   }
+  .pin-card strong {
+    font-size: clamp(1.85rem, 9vw, 2.5rem);
+    letter-spacing: 0.1em;
+  }
   .pin-actions { width: 100%; }
-  .pin-actions .copy { flex: 1; justify-content: center; }
+  .pin-actions .copy { flex: 1; justify-content: center; min-height: 44px; }
   .resume-banner {
     flex-direction: column;
     align-items: stretch;
@@ -786,14 +811,23 @@ footer {
     align-items: stretch;
   }
   .qz-action-row .btn { width: 100%; }
+  .web-fetch-row .btn { width: 100%; min-height: 44px; }
   .player-input-row { flex-wrap: wrap; }
-  .player-input-row .btn { width: 100%; }
+  .player-input-row .btn { flex: 1; min-height: 44px; }
   .host-progress {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
   }
-  .host-progress .btn { width: 100%; }
+  .host-progress .btn { width: 100%; min-height: 44px; }
+  .question-tools {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .editor-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .answer-option {
     min-height: 62px;
     padding: 13px 14px;
@@ -812,15 +846,17 @@ footer {
     padding-bottom: 16px;
   }
   .podium-medal { font-size: 24px; }
-  .podium-name { font-size: 0.86rem; }
+  .podium-name { font-size: 0.84rem; }
+  .leader-row { padding: 10px 2px; gap: 8px; }
   .option-edit {
     flex-wrap: wrap;
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
   }
   .option-edit input:not([type='radio']) {
-    flex: 1 1 180px;
+    flex: 1 1 160px;
   }
+  .avatar-btn { width: 42px; height: 42px; }
   footer {
     flex-direction: column;
     align-items: flex-start;
@@ -829,13 +865,16 @@ footer {
 }
 
 @media (max-width: 390px) {
-  .shell { width: calc(100% - 24px); }
+  .shell { width: calc(100% - 22px); }
+  .topbar-actions { flex-wrap: wrap; }
+  .solo-link, .live-pill { flex: 1; justify-content: center; }
   .preset-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
   .preset-chip { text-align: center; padding: 9px 8px; font-size: 0.78rem; }
+  .answer-option > span { width: 32px; height: 32px; font-size: 0.92rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
