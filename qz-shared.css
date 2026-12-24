@@ -886,6 +886,167 @@ summary:focus-visible {
    Daily Challenge & 60s Blitz Bento Strip
    ========================================================================== */
 
+/* ==========================================================================
+   Fresh From The Web · Daily Learn & Play Worker Banner & Source Citations
+   ========================================================================== */
+
+.qz-web-banner {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 3.2vw, 30px);
+  margin-bottom: clamp(18px, 2.5vw, 24px);
+  background: linear-gradient(135deg, var(--accent-dim), transparent 55%), linear-gradient(225deg, var(--iris-dim), transparent 50%), var(--panel);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+}
+
+.qz-web-banner-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.qz-web-banner-title h2 {
+  margin: 6px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.qz-web-status-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.qz-web-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+
+.qz-web-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1.5px solid var(--line);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.qz-web-topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+
+.qz-web-topic-label {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.qz-web-topic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 2px solid var(--border-card);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--bg);
+  transition: transform 0.12s, border-color 0.14s, background 0.14s;
+}
+
+.qz-web-topic-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+.qz-fb-source {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed currentColor;
+}
+
+.qz-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--panel);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.12s, border-color 0.14s, background 0.14s;
+}
+
+.qz-source-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-solid);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+.qz-source-link.sm {
+  margin-top: 10px;
+  padding: 5px 10px;
+  font-size: 0.73rem;
+}
+
+@media (max-width: 560px) {
+  .qz-web-banner {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .qz-web-banner-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qz-web-status-stack {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .qz-web-banner .qz-daily-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qz-web-topic-btn {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+  }
+}
+
 .qz-daily-grid {
   display: grid;
   grid-template-columns: 1.45fr 1fr;

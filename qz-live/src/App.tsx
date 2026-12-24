@@ -725,6 +725,45 @@ function App() {
 
             <label className="field-label" style={{ marginTop: 16 }}>QUICK-LOAD READY QUIZ PACKS</label>
             <div className="preset-row">
+              <button
+                type="button"
+                className={'preset-chip' + (selectedPackId === 'daily-web' ? ' active' : '')}
+                onClick={async () => {
+                  setNotice('Fetching today’s fresh internet-generated quiz pack…');
+                  try {
+                    let qs: Question[] = [];
+                    for (const url of ['./api/daily-quiz?topic=mixed&count=10', '../data/daily-quiz-pack.json']) {
+                      try {
+                        const r = await fetch(url);
+                        if (!r.ok) continue;
+                        const d = await r.json();
+                        const list = d?.questions || d?.mixed?.questions || [];
+                        if (Array.isArray(list) && list.length >= 4) {
+                          qs = list.slice(0, 10).map((item: { q?: string; text?: string; a?: string[]; options?: string[]; correct?: number; answer?: number; why?: string; explanation?: string }) => ({
+                            text: item.q || item.text || 'Web Question',
+                            options: (item.a || item.options || []).slice(0, 4),
+                            answer: Number.isInteger(item.correct) ? Number(item.correct) : Number(item.answer || 0),
+                            seconds: 25,
+                            explanation: item.why || item.explanation || ''
+                          }));
+                          break;
+                        }
+                      } catch {}
+                    }
+                    if (qs.length) {
+                      setSelectedPackId('daily-web');
+                      setCustomQuestions(qs);
+                      setNotice('🌐 Loaded Today’s Fresh Web Quiz Pack (' + qs.length + ' explained questions)!');
+                      return;
+                    }
+                  } catch {}
+                  setSelectedPackId(QUIZ_PACKS[0].id);
+                  setCustomQuestions(QUIZ_PACKS[0].questions.map(q => ({ ...q, options: [...q.options] })));
+                  setNotice('Loaded Daily Web fallback pack!');
+                }}
+              >
+                🌐 Today’s Web Quiz
+              </button>
               {QUIZ_PACKS.map(pack => (
                 <button
                   key={pack.id}

@@ -9,6 +9,8 @@ on:
       - "*.css"
       - "*.js"
       - "js/**"
+      - "data/**"
+      - "scripts/**"
       - "assets/**"
       - ".github/workflows/qz-live-deploy.yml"
   pull_request:
@@ -19,6 +21,8 @@ on:
       - "*.css"
       - "*.js"
       - "js/**"
+      - "data/**"
+      - "scripts/**"
       - "assets/**"
       - ".github/workflows/qz-live-deploy.yml"
   workflow_dispatch:
