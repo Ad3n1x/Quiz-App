@@ -964,7 +964,17 @@
     if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.e2b.app') || host.endsWith('.local')) {
       return './qz-live/index.html';
     }
-    return './qz-live/';
+    // Production: QZ Live is deployed as its own app, so point directly at it
+    // (the Quiz App project root has no /qz-live/ build to fall back to).
+    return 'https://qz-live.vercel.app/';
+  }
+
+  // Deep link into a specific QZ Live screen: 'join' opens the 6-digit PIN
+  // entry, 'host' opens room setup, 'party'/'arcade' open those modes.
+  function getLiveUrlMode(mode) {
+    const base = getLiveUrl();
+    if (!mode) return base;
+    return base + (base.indexOf('?') === -1 ? '?' : '&') + 'mode=' + encodeURIComponent(mode);
   }
 
   // Compact UTF-8 safe Base64URL encoder/decoder for serverless shareable Custom Quizzes!
@@ -1355,7 +1365,6 @@
     if (/progress/.test(path)) return 'progress';
     if (/customquiz/.test(path)) return 'studio';
     if (/anscustom/.test(path)) return 'custom-play';
-    if (/ad\.html?$/.test(path)) return 'ad';
     return '';
   }
 
@@ -1371,7 +1380,6 @@
 
     const year = new Date().getFullYear();
     const active = getActiveSectionKey();
-    const liveHref = getLiveUrl();
     const act = function (k) { return active === k ? ' active' : ''; };
 
     const footerMarkup =
@@ -1387,8 +1395,7 @@
           '</div>' +
           '<div class="qz-footer-ctas">' +
             '<a class="qz-btn primary sm" href="./web-daily.html">🌐 Today\'s Daily Web</a>' +
-            '<a class="qz-btn gold sm" href="' + escapeHtml(liveHref) + '">⚡ QZ Live Rooms</a>' +
-            '<a class="qz-btn secondary sm" href="./ad.html">✨ Ad &amp; Media Kit</a>' +
+            '<a class="qz-btn gold sm" href="' + escapeHtml(getLiveUrlMode('host')) + '">⚡ Host Live Room</a>' +
           '</div>' +
         '</div>' +
         '<div class="qz-footer-nav-grid">' +
@@ -1408,8 +1415,7 @@
             '<nav class="qz-footer-pills" aria-label="Create &amp; Share">' +
               '<a class="qz-footer-pill' + act('studio') + '" href="./customquiz.html">🛠️ Quiz Studio</a>' +
               '<a class="qz-footer-pill' + act('custom-play') + '" href="./anscustom.html">🎟️ Custom Player</a>' +
-              '<a class="qz-footer-pill accent-gold" href="' + escapeHtml(liveHref) + '">⚡ QZ Live PIN</a>' +
-              '<a class="qz-footer-pill' + act('ad') + '" href="./ad.html">✨ Ad Kit</a>' +
+              '<a class="qz-footer-pill accent-gold" href="' + escapeHtml(getLiveUrlMode('join')) + '">⚡ QZ Live PIN</a>' +
             '</nav>' +
           '</div>' +
         '</div>' +
@@ -1505,6 +1511,7 @@
     makeEmojiGrid: makeEmojiGrid,
     getShareBaseUrl: getShareBaseUrl,
     getLiveUrl: getLiveUrl,
+    getLiveUrlMode: getLiveUrlMode,
     encodeQuizPayload: encodeQuizPayload,
     decodeQuizPayload: decodeQuizPayload,
     makeShareableQuizUrl: makeShareableQuizUrl,

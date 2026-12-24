@@ -297,11 +297,20 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const invitePin = new URLSearchParams(window.location.search).get('pin');
+    const params = new URLSearchParams(window.location.search);
+    const invitePin = params.get('pin');
     if (invitePin && /^\d{6}$/.test(invitePin)) {
       setPin(invitePin);
       setView('join');
+      return;
     }
+    // Deep links from the Quiz Hub: /?mode=host lands on Host setup,
+    // /?mode=join lands straight on the 6-digit Game PIN screen.
+    const mode = (params.get('mode') || '').toLowerCase();
+    if (mode === 'host') setView('host');
+    else if (mode === 'join') setView('join');
+    else if (mode === 'party') setView('party-setup');
+    else if (mode === 'arcade') setView('solo-arcade');
   }, []);
 
   useEffect(() => {
@@ -717,9 +726,6 @@ function App() {
         <div className="topbar-actions">
           <a className="solo-link" href={soloHubUrl}>
             🌐 Daily Web &amp; Arenas <ArrowRight size={14} />
-          </a>
-          <a className="solo-link" href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">
-            ✨ Ad Kit
           </a>
           <span className="live-pill"><i /> PLAY TOGETHER</span>
         </div>
@@ -1569,7 +1575,6 @@ function App() {
             <nav className="live-footer-pills" aria-label="QZ Live footer links">
               <a className="live-footer-pill accent" href={soloHubUrl}>⚡ Quiz Arena Hub</a>
               <a className="live-footer-pill" href="https://quiz-app-henna-omega.vercel.app/web-daily.html" target="_blank" rel="noreferrer">🌐 Daily Web</a>
-              <a className="live-footer-pill gold" href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">✨ Ad &amp; Media Kit</a>
             </nav>
           </div>
           <div className="live-footer-bottom">
