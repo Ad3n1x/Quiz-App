@@ -1,53 +1,67 @@
 # QZ — Think fast. Prove it.
 
-**QZ** is an interactive quiz experience built by **AD3N1X**. It combines quick knowledge checks, subject-based practice, daily challenges, custom quizzes, and a separate live multiplayer experience.
+**QZ** is an interactive, zero-friction quiz arena built by **AD3N1X**, designed around 2025–2026 cognitive science, accessibility (WCAG 2.2 AA+), and the best patterns from leading educational and casual quiz apps (Duolingo, Kahoot!, Blooket, Quizlet, Wordle, and Sporcle).
 
 ## Play
 
-- **QZ website:** https://quiz-app-henna-omega.vercel.app/
-- **Live multiplayer:** https://qz-live-web.onrender.com/
+- **QZ Web App (Vercel):** https://quiz-app-henna-omega.vercel.app/
+- **Live Multiplayer (`qz-live`):** https://qz-live-web.onrender.com/ (also mounted locally at `./qz-live/index.html`)
 - **Source code:** https://github.com/Ad3n1x/Quiz-App
-- **Developer portfolio:** https://portfolio-sandy-seven-w0bgdmliak.vercel.app/
+- **Research & Product Audit:** [`docs/quiz-app-research-and-roadmap.md`](./docs/quiz-app-research-and-roadmap.md)
 
-## What you can do
+## What's inside QZ
 
-- Take a daily general-knowledge challenge based on current news.
-- Track personal daily challenge scores in the browser.
-- View the online daily leaderboard when the service is available.
-- Share a challenge link and invite friends to beat your score.
-- Practise Math, Physics, and Chemistry.
-- Create a custom quiz and let someone else take it.
-- Host or join a live multiplayer quiz room using a room PIN through the separate QZ Live application.
+### 1. Six Curated Subject Arenas (319 verified questions + explanations: 279 subject + 40 Daily Bank)
+- **Mathematics** (`math.html` → `mathquiz.html`, `mathnorm.html`, `mathhard.html`) — 54 questions (18 × 3 tiers)
+- **Physics** (`phyquiz.html` → `phyeasy.html`, `phynorm.html`, `phyhard.html`) — 54 questions (18 × 3 tiers)
+- **Chemistry** (`chemquiz.html` → `chemeasy.html`, `chemnorm.html`, `chemhard.html`) — 54 questions (18 × 3 tiers)
+- **General Knowledge** (`general.html`) — 45 questions (15 × 3 tiers)
+- **Biology** (`biology.html`) — 36 questions (12 × 3 tiers)
+- **Tech & Logic** (`tech.html`) — 36 questions (12 × 3 tiers)
 
-## Technology
+Every question includes an explanatory `why` answer rationale, optional `hint`, unseen-first rotation, subject×difficulty personal bests, and mastery tracking.
 
-The main QZ experience is built with:
+### 2. Unified Accessible Quiz Engine (`js/qz-engine.js`)
+- Full keyboard controls (`A–D` / `1–4` answer, `Enter` / `Space` advance, `F` 50:50, `H` Hint, `T` +15s Freeze)
+- Lifelines (`50:50`, `Hint`, `+15s Time Freeze`), streak & speed XP multipliers, streak + forgiving **Streak Freeze**
+- Untimed Classic mode alongside Timed & 60-second Blitz modes
+- Animated SVG score ring, filterable **Answer Review** (`All` / `Missed` / `Bookmarked`), **Retry Missed Only**, spoiler-free `🟩🟥` **Wordle-style Emoji Share Grid**, and **Friend Challenge Duel URLs** (`?c=...`)
 
-- HTML
-- CSS
-- Vanilla JavaScript
-- Browser APIs for local progress, sharing, and network requests
+### 3. Hub, Daily Challenge & Retention (`index.html`, `js/qz-core.js`)
+- Interactive live preview right in the hero (playable without clicking anywhere)
+- Deterministic date-seeded **Daily Challenge** (works offline-first) with local + resilient online leaderboard
+- **60s Quick Blitz** (5 rapid-fire questions in 60 seconds)
+- **Mistakes Book** (automatic weak-spot capture + targeted redemption drills) and **Bookmarks**
+- **Dark / Light theme**, zero-dependency **Web Audio micro-sounds** with 1-tap mute, **Achievements**, and **Client-Side SPA transitions** (`qz-spa.js`)
 
-The live multiplayer experience is deployed separately.
+### 4. Serverless-First Custom Quiz Studio & Player (`customquiz.html`, `anscustom.html`)
+- Visual A–D click-to-mark editor, per-question explanations, reorder/duplicate/delete, starter templates, JSON import/export, and **My Quizzes** library
+- **Zero-dependency instant sharing**: generates both a serverless UTF-8 Base64URL direct play link (`anscustom.html?q=...`) and a `QZ-XXXXXX` access token (synced optionally to cloud Firestore with graceful offline resilience)
+
+### 5. QZ Live Multiplayer, Offline Party & Solo Arcade (`qz-live/`)
+- **Live PIN Rooms** (`qz-live/backend/server.js` & `index.ts`): anti-cheat answer sanitization (never leaks answers during active questions), cryptographic `host_key` authorization, room TTL cleanup, avatar picker, session reconnect persistence, Top-3 trophy podium, and instant rematch
+- **Offline Party Pass-and-Play**: 2–8 friends sharing one device with zero server required
+- **Solo Live Arcade**: Kahoot-style rapid-fire timed speed run with streak multipliers and 2× Clutch Round finale
 
 ## Run locally
 
-The main experience is a static web application. Clone the repository and open `index.html` in a browser, or serve the repository with a local static web server.
+The main QZ Hub is a zero-build static web app. Serve the repository root with any static HTTP server:
 
 ```bash
 git clone https://github.com/Ad3n1x/Quiz-App.git
 cd Quiz-App
+python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Some features, including the online leaderboard and current-news daily questions, require the corresponding online service to be available.
+Then open `http://localhost:3000/` (and `http://localhost:3000/qz-live/` for QZ Live).
 
-## Project status
+To develop the `qz-live` React/Vite frontend or API backend:
 
-QZ is an independently developed learning and quiz project. Online services and multiplayer availability depend on their separately hosted backend.
+```bash
+cd qz-live && npm install && npm run dev
+cd qz-live/backend && npm install && node server.js
+```
 
 ## Author
 
-Built by **AD3N1X**.
-
-- GitHub: https://github.com/Ad3n1x
-- Portfolio: https://portfolio-sandy-seven-w0bgdmliak.vercel.app/
+Built by **AD3N1X** (perfected with deep quiz-app research & engineering).

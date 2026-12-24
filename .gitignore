@@ -1,0 +1,9 @@
+node_modules/
+qz-live/node_modules/
+qz-live/backend/node_modules/
+qz-live/dist/
+.env
+.env.local
+.DS_Store
+*.log
+*.tsbuildinfo

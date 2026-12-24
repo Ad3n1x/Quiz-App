@@ -1,188 +1,628 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101018">
-<meta name="description" content="Quick quizzes, daily challenges and friendly score battles. Play QZ and challenge someone to beat your score.">
-<meta property="og:title" content="QZ — Think fast. Prove it.">
-<meta property="og:description" content="Take today's quick quiz, see your score and challenge a friend.">
-<title>QZ — Think fast. Prove it.</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-<style>
-:root{color-scheme:dark;--bg:#0d0d13;--panel:#171720;--panel2:#20202b;--line:#30303c;--text:#f5f5fa;--muted:#a5a5b5;--lime:#d8ff5f;--purple:#a78bfa;--radius:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#292044 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:900;letter-spacing:-.06em}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--lime);color:#111;font-weight:1000;letter-spacing:-.08em}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted);font-size:.78rem}.hero{padding:55px 0 35px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--lime);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 15px var(--lime)}h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.96;letter-spacing:-.075em;margin:18px 0 20px;max-width:700px}h1 span{color:var(--lime)}.hero-copy{color:var(--muted);font-size:1.08rem;max-width:510px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:850;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.primary{background:var(--lime);color:#151515}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.hero-card{background:linear-gradient(145deg,#222130,#15151d 75%);border:1px solid #393447;border-radius:28px;padding:24px;transform:rotate(1.2deg);box-shadow:0 25px 80px #0005}.card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.8rem}.today-tag{background:#33304a;color:#d9caff;padding:6px 9px;border-radius:8px;font-weight:800}.question-preview{font-size:1.45rem;font-weight:850;line-height:1.2;margin:24px 0 17px}.answer-preview{padding:12px 14px;border:1px solid #3b3947;border-radius:12px;margin-top:9px;color:#d5d4df;font-size:.9rem}.answer-preview:first-of-type{border-color:var(--lime);background:#d8ff5f12}.tiny{font-size:.78rem;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 48px}.stat{background:#14141c;border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:1.4rem;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:.78rem}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 18px}.section-head h2{font-size:1.6rem;letter-spacing:-.05em;margin:0}.section-head p{color:var(--muted);margin:5px 0 0;font-size:.9rem}.quiz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quiz-card{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:border-color .2s,transform .2s}.quiz-card:hover{border-color:#77718d;transform:translateY(-3px)}.quiz-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#28263a;font-size:1.3rem;margin-bottom:16px}.quiz-card h3{margin:0 0 5px;font-size:1.05rem}.quiz-card p{color:var(--muted);font-size:.85rem;margin:0 0 18px}.quiz-card .arrow{margin-top:auto;color:var(--lime);font-weight:850;font-size:.88rem}.daily-panel{margin:42px 0;background:linear-gradient(105deg,#d8ff5f 0%,#d8ff5f 65%,#c3f344 100%);color:#151515;border-radius:24px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.daily-panel h2{margin:4px 0;font-size:1.7rem;letter-spacing:-.05em}.daily-panel p{margin:0;color:#363c1d;font-size:.9rem}.daily-panel .btn{background:#151515;color:white;white-space:nowrap}.footer{display:flex;justify-content:space-between;gap:15px;padding:25px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;margin-top:45px}.overlay{position:fixed;inset:0;background:#08080ddf;backdrop-filter:blur(10px);z-index:5;display:none;overflow:auto;padding:20px;align-items:center;justify-content:center}.overlay.open{display:flex}.quiz-modal{width:min(600px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,32px);box-shadow:0 25px 100px #0009}.quiz-progress{height:6px;background:#33333f;border-radius:10px;overflow:hidden;margin:17px 0 25px}.quiz-progress span{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.quiz-modal h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;letter-spacing:-.04em}.options{display:grid;gap:10px}.option{padding:14px 15px;border:1px solid var(--line);background:#20202a;color:var(--text);text-align:left;border-radius:12px}.option:hover:not(:disabled){border-color:var(--purple)}.option.correct{background:#193c2a;border-color:#43d18c}.option.wrong{background:#452326;border-color:#ff6b75}.modal-actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.modal-actions .btn{flex:1}.result-score{font-size:4rem;font-weight:950;letter-spacing:-.08em;color:var(--lime);line-height:1.1}.result-card{background:linear-gradient(135deg,#28213b,#171720);border:1px solid #51436e;border-radius:18px;padding:20px;margin:20px 0}.result-card small{color:var(--muted)}.challenge-banner{display:none;margin:0 auto 12px;padding:12px 15px;border:1px solid #6c5c9d;background:#211b32;border-radius:14px;color:#e5d9ff}.challenge-banner.show{display:block}.notice{min-height:1.4em;color:var(--muted);font-size:.82rem;margin-top:10px}.hidden{display:none!important}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.hero-card{transform:none}.quiz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-panel{align-items:flex-start;flex-direction:column}.daily-panel .btn{width:100%}.hero-copy{font-size:1rem}}
-@media(max-width:470px){.wrap{width:min(100% - 24px,1100px)}.topbar{padding:15px 0}.hero{padding:25px 0}.hero-card{padding:18px}.stats{gap:8px;margin-bottom:35px}.stat{padding:11px}.stat strong{font-size:1.15rem}.stat span{font-size:.7rem}.quiz-grid{grid-template-columns:1fr}.quiz-card{min-height:150px}.section-head{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}.actions .btn{flex:1}.overlay{padding:10px}.quiz-modal{border-radius:18px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-/* QZ learning hub refresh: live-game energy with study-first clarity. */
-:root{--bg:#0b0c11;--panel:#151720;--panel2:#1d202b;--line:#303442;--text:#f6f7fb;--muted:#a9adbd;--lime:#d8ff5f;--purple:#a78bfa;--radius:22px}
-body{background:radial-gradient(ellipse at 78% -5%,#30234b 0,transparent 35%),radial-gradient(ellipse at 5% 30%,#1a2a20 0,transparent 25%),var(--bg)}
-.topbar{padding:20px 0;border-bottom:1px solid #ffffff0d}.brand-mark{box-shadow:0 0 28px #d8ff5f24}.pill{background:#151720cc;border-color:#ffffff20}
-.hero{padding:clamp(42px,7vw,78px) 0 42px;gap:clamp(24px,4vw,46px)}h1{font-size:clamp(3.1rem,7.7vw,6.5rem);letter-spacing:-.085em;line-height:.92}.hero-copy{font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.8;color:#b9bdcb}
-.btn{min-height:46px;border-radius:14px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.btn:hover{box-shadow:0 12px 28px #0003}.primary{box-shadow:0 10px 32px #d8ff5f13}
-.hero-card{transform:rotate(.6deg);background:linear-gradient(145deg,#242332,#151720 76%);border-color:#454254;box-shadow:0 26px 90px #0006}.question-preview{font-size:clamp(1.35rem,2.5vw,1.7rem);letter-spacing:-.04em}.answer-preview{padding:13px 14px;background:#ffffff04}.answer-preview:first-of-type{background:#d8ff5f10}
-.stats{gap:14px}.stat{background:linear-gradient(145deg,#181a24,#12141b);border-color:#ffffff12;border-radius:18px;padding:18px}.stat strong{font-size:clamp(1.25rem,2.5vw,1.65rem)}
-.section-head h2{font-size:clamp(1.5rem,3vw,1.9rem)}.quiz-grid{gap:16px}.quiz-card{min-height:210px;padding:22px;background:linear-gradient(145deg,#181a24,#12141b);border-color:#ffffff12;border-radius:22px;box-shadow:0 12px 34px #00000014}.quiz-card:hover{border-color:#77718d;box-shadow:0 20px 44px #0003}.quiz-icon{width:48px;height:48px;border:1px solid #ffffff0b}.quiz-card h3{font-size:1.08rem;letter-spacing:-.02em}.quiz-card p{line-height:1.7}
-.daily-panel{position:relative;overflow:hidden;margin:48px 0;background:linear-gradient(110deg,#d8ff5f,#b9ed49);box-shadow:0 22px 60px #d8ff5f12}.daily-panel:after{content:"QZ";position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(6rem,14vw,12rem);font-weight:1000;letter-spacing:-.1em;color:#1010180b;pointer-events:none}.daily-panel>*{position:relative;z-index:1}
-.footer{border-top-color:#ffffff12}.overlay{background:#07080ce8}.quiz-modal{background:linear-gradient(145deg,#1b1d28,#13151c);border-color:#ffffff1a;box-shadow:0 30px 100px #0009}.option{min-height:52px;background:#20222e;border-color:#ffffff18;transition:transform .16s,border-color .16s,background .16s}.option:hover:not(:disabled){transform:translateY(-1px);background:#292b39}.option.correct{background:#193c2a}.option.wrong{background:#452326}.result-card{background:linear-gradient(135deg,#28213b,#171720);border-radius:20px}
-button:focus-visible,a:focus-visible{outline-offset:4px}@media(max-width:760px){.hero{padding-top:38px}.hero-card{transform:none}.quiz-card{min-height:180px}}@media(max-width:470px){.hero{padding-top:28px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:12px 10px}.stat strong{font-size:1.05rem}.stat span{font-size:.68rem}.quiz-card{min-height:155px}.daily-panel:after{right:4%;top:auto;bottom:-12px;transform:none;font-size:6rem}}
-
-/* QZ visual refresh: unified cool-toned palette and sharper, more consistent components. */
-:root{--bg:#0b1020;--panel:#121b2d;--panel2:#19263b;--line:#2b3b55;--text:#f4f7ff;--muted:#a8b5ca;--lime:#8cf2cf;--purple:#82b8ff;--radius:20px;accent-color:var(--lime)}
-body{background:radial-gradient(ellipse at 82% 0%,#1d3150 0,transparent 38%),radial-gradient(ellipse at 5% 60%,#142a36 0,transparent 35%),var(--bg)}
-::selection{background:#8cf2cf55;color:#fff}.topbar{gap:14px}.brand-mark{box-shadow:0 6px 20px #8cf2cf25}
-.pill{background:#101a2b;color:#c1cde0;border-color:#354661}.hero{gap:clamp(22px,4vw,44px)}
-.hero-card{background:linear-gradient(145deg,#1a2940,#111827 78%);border-color:#344760;box-shadow:0 28px 85px #02061775}
-.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.primary{background:linear-gradient(135deg,#9bf4d7,#79c9ff);color:#081522;box-shadow:0 8px 24px #79c9ff1b}
-.secondary{background:#17243a;border:1px solid #354761;color:var(--text)}.primary:hover,.secondary:hover{filter:brightness(1.08)}
-button,input,select,textarea{font:inherit;max-width:100%}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cf2cf!important;outline-offset:3px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:36px 0 26px}.hero-card{transform:none}.wrap{width:min(100% - 28px,1100px)}h1{letter-spacing:-.055em}.topbar{padding:16px 0}}
-@media(max-width:480px){.wrap{width:calc(100% - 24px)}.topbar{gap:10px;flex-wrap:wrap}.brand{font-size:1.15rem}.pill{font-size:.72rem;padding:7px 10px}.hero{padding-top:28px}.actions{display:grid;grid-template-columns:1fr}.actions .btn{width:100%}.hero-card{padding:18px;border-radius:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
-/* Premium editorial polish: deep ink, restrained mint, precise type and luminous surfaces. */
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#152238;--line:#2a3a52;--text:#f5f7fc;--muted:#a8b5ca;--lime:#a4f2d6;--purple:#8bc8f4;--gold:#e7c98b}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 72% -12%,#263b56 0,transparent 42%),radial-gradient(ellipse at 0% 60%,#112b2c 0,transparent 35%),var(--bg)}
-.hero h1{letter-spacing:-.065em;line-height:.99}
-.hero-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1b2a40 0%,#111a2a 64%,#0e1624 100%);border:1px solid #b8cde528;box-shadow:0 30px 90px #0008,inset 0 1px #ffffff0d}
-.hero-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a4f2d688,#8bc8f488,transparent)}
-.daily-card,.feature-card,.stat-card,.leaderboard-card,.panel-card{background:linear-gradient(145deg,#152238,#101827)!important;border:1px solid #b8cde51d!important;box-shadow:0 12px 34px #0003,inset 0 1px #ffffff06;transition:transform .2s,border-color .2s,box-shadow .2s}
-.daily-card:hover,.feature-card:hover,.stat-card:hover,.leaderboard-card:hover,.panel-card:hover{transform:translateY(-3px);border-color:#a4f2d655!important;box-shadow:0 20px 42px #0005,inset 0 1px #ffffff08}
-.brand-mark{background:linear-gradient(135deg,#b9f6df,#8bc8f4)!important;color:#09121e!important}
-.pill{border:1px solid #3a4b64;background:#111c2d;color:#d4dfef}
-.primary{background:linear-gradient(135deg,#b9f6df,#8bc8f4);color:#09121e;box-shadow:0 8px 28px #8bc8f41e}
-.secondary{background:#162238;border:1px solid #394b65;color:#f5f7fc}
-.stat-card strong,.stat-value{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-button,a,.daily-card,.feature-card{ -webkit-tap-highlight-color:transparent}
-@media(hover:hover){.primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px #8bc8f42b}.secondary:hover{border-color:#a4f2d688}}
-
-</style>
-
-<script src="./qz-spa.js" defer data-qz-spa-router></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081116">
+  <meta name="description" content="QZ — Think fast. Prove it. 6 curated subjects, date-seeded Daily Challenge, 60s Quick Blitz, Live Multiplayer, and instant Custom Quiz Studio.">
+  <meta property="og:title" content="QZ — Think fast. Prove it.">
+  <meta property="og:description" content="Play Daily Challenge, 6 subject arenas, 60s Blitz, Live Multiplayer, or build and share custom quizzes instantly.">
+  <meta property="og:type" content="website">
+  <title>QZ — Think fast. Prove it.</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('qzTheme');
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      }catch(e){}
+    })();
+  </script>
 </head>
 <body>
-<div class="wrap">
-<header class="topbar"><a class="brand" href="./index.html" aria-label="QZ home"><span class="brand-mark">QZ</span><span>QZ <span style="color:var(--muted);font-weight:600">/ PLAY SMART</span></span></a><span class="pill">⚡ Free to play</span></header>
-<div id="challengeBanner" class="challenge-banner">🏁 <strong>You've been challenged!</strong> Take today's quiz and see if you can beat their score.</div>
-<main>
-<section class="hero">
-<div><div class="eyebrow"><span class="dot"></span> Small quiz. Big brain energy.</div><h1>Think fast.<br><span>Prove it.</span></h1><p class="hero-copy">A quick quiz break that can turn into a friendly score battle. Test what you know, find your weak spots, and challenge someone to beat your result.</p><div class="actions"><button class="btn primary" id="startDaily">Play today's challenge ↗</button><button class="btn secondary" id="shareSite">Challenge a friend</button><a class="btn secondary" href="https://qz-live-web.onrender.com/" target="_blank" rel="noopener noreferrer">Play live with friends ↗</a></div><p class="tiny" style="margin-top:14px">No account. No long setup. Just play.</p></div>
-<div class="hero-card" aria-label="Preview of a quiz question"><div class="card-top"><span>DAILY CHALLENGE</span><span class="today-tag" id="dateTag">TODAY</span></div><div class="question-preview">How sharp is your general knowledge?</div><div class="answer-preview">A. Test yourself in 5 quick questions</div><div class="answer-preview">B. Get your score instantly</div><div class="answer-preview">C. Send the challenge to a friend</div><p class="tiny" style="margin:18px 0 0">20 daily questions built from current online news headlines. Everyone gets the same set, and scores sync online.</p></div>
-</section>
-<section class="stats" aria-label="Your progress"><div class="stat"><strong id="bestScore">—</strong><span>Best daily score</span></div><div class="stat"><strong id="playedCount">0</strong><span>Challenges played</span></div><div class="stat"><strong id="perfectCount">0</strong><span>Perfect scores</span></div><section class="stat" style="grid-column:1/-1"><strong style="font-size:1.1rem">🌐 Online daily leaderboard</strong><span>Best scores from players around the world · resets daily</span><div id="dailyLeaderboard" style="margin-top:12px;display:grid;gap:8px"><span class="tiny">Loading online scores…</span></div><p class="notice" id="onlineNotice" aria-live="polite"></p></section></section>
-<section><div class="section-head"><div><h2>Pick your arena</h2><p>Choose a subject and test yourself.</p></div><span class="pill">5 ways to play</span></div>
-<div class="quiz-grid">
-<a class="quiz-card" href="https://qz-live-web.onrender.com/" target="_blank" rel="noopener noreferrer"><span class="quiz-icon">🎮</span><h3>QZ Live Multiplayer</h3><p>Host a room, share a PIN, race through questions and climb the live leaderboard.</p><span class="arrow">Host or join a game ↗</span></a>
-<a class="quiz-card" href="./math.html"><span class="quiz-icon">➗</span><h3>Math</h3><p>From warm-up sums to harder problems.</p><span class="arrow">Choose difficulty ↗</span></a>
-<a class="quiz-card" href="./phyquiz.html"><span class="quiz-icon">⚡</span><h3>Physics</h3><p>Put your science instincts to work.</p><span class="arrow">Choose difficulty ↗</span></a>
-<a class="quiz-card" href="./chemquiz.html"><span class="quiz-icon">🧪</span><h3>Chemistry</h3><p>Elements, reactions and concepts.</p><span class="arrow">Choose difficulty ↗</span></a>
-<a class="quiz-card" href="./customquiz.html"><span class="quiz-icon">🛠️</span><h3>Build a quiz</h3><p>Create your own questions to test others.</p><span class="arrow">Create a quiz ↗</span></a>
-<a class="quiz-card" href="./anscustom.html"><span class="quiz-icon">🎯</span><h3>Take a custom quiz</h3><p>Enter the challenge someone made for you.</p><span class="arrow">Play a custom quiz ↗</span></a>
-<a class="quiz-card" href="#daily" id="dailyCard"><span class="quiz-icon">🏆</span><h3>Daily challenge</h3><p>20 current-news questions every day. One score to share.</p><span class="arrow">Start today's set ↗</span></a>
-</div></section>
-<section class="daily-panel" id="daily"><div><div class="eyebrow" style="color:#27310e">THE DAILY 20</div><h2>Got what it takes?</h2><p>Take today's set, then pass the challenge to the next person.</p></div><button class="btn" id="startDaily2">I'm in — play now ↗</button></section>
-</main>
-<footer class="footer"><span>© <span id="year"></span> QZ by AD3NIX</span><span>Made for curious minds. Built to be shared.</span></footer>
-</div>
-<div class="overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
-<div class="quiz-modal"><div class="quiz-meta"><span id="questionCounter">QUESTION 1 OF 20</span><span id="scoreLive">0 points</span></div><div class="quiz-progress"><span id="progressFill"></span></div><h2 id="questionTitle">Question</h2><div class="options" id="options"></div><div class="modal-actions"><button class="btn secondary" id="quitQuiz">Exit</button><button class="btn primary" id="nextQuestion" disabled>Next question →</button></div><p class="notice" id="quizNotice" aria-live="polite"></p></div>
-</div>
-<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-<div class="quiz-modal"><div class="eyebrow"><span class="dot"></span> DAILY CHALLENGE COMPLETE</div><h2 id="resultTitle">Your result is in.</h2><div class="result-card"><small>YOUR SCORE</small><div class="result-score" id="finalScore">0/20</div><p id="resultMessage">Nice work.</p><small id="resultRank">Keep practising.</small></div><div class="actions"><button class="btn primary" id="shareResult">Share my score ↗</button><button class="btn secondary" id="copyChallenge">Challenge a friend</button><button class="btn secondary" id="closeResult">Back to QZ</button></div><p class="notice" id="shareNotice" aria-live="polite"></p></div>
-</div>
-<script>
-(function(){
-'use strict';
-const $=id=>document.getElementById(id);
-const now=new Date();const dayKey=now.toISOString().slice(0,10);const API_BASE='https://qz-live-api.onrender.com';const playerKey='qz-daily-player-id';function getPlayerId(){try{let id=localStorage.getItem(playerKey);if(!id){id='qz_'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());localStorage.setItem(playerKey,id)}return id}catch(e){return 'qz_'+Math.random().toString(36).slice(2)}}const dailyPlayerId=getPlayerId();
-$('year').textContent=new Date().getFullYear();
-$('dateTag').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase();
-const bank=[
-{q:'Which Nigerian city is known as the Centre of Excellence?',a:['Abuja','Lagos','Ibadan','Enugu'],correct:1,why:'Lagos is widely known by that nickname.'},
-{q:'Which planet is famous for its rings?',a:['Mars','Venus','Saturn','Mercury'],correct:2,why:'Saturn has the most prominent ring system.'},
-{q:'What is the chemical symbol for gold?',a:['Ag','Au','Go','Gd'],correct:1,why:'Au comes from the Latin word aurum.'},
-{q:'How many sides does a hexagon have?',a:['Five','Six','Seven','Eight'],correct:1,why:'A hexagon has six sides.'},
-{q:'Which organ pumps blood around the human body?',a:['Lungs','Liver','Heart','Kidneys'],correct:2,why:'The heart circulates blood through the body.'},
-{q:'What is the largest ocean on Earth?',a:['Atlantic','Indian','Arctic','Pacific'],correct:3,why:'The Pacific Ocean is the largest.'},
-{q:'Which gas do plants absorb during photosynthesis?',a:['Oxygen','Carbon dioxide','Hydrogen','Nitrogen'],correct:1,why:'Plants use carbon dioxide and water to make sugars.'},
-{q:'What is 12 × 8?',a:['84','92','96','108'],correct:2,why:'12 groups of 8 equal 96.'},
-{q:'What is the capital of Oyo State?',a:['Ogbomoso','Ibadan','Oyo','Iseyin'],correct:1,why:'Ibadan is the capital of Oyo State.'},
-{q:'Which is the closest star to Earth?',a:['Sirius','Polaris','The Sun','Alpha Centauri'],correct:2,why:'The Sun is our nearest star.'},
-{q:'Which Nigerian currency is used today?',a:['Cedi','Naira','Dalasi','Shilling'],correct:1,why:'Nigeria uses the naira.'},
-{q:'At standard atmospheric pressure, water boils at?',a:['50°C','90°C','100°C','120°C'],correct:2,why:'The boiling point is 100°C at 1 atmosphere.'},
-{q:'Which language runs natively in web browsers?',a:['Python','Java','JavaScript','C++'],correct:2,why:'JavaScript is the standard browser scripting language.'},
-{q:'How many minutes are in two hours?',a:['100','110','120','140'],correct:2,why:'Two times 60 minutes equals 120.'},
-{q:'Which instrument measures temperature?',a:['Barometer','Thermometer','Ammeter','Voltmeter'],correct:1,why:'A thermometer measures temperature.'}
-];
-let questions=[],index=0,score=0,answered=false,results=[];
-async function dailySet(){
-  try{
-    const response=await fetch(API_BASE+'/api/daily/questions?day='+encodeURIComponent(dayKey),{cache:'no-store'});
-    if(!response.ok)throw new Error('News quiz unavailable');
-    const data=await response.json();
-    if(Array.isArray(data.questions)&&data.questions.length===20)return data.questions;
-    throw new Error('Incomplete news quiz');
-  }catch(error){
-    let seed=Number(dayKey.replaceAll('-',''))>>>0;
-    const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-    const int=(min,max)=>Math.floor(random()*(max-min+1))+min;
-    const make=(q,correct,why,wrong)=>{const values=[...new Set([correct,...wrong])].filter(Number.isFinite);while(values.length<4){const candidate=correct+int(-12,12);if(candidate!==correct&&!values.includes(candidate))values.push(candidate)}const options=values.slice(0,4);for(let i=options.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}return {q,a:options.map(String),correct:options.indexOf(correct),why};};
-    const generators=[
-      ()=>{const a=int(12,89),b=int(11,79),v=a+b;return make(`What is ${a} + ${b}?`,v,`Add the two numbers: ${a} + ${b} = ${v}.`,[v+int(1,9),v-int(1,9),v+10])},
-      ()=>{const a=int(35,150),b=int(10,a-1),v=a-b;return make(`Calculate ${a} − ${b}.`,v,`${a} − ${b} = ${v}.`,[v+int(2,12),v-int(2,12),v+10])},
-      ()=>{const a=int(3,18),b=int(4,15),v=a*b;return make(`What is ${a} × ${b}?`,v,`${a} multiplied by ${b} equals ${v}.`,[v+a,v-b,v+int(5,15)])},
-      ()=>{const b=int(2,12),v=int(3,15),a=b*v;return make(`What is ${a} ÷ ${b}?`,v,`${a} divided by ${b} equals ${v}.`,[v+1,Math.max(1,v-1),v+b])},
-      ()=>{const base=int(2,20)*5,pct=[10,20,25,50][int(0,3)],v=base*pct/100;return make(`What is ${pct}% of ${base}?`,v,`${pct}% of ${base} is ${v}.`,[v+base/10,Math.max(1,v-2),v+2])},
-      ()=>{const a=int(2,20),v=a*a;return make(`What is ${a} squared?`,v,`${a}² = ${a} × ${a} = ${v}.`,[a*2,v+a,v-1])},
-      ()=>{const first=int(2,30),step=int(2,12),v=first+step*3;return make(`Complete the sequence: ${first}, ${first+step}, ${first+step*2}, __.`,v,`The sequence increases by ${step} each time, so the next number is ${v}.`,[v+step,v-step,first+step*4])}
-    ];
-    return Array.from({length:20},()=>generators[Math.floor(random()*generators.length)]());
-  }
-}
-function readStats(){
-  const fallback={played:0,perfect:0,best:0,lastDay:''};
-  try{
-    const saved=JSON.parse(localStorage.getItem('qzStats')||'{}');
-    return {played:Number(saved.played)||0,perfect:Number(saved.perfect)||0,best:Number(saved.best)||0,lastDay:typeof saved.lastDay==='string'?saved.lastDay:''};
-  }catch(e){return fallback}
-}
-function paintStats(){const s=readStats();$('bestScore').textContent=s.best+'/20';$('playedCount').textContent=s.played;$('perfectCount').textContent=s.perfect}
-paintStats();
-async function loadOnlineLeaderboard(){const box=$('dailyLeaderboard');try{const r=await fetch(API_BASE+'/api/daily/leaderboard?day='+encodeURIComponent(dayKey));if(!r.ok)throw new Error('Online leaderboard unavailable');const data=await r.json();box.replaceChildren();if(!data.entries?.length){box.innerHTML='<span class="tiny">No scores yet today. Be the first on the board!</span>';return}data.entries.slice(0,10).forEach((entry,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px;background:#ffffff08;font-size:.86rem';const who=document.createElement('span');who.textContent=(i+1)+'. '+entry.name;const pts=document.createElement('strong');pts.textContent=entry.score+'/20';row.append(who,pts);box.appendChild(row)})}catch(e){box.textContent='Could not load online scores right now. Your quiz still works.'}}loadOnlineLeaderboard();
-if(new URLSearchParams(location.search).has('challenge'))$('challengeBanner').classList.add('show');
-function startQuiz(){questions=[];index=0;score=0;results=[];answered=false;$('quizOverlay').classList.add('open');$('resultOverlay').classList.remove('open');$('questionTitle').textContent='Loading today’s online news quiz…';$('options').replaceChildren();dailySet().then(set=>{questions=set;renderQuestion()}).catch(()=>{$('questionTitle').textContent='Could not load today’s challenge. Please try again.';$('quizNotice').textContent='Check your connection and start again.'});}
-function renderQuestion(){const q=questions[index];answered=false;$('questionCounter').textContent='QUESTION '+(index+1)+' OF '+questions.length;$('scoreLive').textContent=score+' point'+(score===1?'':'s');$('progressFill').style.width=(index/questions.length*100)+'%';$('questionTitle').textContent=q.q;$('options').replaceChildren();$('nextQuestion').disabled=true;$('nextQuestion').textContent=index===questions.length-1?'See my score →':'Next question →';$('quizNotice').textContent='Choose one answer.';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.type='button';b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>choose(i,b));$('options').appendChild(b)});}
-function choose(choice,button){if(answered)return;answered=true;const q=questions[index];const buttons=[...$('options').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct')});if(choice===q.correct){score++;$('quizNotice').textContent='Correct! '+q.why}else{button.classList.add('wrong');$('quizNotice').textContent='Not quite. '+q.why}results.push({q:q.q,choice,correct:q.correct});$('scoreLive').textContent=score+' point'+(score===1?'':'s');$('progressFill').style.width=((index+1)/questions.length*100)+'%';$('nextQuestion').disabled=false;}
-function finish(){
-  $('quizOverlay').classList.remove('open');$('resultOverlay').classList.add('open');
-  $('finalScore').textContent=score+'/20';
-  const msg=score===20?'Perfect score. Brain officially certified.':score>=16?'Sharp! You really know your stuff.':score>=8?'Good run. Run it back tomorrow.':'Warm-up complete. Your comeback arc starts now.';
-  $('resultMessage').textContent=msg;
-  $('resultRank').textContent=score===20?'🏆 PERFECT 20':score>=16?'⚡ QUICK THINKER':score>=8?'🧠 GETTING WARM':'🚀 KEEP GOING';
-  const s=readStats();
-  // Count at most one completed challenge per local day, even if the user replays.
-  if(s.lastDay!==dayKey){s.played++;if(score===20)s.perfect++;s.lastDay=dayKey}
-  s.best=Math.max(s.best,score);
-  try{localStorage.setItem('qzStats',JSON.stringify(s))}catch(e){}
-  paintStats();
-  submitOnlineScore(score).then(()=>loadOnlineLeaderboard());
-}
-async function submitOnlineScore(finalScore){let playerName='';try{playerName=localStorage.getItem('qz-daily-name')||''}catch(e){}if(!playerName){playerName=(prompt('Choose a name for the online daily leaderboard (max 18 characters):')||'').trim().slice(0,18);if(playerName){try{localStorage.setItem('qz-daily-name',playerName)}catch(e){}}}if(!playerName){$('onlineNotice').textContent='Score not posted online — choose a leaderboard name next time.';return}try{const r=await fetch(API_BASE+'/api/daily/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:dayKey,player_id:dailyPlayerId,name:playerName,score:finalScore})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not submit score');$('onlineNotice').textContent='Score submitted online! Your best today: '+data.best_score+'/20.'}catch(e){$('onlineNotice').textContent='Could not sync your score online right now. You can still play; try refreshing later.'}}
-function shareText(){return 'I scored '+score+'/20 on today’s QZ Daily Challenge! '+(score===20?'Perfect 20!':'Can you beat me?')+' Play here: '+location.origin+location.pathname+'?challenge=1';}
-async function share(textValue){try{if(navigator.share){await navigator.share({title:'QZ Daily Challenge',text:textValue,url:location.origin+location.pathname+'?challenge=1'});$('shareNotice').textContent='Challenge shared — your turn to recruit a rival.'}else{await navigator.clipboard.writeText(textValue);$('shareNotice').textContent='Challenge copied! Paste it into WhatsApp, TikTok or your group chat.'}}catch(e){if(e.name!=='AbortError'){$('shareNotice').textContent='Sharing is unavailable here. Copy this link: '+location.origin+location.pathname+'?challenge=1'}}}
-$('startDaily').addEventListener('click',startQuiz);$('startDaily2').addEventListener('click',startQuiz);$('dailyCard').addEventListener('click',e=>{e.preventDefault();startQuiz()});
-$('nextQuestion').addEventListener('click',()=>{if(!answered)return;if(index<questions.length-1){index++;renderQuestion()}else finish()});
-$('quitQuiz').addEventListener('click',()=>{$('quizOverlay').classList.remove('open')});
-$('closeResult').addEventListener('click',()=>{$('resultOverlay').classList.remove('open')});
-$('shareResult').addEventListener('click',()=>share(shareText()));
-$('copyChallenge').addEventListener('click',()=>share('I challenge you to beat my QZ score of '+score+'/20! Take today’s quiz: '+location.origin+location.pathname+'?challenge=1'));
-$('shareSite').addEventListener('click',async()=>{const t='Quick challenge: can you get 20/20? Play QZ Daily Challenge: '+location.origin+location.pathname+'?challenge=1';try{if(navigator.share)await navigator.share({title:'QZ Daily Challenge',text:t,url:location.origin+location.pathname+'?challenge=1'});else{await navigator.clipboard.writeText(t);alert('Challenge link copied. Send it to a friend!')}}catch(e){if(e.name!=='AbortError')alert(t)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('quizOverlay').classList.remove('open');$('resultOverlay').classList.remove('open')}});
-})();
-</script>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+
+    <main id="main">
+      <div id="qzInlineMount" class="hidden" style="padding-top:12px"></div>
+
+      <div id="qzHubContent">
+        <!-- Friend Challenge Duel Banner (shown automatically when ?c=... is in URL) -->
+        <div id="qzDuelBanner" class="hidden" style="margin-bottom:16px"></div>
+
+        <!-- Hero Section -->
+        <section class="qz-hero" aria-labelledby="heroTitle">
+          <div class="qz-hero-art qz-card">
+            <div class="qz-orb-wrap" aria-hidden="true">
+              <div class="qz-orb"><div class="qz-orb-ring"></div></div>
+            </div>
+            <div class="qz-logo-word" aria-hidden="true">QZ<span>.</span></div>
+            <div class="qz-hero-demo" id="qzHeroDemo"></div>
+          </div>
+
+          <div>
+            <span class="qz-eyebrow"><span class="qz-dot"></span> THE MODERN QUIZ ARENA</span>
+            <h1 id="heroTitle">Think fast.<br><em>Prove it.</em></h1>
+            <p class="qz-hero-copy" id="qzHeroCopy">Instant quizzes across 6 curated subjects with real explanations, Daily Challenge, 60-second Blitz, Live Multiplayer, and Custom Quiz Studio.</p>
+
+            <div class="qz-hero-actions">
+              <button type="button" class="qz-btn primary" id="qzQuickPlayBtn">⚡ Quick Play (10 Mixed)</button>
+              <button type="button" class="qz-btn gold" id="qzHeroBlitzBtn">🔥 60s Quick Blitz</button>
+              <a class="qz-btn secondary" id="qzHeroLiveLink" href="./qz-live/index.html">◉ Join Live Room</a>
+            </div>
+
+            <!-- Compact Player Snapshot -->
+            <div class="qz-hero-metrics" id="qzHeroMetrics"></div>
+          </div>
+        </section>
+
+        <!-- Daily Challenge & Quick Blitz Strip -->
+        <section class="qz-daily-grid" id="daily" aria-label="Daily Challenge and Quick Blitz">
+          <article class="qz-daily-card">
+            <div class="qz-daily-top">
+              <div>
+                <span class="qz-eyebrow"><span class="qz-dot"></span> DAILY CHALLENGE · <span id="qzDailyDateLabel">TODAY</span></span>
+                <h2 style="margin:6px 0 4px;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.04em">10 Fresh Mixed Questions</h2>
+                <p class="qz-muted" style="margin:0;font-size:.9rem">Same deterministic puzzle for everyone today. Keeps your streak alive with real explanations &amp; shareable emoji grid.</p>
+              </div>
+              <div id="qzDailyStatusPill"></div>
+            </div>
+            <div class="qz-daily-actions">
+              <button type="button" class="qz-btn primary" id="qzStartDailyBtn">✦ Play Today’s Challenge</button>
+              <button type="button" class="qz-btn secondary sm" id="qzViewDailyBoardBtn">🏆 Leaderboard</button>
+            </div>
+
+            <!-- Inline Leaderboard + Nickname (No blocking prompt, never hangs!) -->
+            <div id="qzDailyBoardPanel" class="qz-daily-board hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                <strong style="font-size:.92rem">Daily Leaderboard (<span id="qzBoardDate"></span>)</strong>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <label for="qzDailyNick" class="qz-muted" style="font-size:.8rem">Nick:</label>
+                  <input id="qzDailyNick" class="qz-input" style="width:140px;padding:6px 10px;font-size:.84rem" maxlength="24" placeholder="Your nickname">
+                </div>
+              </div>
+              <div class="qz-board-tabs">
+                <button type="button" class="qz-board-tab active" data-board-tab="local">On This Device</button>
+                <button type="button" class="qz-board-tab" data-board-tab="online">Online Board</button>
+              </div>
+              <div id="qzDailyBoardBody" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="qz-blitz-card">
+            <span class="qz-eyebrow" style="color:var(--gold)"><span class="qz-dot" style="background:var(--gold);box-shadow:0 0 10px var(--gold)"></span> SPEED RUN</span>
+            <div style="font-size:2.2rem;line-height:1;margin:8px 0 6px" aria-hidden="true">⚡</div>
+            <h2 style="margin:0 0 6px;font-size:1.55rem;letter-spacing:-.03em">60s Quick Blitz</h2>
+            <p class="qz-muted" style="margin:0 0 16px;font-size:.9rem">5 rapid-fire questions across random arenas in 60 seconds total. Chain fast answers for bonus Speed XP.</p>
+            <div id="qzBlitzBest" class="qz-chip" style="margin-bottom:14px;align-self:flex-start">No blitz run yet</div>
+            <button type="button" class="qz-btn gold wide" id="qzLaunchBlitzCard">Start 60s Blitz →</button>
+          </article>
+        </section>
+
+        <!-- Arenas & Modes Grid -->
+        <section class="qz-section" id="arenas" aria-labelledby="arenasHeading">
+          <div class="qz-sec-head">
+            <div>
+              <h2 id="arenasHeading">Choose your arena</h2>
+              <p id="qzArenaSub">6 subject arenas + 5 instant modes — every quiz includes answer explanations &amp; review.</p>
+            </div>
+            <div class="qz-segmented" role="group" aria-label="Filter arenas">
+              <button type="button" class="qz-seg-btn active" data-filter="all">All (11)</button>
+              <button type="button" class="qz-seg-btn" data-filter="core">Core Subjects</button>
+              <button type="button" class="qz-seg-btn" data-filter="more">New Arenas</button>
+              <button type="button" class="qz-seg-btn" data-filter="modes">Play Modes</button>
+            </div>
+          </div>
+          <div class="qz-arena-grid" id="qzArenaGrid"></div>
+        </section>
+
+        <!-- Progress, Activity, Weak Spots & Achievements -->
+        <section class="qz-section" aria-labelledby="progressHeading">
+          <div class="qz-sec-head">
+            <div>
+              <h2 id="progressHeading">Your progress &amp; retention</h2>
+              <p>Short daily sessions + targeted weak-spot drills build lasting mastery.</p>
+            </div>
+          </div>
+          <div class="qz-progress-strip">
+            <article class="qz-card qz-panel-pad">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <strong>7-Day Activity</strong>
+                <span class="qz-muted" style="font-size:.8rem" id="qzWeekTotal">0 Qs this week</span>
+              </div>
+              <div class="qz-week-bars" id="qzWeekBars"></div>
+            </article>
+
+            <article class="qz-card qz-panel-pad" style="display:flex;flex-direction:column;justify-content:space-between">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <strong>🎯 Mistakes Book</strong>
+                  <span class="qz-chip" id="qzMissedCountChip">0 saved</span>
+                </div>
+                <p class="qz-muted" style="margin:0;font-size:.86rem" id="qzMissedDesc">Miss a question and it lands here automatically so you can turn mistakes into strengths.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+                <button type="button" class="qz-btn primary sm" id="qzDrillMissedBtn">Drill Weak Spots →</button>
+                <button type="button" class="qz-btn secondary sm" id="qzDrillBookmarksBtn">★ Bookmarks (<span id="qzBmCount">0</span>)</button>
+              </div>
+            </article>
+
+            <article class="qz-card qz-panel-pad">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong>🏅 Achievements</strong>
+                <button type="button" class="qz-link-btn" id="qzOpenStatsLink">Full stats →</button>
+              </div>
+              <div id="qzBadgesList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Designed for speed, clarity &amp; real learning.</span>
+      <span><a href="./math.html">Math</a> · <a href="./phyquiz.html">Physics</a> · <a href="./chemquiz.html">Chemistry</a> · <a href="./general.html">General</a> · <a href="./biology.html">Biology</a> · <a href="./tech.html">Tech</a> · <a href="./customquiz.html">Create Quiz</a></span>
+    </footer>
+  </div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZData = window.QZData;
+      const QZEngine = window.QZEngine;
+      const esc = QZ.escapeHtml;
+
+      let activeArenaFilter = 'all';
+      let activeBoardTab = 'local';
+      let pendingDuel = null;
+      let demoAnswered = false;
+
+      const inlineMount = document.getElementById('qzInlineMount');
+      const hubContent = document.getElementById('qzHubContent');
+
+      function launchInlineQuiz(config) {
+        hubContent.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        const onExit = function () {
+          QZEngine.stopActive();
+          inlineMount.classList.add('hidden');
+          inlineMount.innerHTML = '';
+          hubContent.classList.remove('hidden');
+          refreshAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        QZEngine.mount(inlineMount, Object.assign({
+          backHref: '#',
+          backLabel: '← Quiz Hub',
+          onQuit: onExit
+        }, config, {
+          onQuit: config.onQuit || onExit
+        }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildQuickPlay() {
+        const pool = QZ.prioritizeUnseen(QZData.getAllQuestions());
+        const picked = QZ.shuffle(pool).slice(0, 10);
+        launchInlineQuiz({
+          title: 'Quick Mixed Challenge',
+          eyebrow: '⚡ QUICK PLAY · 10 MIXED',
+          mode: 'mixed',
+          subject: 'mixed',
+          difficulty: 'mixed',
+          questions: picked,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#a4f2d6'
+        });
+      }
+
+      function buildQuickBlitz(duelTarget) {
+        const pool = QZ.prioritizeUnseen(QZData.getBlitzPool());
+        const picked = QZ.shuffle(pool).slice(0, 5);
+        launchInlineQuiz({
+          title: '60s Quick Blitz',
+          eyebrow: '🔥 60-SECOND BLITZ · 5 QUESTIONS',
+          mode: 'blitz',
+          subject: 'mixed',
+          difficulty: 'blitz',
+          questions: picked,
+          totalTimeLimit: 60,
+          timerPerQ: 0,
+          enableLifelines: false,
+          duelTarget: duelTarget || null,
+          accent: '#f0cb7a'
+        });
+      }
+
+      function buildDailyChallenge(duelTarget) {
+        const dateInfo = QZ.getDailyDateString();
+        const seeded = QZData.getDailyQuestionsForDate(dateInfo.key, 10);
+        launchInlineQuiz({
+          title: 'Daily Challenge · ' + dateInfo.label,
+          eyebrow: '✦ DAILY CHALLENGE · ' + dateInfo.key,
+          mode: 'daily',
+          subject: 'daily',
+          difficulty: 'daily',
+          questions: seeded,
+          timerPerQ: 0,
+          enableLifelines: true,
+          duelTarget: duelTarget || null,
+          accent: '#a4f2d6'
+        });
+      }
+
+      // --- Interactive Hero Sample Demo ---
+      function renderHeroDemo() {
+        const box = document.getElementById('qzHeroDemo');
+        if (!box) return;
+        const sample = QZData.SUBJECTS.general.difficulties.easy[0]; // "Which planet is known as the Red Planet?"
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+            '<strong style="font-size:.84rem;color:var(--accent)">⚡ TRY IT RIGHT NOW</strong>' +
+            '<span class="qz-chip" style="font-size:.7rem;padding:3px 8px">Live Preview</span>' +
+          '</div>' +
+          '<div style="font-weight:750;font-size:.92rem;margin-bottom:10px">' + esc(sample.q) + '</div>' +
+          '<div id="qzDemoOpts" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>' +
+          '<div id="qzDemoExp" class="hidden" style="margin-top:10px;font-size:.8rem;padding:8px 10px;border-radius:10px;background:var(--accent-dim);color:var(--accent);line-height:1.4"></div>';
+
+        const optsWrap = box.querySelector('#qzDemoOpts');
+        sample.a.forEach(function (opt, idx) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qz-demo-opt';
+          b.style.cssText = 'padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-align:left';
+          b.textContent = ['A', 'B', 'C', 'D'][idx] + ' · ' + opt;
+          b.addEventListener('click', function () {
+            if (demoAnswered) return;
+            demoAnswered = true;
+            const right = idx === sample.correct;
+            QZ.sound.play(right ? 'correct' : 'wrong');
+            if (right) QZ.burstConfetti(null, 26);
+            [...optsWrap.children].forEach(function (el, i) {
+              el.disabled = true;
+              if (i === sample.correct) {
+                el.style.borderColor = 'var(--ok-line)';
+                el.style.background = 'var(--ok-bg)';
+                el.style.color = 'var(--ok-text)';
+                el.textContent = '✓ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
+              } else if (i === idx && !right) {
+                el.style.borderColor = 'var(--err-line)';
+                el.style.background = 'var(--err-bg)';
+                el.style.color = 'var(--err-text)';
+                el.textContent = '✗ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
+              }
+            });
+            const exp = box.querySelector('#qzDemoExp');
+            exp.classList.remove('hidden');
+            exp.innerHTML = '<strong>' + (right ? 'Nice! +Quick thinking.' : 'Good try!') + '</strong> ' + esc(sample.why);
+          });
+          optsWrap.appendChild(b);
+        });
+      }
+
+      // --- Duel URL detection (?c=...) ---
+      function checkIncomingDuel() {
+        const params = new URLSearchParams(location.search);
+        const c = params.get('c');
+        if (!c) return;
+        const duel = QZ.decodeDuelPayload(c);
+        if (!duel) return;
+        pendingDuel = duel;
+        const banner = document.getElementById('qzDuelBanner');
+        banner.classList.remove('hidden');
+        banner.innerHTML =
+          '<div class="qz-card qz-panel-pad" style="border-color:var(--gold);background:var(--accent-dim);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+            '<div>' +
+              '<span class="qz-eyebrow" style="color:var(--gold)">⚔️ FRIEND CHALLENGE RECEIVED</span>' +
+              '<h2 style="margin:4px 0 4px;font-size:1.35rem">' + esc(duel.name) + ' scored ' + duel.score + '/' + duel.total + ' on ' + esc(duel.title) + '!</h2>' +
+              '<p class="qz-muted" style="margin:0;font-size:.88rem">Can you beat their score right now?</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="qz-btn gold" id="qzAcceptDuelBtn">⚔️ Accept Challenge →</button>' +
+              '<button type="button" class="qz-btn secondary sm" id="qzDismissDuelBtn">Dismiss</button>' +
+            '</div>' +
+          '</div>';
+
+        banner.querySelector('#qzAcceptDuelBtn').addEventListener('click', function () {
+          const target = { name: duel.name, score: duel.score, total: duel.total };
+          if (duel.mode === 'daily') buildDailyChallenge(target);
+          else if (duel.mode === 'blitz') buildQuickBlitz(target);
+          else buildQuickPlay();
+        });
+        banner.querySelector('#qzDismissDuelBtn').addEventListener('click', function () {
+          banner.classList.add('hidden');
+        });
+      }
+
+      // --- Hero Metrics ---
+      function renderHeroMetrics() {
+        const p = QZ.getProfile();
+        const rank = QZ.getRank(p.xp);
+        const el = document.getElementById('qzHeroMetrics');
+        el.innerHTML =
+          '<div class="qz-mini-stat"><strong style="color:var(--accent)">Lv.' + rank.level + ' ' + esc(rank.name) + '</strong><span>' + p.xp + ' XP</span></div>' +
+          '<div class="qz-mini-stat"><strong style="color:var(--gold)">🔥 ' + p.dailyStreak + 'd</strong><span>' + (p.streakFreezes > 0 ? '1 freeze ready' : 'Daily streak') + '</span></div>' +
+          '<div class="qz-mini-stat"><strong>' + (p.totalAnswered ? Math.round((p.totalCorrect / p.totalAnswered) * 100) + '%' : '—') + '</strong><span>' + p.totalQuizzes + ' quizzes · ' + p.totalCorrect + ' right</span></div>';
+
+        document.getElementById('qzHeroCopy').textContent =
+          QZData.getAllQuestions().length + '+ curated questions across 6 subjects, Daily Challenge, 60s Blitz, Live Multiplayer, and instant Custom Quiz Studio.';
+
+        const liveUrl = QZ.getLiveUrl();
+        document.getElementById('qzHeroLiveLink').setAttribute('href', liveUrl);
+      }
+
+      // --- Daily Challenge Card & Dual Leaderboard ---
+      function renderDailySection() {
+        const dateInfo = QZ.getDailyDateString();
+        const p = QZ.getProfile();
+        const doneToday = p.dailyChallengeDates.includes(dateInfo.key);
+        const todayBest = p.dailyChallengeBest && p.dailyChallengeBest.key === dateInfo.key ? p.dailyChallengeBest : null;
+
+        document.getElementById('qzDailyDateLabel').textContent = dateInfo.label;
+        document.getElementById('qzBoardDate').textContent = dateInfo.key;
+
+        const pill = document.getElementById('qzDailyStatusPill');
+        const startBtn = document.getElementById('qzStartDailyBtn');
+        if (doneToday && todayBest) {
+          pill.innerHTML = '<span class="qz-chip ok">✓ Done today · ' + todayBest.score + '/' + todayBest.total + '</span>';
+          startBtn.textContent = '↻ Replay Daily Challenge';
+        } else {
+          pill.innerHTML = '<span class="qz-chip gold">🔥 ' + p.dailyStreak + ' day streak</span>';
+          startBtn.textContent = '✦ Play Today’s Challenge';
+        }
+
+        const blitzEl = document.getElementById('qzBlitzBest');
+        blitzEl.textContent = p.blitzBestScore > 0 ? '🏆 Blitz Best: ' + p.blitzBestScore + '/5' : 'No blitz run yet';
+      }
+
+      async function renderDailyBoard() {
+        const body = document.getElementById('qzDailyBoardBody');
+        const dateInfo = QZ.getDailyDateString();
+        if (activeBoardTab === 'local') {
+          const entries = QZ.getDailyLocalBoard(dateInfo.key);
+          if (!entries.length) {
+            body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">No local scores for today yet. Complete today’s Daily Challenge to set the first score!</p>';
+            return;
+          }
+          body.innerHTML = '<div class="qz-board-list">' + entries.map(function (e, i) {
+            return '<div class="qz-board-row">' +
+              '<div><strong>#' + (i + 1) + ' ' + esc(e.name) + '</strong></div>' +
+              '<span class="qz-chip accent">' + e.score + '/' + e.total + ' · ' + (e.timeSec || 0) + 's</span>' +
+            '</div>';
+          }).join('') + '</div>';
+          return;
+        }
+
+        // Online board with graceful fast fallback (never hangs!)
+        body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">Checking online leaderboard…</p>';
+        const data = await QZ.fetchOnlineDailyBoard(dateInfo.key);
+        if (!data.online) {
+          const localEntries = QZ.getDailyLocalBoard(dateInfo.key);
+          body.innerHTML =
+            '<p class="qz-muted-note" style="margin:6px 0">Online leaderboard is currently offline — showing your local scores for today instead.</p>' +
+            (localEntries.length
+              ? '<div class="qz-board-list" style="margin-top:8px">' + localEntries.map(function (e, i) {
+                  return '<div class="qz-board-row"><strong>#' + (i + 1) + ' ' + esc(e.name) + '</strong><span class="qz-chip">' + e.score + '/' + e.total + '</span></div>';
+                }).join('') + '</div>'
+              : '');
+          return;
+        }
+        if (!data.entries.length) {
+          body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">No online entries yet today — play and submit yours!</p>';
+          return;
+        }
+        body.innerHTML = '<div class="qz-board-list">' + data.entries.map(function (e, i) {
+          return '<div class="qz-board-row">' +
+            '<strong>#' + (i + 1) + ' ' + esc(e.name) + '</strong>' +
+            '<span class="qz-chip accent">' + Number(e.score) + '/10</span>' +
+          '</div>';
+        }).join('') + '</div>';
+      }
+
+      // --- 11-Card Arena Grid ---
+      function renderArenas() {
+        const p = QZ.getProfile();
+        const liveUrl = QZ.getLiveUrl();
+        const cards = [
+          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Algebra, geometry, calculus & number theory across 3 real difficulty tiers.', tag: '18 × 3 Qs', color: '#a4f2d6', badge: subjBestText(p, 'math') },
+          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Mechanics, waves, energy & modern physics with step-by-step explanations.', tag: '18 × 3 Qs', color: '#8bc8f4', badge: subjBestText(p, 'physics') },
+          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Atomic structure, reactions, stoichiometry & organic foundations.', tag: '18 × 3 Qs', color: '#b8a4f0', badge: subjBestText(p, 'chemistry') },
+          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: 'Geography, world culture, space, history & everyday trivia.', tag: 'NEW · ' + subjTotalQs('general') + ' Qs', color: '#f0cb7a', badge: subjBestText(p, 'general') },
+          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Cells, genetics, human physiology, plants & ecology.', tag: 'NEW · ' + subjTotalQs('biology') + ' Qs', color: '#4ade80', badge: subjBestText(p, 'biology') },
+          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computer science, web fundamentals, binary & logical reasoning.', tag: 'NEW · ' + subjTotalQs('tech') + ' Qs', color: '#60a5fa', badge: subjBestText(p, 'tech') },
+          { cat: 'modes', action: 'daily', icon: '✦', name: 'Daily Challenge', desc: '10 fresh seeded questions refreshed every midnight. Share your 🟩🟥 score.', tag: 'DAILY', color: '#a4f2d6', badge: '🔥 ' + p.dailyStreak + 'd' },
+          { cat: 'modes', action: 'blitz', icon: '⚡', name: '60s Quick Blitz', desc: '5 rapid-fire questions in 60 seconds flat. Built for speed & reflexes.', tag: '60 SEC', color: '#f0cb7a', badge: p.blitzBestScore ? 'Best ' + p.blitzBestScore + '/5' : 'Fast' },
+          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host or join real-time PIN rooms — plus Offline Party Pass-and-Play & Solo Live Arcade!', tag: 'MULTIPLAYER', color: '#f59e0b', badge: '1–30 Players' },
+          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Quiz Studio', desc: 'Build custom quizzes with explanations, templates & instant shareable links.', tag: 'CREATE', color: '#a4f2d6', badge: 'Instant Share' },
+          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Custom Quiz', desc: 'Open a shared QZ link or enter a creator’s access code and play immediately.', tag: 'JOIN', color: '#8bc8f4', badge: 'Link or Code' }
+        ];
+
+        const filtered = activeArenaFilter === 'all' ? cards : cards.filter(function (c) { return c.cat === activeArenaFilter; });
+        const grid = document.getElementById('qzArenaGrid');
+        grid.innerHTML = filtered.map(function (c) {
+          const inner =
+            '<div class="qz-arena-top">' +
+              '<span class="qz-arena-icon" style="color:' + c.color + '">' + c.icon + '</span>' +
+              '<span class="qz-chip">' + esc(c.badge) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(c.name) + '</h3>' +
+            '<p>' + esc(c.desc) + '</p>' +
+            '<div class="qz-arena-foot"><span>' + esc(c.tag) + '</span><strong>Play →</strong></div>';
+          if (c.href) {
+            return '<a class="qz-arena-card" style="--arena-color:' + c.color + '" href="' + esc(c.href) + '">' + inner + '</a>';
+          }
+          return '<button type="button" class="qz-arena-card" style="--arena-color:' + c.color + ';text-align:left;width:100%;font-family:inherit" data-arena-action="' + c.action + '">' + inner + '</button>';
+        }).join('');
+
+        grid.querySelectorAll('[data-arena-action]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const act = btn.getAttribute('data-arena-action');
+            if (act === 'daily') buildDailyChallenge(null);
+            if (act === 'blitz') buildQuickBlitz(null);
+          });
+        });
+      }
+
+      function subjTotalQs(key) {
+        const s = QZData.SUBJECTS[key];
+        if (!s) return 0;
+        return Object.values(s.difficulties).reduce(function (a, b) { return a + b.length; }, 0);
+      }
+
+      function subjBestText(p, key) {
+        const sb = p.subjectBests[key];
+        if (!sb) return 'Start';
+        let top = 0;
+        Object.values(sb).forEach(function (d) { if (d && d.bestPct > top) top = d.bestPct; });
+        return top > 0 ? 'Best ' + top + '%' : 'Start';
+      }
+
+      // --- Progress, 7-Day Activity, Mistakes & Badges ---
+      function renderProgressSection() {
+        const p = QZ.getProfile();
+        const now = new Date();
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        let weekTotal = 0;
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          const rec = p.activityByDate[key] || { quizzes: 0, questions: 0, correct: 0 };
+          weekTotal += rec.questions;
+          days.push({ label: i === 0 ? 'Today' : dayNames[d.getDay()], questions: rec.questions, quizzes: rec.quizzes });
+        }
+        const maxQ = Math.max(10, ...days.map(function (d) { return d.questions; }));
+        document.getElementById('qzWeekTotal').textContent = weekTotal + ' questions answered this week';
+        document.getElementById('qzWeekBars').innerHTML = days.map(function (d) {
+          const h = Math.max(6, Math.round((d.questions / maxQ) * 54));
+          return '<div class="qz-week-col">' +
+            '<div class="qz-week-bar' + (d.questions > 0 ? ' active' : '') + '" style="height:' + h + 'px" title="' + d.questions + ' questions"></div>' +
+            '<span>' + esc(d.label) + '</span>' +
+          '</div>';
+        }).join('');
+
+        const missedCount = p.missed.length;
+        document.getElementById('qzMissedCountChip').textContent = missedCount + ' saved';
+        document.getElementById('qzMissedDesc').textContent = missedCount > 0
+          ? 'You have ' + missedCount + ' saved question' + (missedCount === 1 ? '' : 's') + ' to master. Play them untimed with full explanations.'
+          : 'Miss a question and it lands here automatically so you can turn mistakes into strengths.';
+        document.getElementById('qzBmCount').textContent = p.bookmarks.length;
+
+        const badgesWrap = document.getElementById('qzBadgesList');
+        const showBadges = QZ.ACHIEVEMENTS.filter(function (a) { return p.achievements.includes(a.id); });
+        if (showBadges.length) {
+          badgesWrap.innerHTML = showBadges.slice(0, 6).map(function (a) {
+            return '<span class="qz-chip ok" title="' + esc(a.desc) + '">' + a.icon + ' ' + esc(a.title) + '</span>';
+          }).join('') + (QZ.ACHIEVEMENTS.length > showBadges.length ? '<span class="qz-chip">+' + (QZ.ACHIEVEMENTS.length - showBadges.length) + ' locked</span>' : '');
+        } else {
+          badgesWrap.innerHTML = '<span class="qz-muted" style="font-size:.84rem">Play your first quiz to unlock your first achievement badge!</span>';
+        }
+      }
+
+      function refreshAll() {
+        QZ.renderHeader(document.getElementById('qzHeader'), { showHomeBrand: true });
+        renderHeroMetrics();
+        renderDailySection();
+        renderArenas();
+        renderProgressSection();
+      }
+
+      // --- Bind Controls ---
+      document.getElementById('qzQuickPlayBtn').addEventListener('click', buildQuickPlay);
+      document.getElementById('qzHeroBlitzBtn').addEventListener('click', function () { buildQuickBlitz(null); });
+      document.getElementById('qzLaunchBlitzCard').addEventListener('click', function () { buildQuickBlitz(null); });
+      document.getElementById('qzStartDailyBtn').addEventListener('click', function () { buildDailyChallenge(null); });
+
+      document.getElementById('qzViewDailyBoardBtn').addEventListener('click', function () {
+        const panel = document.getElementById('qzDailyBoardPanel');
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) renderDailyBoard();
+      });
+
+      const nickInput = document.getElementById('qzDailyNick');
+      nickInput.value = QZ.getProfile().nickname || '';
+      nickInput.addEventListener('change', function () {
+        QZ.setNickname(nickInput.value);
+        QZ.toast('Leaderboard nickname saved: ' + QZ.getProfile().nickname, 'success');
+      });
+
+      document.querySelectorAll('[data-board-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeBoardTab = tab.getAttribute('data-board-tab');
+          document.querySelectorAll('[data-board-tab]').forEach(function (t) { t.classList.toggle('active', t === tab); });
+          renderDailyBoard();
+        });
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeArenaFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderArenas();
+        });
+      });
+
+      document.getElementById('qzDrillMissedBtn').addEventListener('click', function () {
+        const missed = QZ.shuffle(QZ.getProfile().missed);
+        if (!missed.length) {
+          QZ.toast('Your Mistakes Book is empty! Great job — try Quick Play or 60s Blitz.', 'info');
+          return;
+        }
+        launchInlineQuiz({
+          title: 'Mistakes Book Drill',
+          eyebrow: '🎯 WEAK SPOTS · LEITNER REVIEW',
+          mode: 'mistakes',
+          subject: 'mixed',
+          difficulty: 'review',
+          questions: missed,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#f87171'
+        });
+      });
+
+      document.getElementById('qzDrillBookmarksBtn').addEventListener('click', function () {
+        const bms = QZ.shuffle(QZ.getProfile().bookmarks);
+        if (!bms.length) {
+          QZ.toast('Tap the ☆ bookmark icon during any quiz to save tricky questions here!', 'info');
+          return;
+        }
+        launchInlineQuiz({
+          title: 'Bookmarked Questions',
+          eyebrow: '★ SAVED REVIEW',
+          mode: 'review',
+          subject: 'mixed',
+          difficulty: 'review',
+          questions: bms,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#f0cb7a'
+        });
+      });
+
+      document.getElementById('qzOpenStatsLink').addEventListener('click', QZ.openStatsDrawer);
+      document.addEventListener('qz:profile-updated', refreshAll);
+      document.addEventListener('qz:toast', function (e) { QZ.toast(e.detail.msg, e.detail.type); });
+
+      renderHeroDemo();
+      checkIncomingDuel();
+      refreshAll();
+
+      if (location.hash === '#daily') {
+        setTimeout(function () {
+          const el = document.getElementById('daily');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
 </body>
 </html>

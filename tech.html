@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081116">
+  <meta name="description" content="QZ Tech & Logic Arena — Computer science, web fundamentals, binary & logical reasoning across Easy, Medium, and Hard.">
+  <title>Tech &amp; Logic — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main"></main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Tech &amp; Logic</span>
+      <span><a href="./index.html">Quiz Hub</a> · <a href="./math.html">Math</a> · <a href="./phyquiz.html">Physics</a> · <a href="./chemquiz.html">Chemistry</a> · <a href="./general.html">General</a> · <a href="./biology.html">Biology</a></span>
+    </footer>
+  </div>
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script src="./js/qz-subject.js" data-qz-core></script>
+  <script>
+    window.QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Quiz Hub', brandSub: '/ TECH & LOGIC' });
+    window.QZSubject.renderSubjectHub(document.getElementById('main'), 'tech');
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>

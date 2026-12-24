@@ -1,106 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chemistry Quiz</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081116">
+  <meta name="description" content="QZ Chemistry Arena — Easy, Medium, and Hard quizzes with real explanations, mastery tracking, and instant play.">
+  <title>Chemistry — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./qz-shared.css">
-
-<script src="./qz-spa.js" defer data-qz-spa-router></script>
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 </head>
-  <style>
-      body {
-        margin: 0;
-        padding: 0;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-        justify-content: center;
-        align-items: center;
-        font-family: "Poppins", sans-serif;
-        background: linear-gradient(135deg, #4f46e5, #9333ea);
-        color: white;
-      }
-
-      .container {
-        text-align: center;
-        background: rgba(255, 255, 255, 0.15);
-        padding: 40px 50px;
-        border-radius: 20px;
-        backdrop-filter: blur(12px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        animation: fadeIn 1s ease;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      h1 {
-        margin-bottom: 10px;
-        font-size: 2.5rem;
-        letter-spacing: 1px;
-      }
-
-      p {
-        margin-bottom: 25px;
-        font-size: 1.1rem;
-      }
-
-      .difficulty-btn {
-        display: block;
-        width: 250px;
-        margin: 12px auto;
-        padding: 14px;
-        font-size: 17px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        background: white;
-        color: #4f46e5;
-        font-weight: 600;
-        transition: 0.25s ease;
-      }
-
-      .difficulty-btn:hover {
-        transform: scale(1.05);
-        background: #4f46e5;
-        color: white;
-        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-      }
-
-      a {
-        text-decoration: none;
-      }
-    </style>
-<body class="qz-legacy">
- <div class="container">
-      <h1>Chemistry Quiz</h1>
-      <p>Select difficulty level:</p>
-
-      <a href="./chemeasy.html">
-        <button class="difficulty-btn">Easy</button>
-      </a>
-
-      <a href="./chemnorm.html">
-        <button class="difficulty-btn">Medium</button>
-      </a>
-
-      <a href="./chemhard.html">
-        <button class="difficulty-btn">Hard</button>
-      </a>
-    </div>
-    <a href="index.html"><button class="difficulty-btn">Back To Quiz Selection</button></a>
-       
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main"></main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Chemistry</span>
+      <span><a href="./index.html">Quiz Hub</a> · <a href="./math.html">Math</a> · <a href="./phyquiz.html">Physics</a> · <a href="./general.html">General</a> · <a href="./biology.html">Biology</a> · <a href="./tech.html">Tech</a></span>
+    </footer>
+  </div>
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script src="./js/qz-subject.js" data-qz-core></script>
+  <script>
+    window.QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Quiz Hub', brandSub: '/ CHEMISTRY' });
+    window.QZSubject.renderSubjectHub(document.getElementById('main'), 'chemistry');
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
 </body>
-       
 </html>
