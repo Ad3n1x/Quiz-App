@@ -96,7 +96,7 @@
 
       mainEl.innerHTML =
         '<div class="qz-shell-narrow">' +
-          '<section class="qz-card qz-panel-pad" style="padding:clamp(22px,4vw,34px)">' +
+          '<section class="qz-ticket-card">' +
             '<span class="qz-eyebrow"><span class="qz-dot"></span> YOUR NEXT CHALLENGE</span>' +
             '<h1 style="margin:10px 0 10px;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.06em;line-height:1.02">Take a custom <span style="color:var(--accent)">quiz.</span></h1>' +
             '<p class="qz-muted" style="margin:0 0 22px;font-size:1rem">Paste a shared QZ quiz link <strong>or</strong> enter a creator’s access code (like <code>QZ-4F9A2C</code>) to jump straight in.</p>' +

@@ -34,27 +34,30 @@
 
         <!-- Hero Section -->
         <section class="qz-hero" aria-labelledby="heroTitle">
-          <div class="qz-hero-art qz-card">
-            <div class="qz-orb-wrap" aria-hidden="true">
-              <div class="qz-orb"><div class="qz-orb-ring"></div></div>
-            </div>
-            <div class="qz-logo-word" aria-hidden="true">QZ<span>.</span></div>
-            <div class="qz-hero-demo" id="qzHeroDemo"></div>
-          </div>
-
-          <div>
-            <span class="qz-eyebrow"><span class="qz-dot"></span> THE MODERN QUIZ ARENA</span>
+          <div class="qz-hero-copy-col">
+            <span class="qz-eyebrow"><span class="qz-dot"></span> THE ARCADE QUIZ ARENA</span>
             <h1 id="heroTitle">Think fast.<br><em>Prove it.</em></h1>
-            <p class="qz-hero-copy" id="qzHeroCopy">Instant quizzes across 6 curated subjects with real explanations, Daily Challenge, 60-second Blitz, Live Multiplayer, and Custom Quiz Studio.</p>
+            <p class="qz-hero-copy" id="qzHeroCopy">319+ verified questions with instant explanations across 6 curated subjects, Daily Challenge, 60-second Blitz, Live Multiplayer, and Custom Quiz Studio.</p>
 
             <div class="qz-hero-actions">
               <button type="button" class="qz-btn primary" id="qzQuickPlayBtn">⚡ Quick Play (10 Mixed)</button>
-              <button type="button" class="qz-btn gold" id="qzHeroBlitzBtn">🔥 60s Quick Blitz</button>
-              <a class="qz-btn secondary" id="qzHeroLiveLink" href="./qz-live/index.html">◉ Join Live Room</a>
+              <button type="button" class="qz-btn flame" id="qzHeroBlitzBtn">🔥 60s Quick Blitz</button>
+              <a class="qz-btn secondary" id="qzHeroLiveLink" href="./qz-live/index.html">● Live Room</a>
             </div>
 
             <!-- Compact Player Snapshot -->
             <div class="qz-hero-metrics" id="qzHeroMetrics"></div>
+          </div>
+
+          <div class="qz-hero-art qz-card">
+            <div class="qz-hero-visual-top">
+              <span class="qz-chip accent">⚡ QZ ARCADE ENGINE</span>
+              <span class="qz-chip">LIVE DEMO</span>
+            </div>
+            <div class="qz-hero-emblem-stage">
+              <img class="qz-hero-emblem-img" src="./assets/qz-hero-emblem.png" alt="QZ 3D lightning question mark emblem" width="148" height="148">
+            </div>
+            <div class="qz-hero-demo" id="qzHeroDemo"></div>
           </div>
         </section>
 
@@ -62,13 +65,20 @@
         <section class="qz-daily-grid" id="daily" aria-label="Daily Challenge and Quick Blitz">
           <article class="qz-daily-card">
             <div class="qz-daily-top">
-              <div>
-                <span class="qz-eyebrow"><span class="qz-dot"></span> DAILY CHALLENGE · <span id="qzDailyDateLabel">TODAY</span></span>
-                <h2 style="margin:6px 0 4px;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.04em">10 Fresh Mixed Questions</h2>
+              <div style="flex:1;min-width:220px">
+                <span class="qz-eyebrow" style="color:var(--iris)"><span class="qz-dot" style="background:var(--iris-solid);box-shadow:0 0 0 2px var(--iris-dim)"></span> DAILY CHALLENGE · <span id="qzDailyDateLabel">TODAY</span></span>
+                <h2 style="margin:8px 0 6px;font-family:var(--font-display);font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.1">10 Fresh Mixed Questions</h2>
                 <p class="qz-muted" style="margin:0;font-size:.9rem">Same deterministic puzzle for everyone today. Keeps your streak alive with real explanations &amp; shareable emoji grid.</p>
               </div>
-              <div id="qzDailyStatusPill"></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+                <div class="qz-daily-cal" id="qzDailyCalBadge" aria-hidden="true">
+                  <small id="qzDailyCalMon">DEC</small>
+                  <strong id="qzDailyCalDay">24</strong>
+                </div>
+                <div id="qzDailyStatusPill"></div>
+              </div>
             </div>
+            <div class="qz-daily-slots" id="qzDailySlots" aria-label="10 daily question progress indicators"></div>
             <div class="qz-daily-actions">
               <button type="button" class="qz-btn primary" id="qzStartDailyBtn">✦ Play Today’s Challenge</button>
               <button type="button" class="qz-btn secondary sm" id="qzViewDailyBoardBtn">🏆 Leaderboard</button>
@@ -80,7 +90,7 @@
                 <strong style="font-size:.92rem">Daily Leaderboard (<span id="qzBoardDate"></span>)</strong>
                 <div style="display:flex;align-items:center;gap:6px">
                   <label for="qzDailyNick" class="qz-muted" style="font-size:.8rem">Nick:</label>
-                  <input id="qzDailyNick" class="qz-input" style="width:140px;padding:6px 10px;font-size:.84rem" maxlength="24" placeholder="Your nickname">
+                  <input id="qzDailyNick" class="qz-input" style="width:145px;padding:6px 10px;font-size:.84rem" maxlength="24" placeholder="Your nickname">
                 </div>
               </div>
               <div class="qz-board-tabs">
@@ -92,12 +102,16 @@
           </article>
 
           <article class="qz-blitz-card">
-            <span class="qz-eyebrow" style="color:var(--gold)"><span class="qz-dot" style="background:var(--gold);box-shadow:0 0 10px var(--gold)"></span> SPEED RUN</span>
-            <div style="font-size:2.2rem;line-height:1;margin:8px 0 6px" aria-hidden="true">⚡</div>
-            <h2 style="margin:0 0 6px;font-size:1.55rem;letter-spacing:-.03em">60s Quick Blitz</h2>
-            <p class="qz-muted" style="margin:0 0 16px;font-size:.9rem">5 rapid-fire questions across random arenas in 60 seconds total. Chain fast answers for bonus Speed XP.</p>
-            <div id="qzBlitzBest" class="qz-chip" style="margin-bottom:14px;align-self:flex-start">No blitz run yet</div>
-            <button type="button" class="qz-btn gold wide" id="qzLaunchBlitzCard">Start 60s Blitz →</button>
+            <div>
+              <span class="qz-eyebrow" style="color:var(--flame)"><span class="qz-dot" style="background:var(--flame-solid);box-shadow:0 0 0 2px var(--flame-dim)"></span> SPEED RUN</span>
+              <div class="qz-blitz-ring">
+                <span class="qz-blitz-timer-badge">60s</span>
+                <h2 style="margin:0;font-family:var(--font-display);font-size:1.65rem;letter-spacing:-.03em;line-height:1.1">Quick Blitz</h2>
+              </div>
+              <p class="qz-muted" style="margin:8px 0 14px;font-size:.9rem">5 rapid-fire questions across random arenas in 60 seconds total. Chain fast answers for bonus Speed XP.</p>
+              <div id="qzBlitzBest" class="qz-chip gold" style="margin-bottom:14px">No blitz run yet</div>
+            </div>
+            <button type="button" class="qz-btn flame wide" id="qzLaunchBlitzCard">🔥 Start 60s Blitz →</button>
           </article>
         </section>
 
@@ -273,12 +287,12 @@
           '<div id="qzDemoExp" class="hidden" style="margin-top:10px;font-size:.8rem;padding:8px 10px;border-radius:10px;background:var(--accent-dim);color:var(--accent);line-height:1.4"></div>';
 
         const optsWrap = box.querySelector('#qzDemoOpts');
+        const letterColors = ['#d4ff3f', '#38bdf8', '#fbbf24', '#c084fc'];
         sample.a.forEach(function (opt, idx) {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'qz-demo-opt';
-          b.style.cssText = 'padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;text-align:left';
-          b.textContent = ['A', 'B', 'C', 'D'][idx] + ' · ' + opt;
+          b.innerHTML = '<span style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:' + letterColors[idx] + ';color:#0b0c10;font-family:var(--font-mono);font-size:.7rem;font-weight:800;margin-right:6px">' + ['A', 'B', 'C', 'D'][idx] + '</span>' + esc(opt);
           b.addEventListener('click', function () {
             if (demoAnswered) return;
             demoAnswered = true;
@@ -367,15 +381,32 @@
 
         document.getElementById('qzDailyDateLabel').textContent = dateInfo.label;
         document.getElementById('qzBoardDate').textContent = dateInfo.key;
+        const nowD = new Date();
+        const monEl = document.getElementById('qzDailyCalMon');
+        const dayEl = document.getElementById('qzDailyCalDay');
+        if (monEl) monEl.textContent = nowD.toLocaleDateString(undefined, { month: 'short' }).toUpperCase();
+        if (dayEl) dayEl.textContent = String(nowD.getDate()).padStart(2, '0');
 
+        const slotsEl = document.getElementById('qzDailySlots');
         const pill = document.getElementById('qzDailyStatusPill');
         const startBtn = document.getElementById('qzStartDailyBtn');
         if (doneToday && todayBest) {
           pill.innerHTML = '<span class="qz-chip ok">✓ Done today · ' + todayBest.score + '/' + todayBest.total + '</span>';
           startBtn.textContent = '↻ Replay Daily Challenge';
+          const filledCount = Math.max(0, Math.min(10, Number(todayBest.score) || 0));
+          if (slotsEl) {
+            slotsEl.innerHTML = Array.from({ length: 10 }, function (_, i) {
+              return '<span class="qz-daily-slot' + (i < filledCount ? ' filled' : '') + '"></span>';
+            }).join('');
+          }
         } else {
           pill.innerHTML = '<span class="qz-chip gold">🔥 ' + p.dailyStreak + ' day streak</span>';
           startBtn.textContent = '✦ Play Today’s Challenge';
+          if (slotsEl) {
+            slotsEl.innerHTML = Array.from({ length: 10 }, function (_, i) {
+              return '<span class="qz-daily-slot' + (i < 2 ? ' filled' : '') + '"></span>';
+            }).join('');
+          }
         }
 
         const blitzEl = document.getElementById('qzBlitzBest');
@@ -431,17 +462,17 @@
         const p = QZ.getProfile();
         const liveUrl = QZ.getLiveUrl();
         const cards = [
-          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Algebra, geometry, calculus & number theory across 3 real difficulty tiers.', tag: '18 × 3 Qs', color: '#a4f2d6', badge: subjBestText(p, 'math') },
-          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Mechanics, waves, energy & modern physics with step-by-step explanations.', tag: '18 × 3 Qs', color: '#8bc8f4', badge: subjBestText(p, 'physics') },
-          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Atomic structure, reactions, stoichiometry & organic foundations.', tag: '18 × 3 Qs', color: '#b8a4f0', badge: subjBestText(p, 'chemistry') },
-          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: 'Geography, world culture, space, history & everyday trivia.', tag: 'NEW · ' + subjTotalQs('general') + ' Qs', color: '#f0cb7a', badge: subjBestText(p, 'general') },
-          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Cells, genetics, human physiology, plants & ecology.', tag: 'NEW · ' + subjTotalQs('biology') + ' Qs', color: '#4ade80', badge: subjBestText(p, 'biology') },
-          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computer science, web fundamentals, binary & logical reasoning.', tag: 'NEW · ' + subjTotalQs('tech') + ' Qs', color: '#60a5fa', badge: subjBestText(p, 'tech') },
-          { cat: 'modes', action: 'daily', icon: '✦', name: 'Daily Challenge', desc: '10 fresh seeded questions refreshed every midnight. Share your 🟩🟥 score.', tag: 'DAILY', color: '#a4f2d6', badge: '🔥 ' + p.dailyStreak + 'd' },
-          { cat: 'modes', action: 'blitz', icon: '⚡', name: '60s Quick Blitz', desc: '5 rapid-fire questions in 60 seconds flat. Built for speed & reflexes.', tag: '60 SEC', color: '#f0cb7a', badge: p.blitzBestScore ? 'Best ' + p.blitzBestScore + '/5' : 'Fast' },
-          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host or join real-time PIN rooms — plus Offline Party Pass-and-Play & Solo Live Arcade!', tag: 'MULTIPLAYER', color: '#f59e0b', badge: '1–30 Players' },
-          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Quiz Studio', desc: 'Build custom quizzes with explanations, templates & instant shareable links.', tag: 'CREATE', color: '#a4f2d6', badge: 'Instant Share' },
-          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Custom Quiz', desc: 'Open a shared QZ link or enter a creator’s access code and play immediately.', tag: 'JOIN', color: '#8bc8f4', badge: 'Link or Code' }
+          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Algebra, geometry, calculus & number theory across 3 real difficulty tiers.', tag: '54 VERIFIED Qs', color: '#d4ff3f', badge: subjBestText(p, 'math') },
+          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Mechanics, waves, energy & modern physics with step-by-step explanations.', tag: '54 VERIFIED Qs', color: '#38bdf8', badge: subjBestText(p, 'physics') },
+          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Atomic structure, reactions, stoichiometry & organic foundations.', tag: '54 VERIFIED Qs', color: '#c084fc', badge: subjBestText(p, 'chemistry') },
+          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: 'Geography, world culture, space, history & everyday trivia.', tag: 'NEW · ' + subjTotalQs('general') + ' Qs', color: '#fbbf24', badge: subjBestText(p, 'general') },
+          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Cells, genetics, human physiology, plants & ecology.', tag: 'NEW · ' + subjTotalQs('biology') + ' Qs', color: '#34d399', badge: subjBestText(p, 'biology') },
+          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computer science, web fundamentals, binary & logical reasoning.', tag: 'NEW · ' + subjTotalQs('tech') + ' Qs', color: '#22d3ee', badge: subjBestText(p, 'tech') },
+          { cat: 'modes', action: 'daily', icon: '✦', name: 'Daily Challenge', desc: '10 fresh seeded questions refreshed every midnight. Share your 🟩🟥 score.', tag: 'DAILY', color: '#8b7cff', badge: '🔥 ' + p.dailyStreak + 'd' },
+          { cat: 'modes', action: 'blitz', icon: '⚡', name: '60s Quick Blitz', desc: '5 rapid-fire questions in 60 seconds flat. Built for speed & reflexes.', tag: '60 SEC', color: '#ff6b35', badge: p.blitzBestScore ? 'Best ' + p.blitzBestScore + '/5' : 'Fast' },
+          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host or join real-time PIN rooms — plus Offline Party Pass-and-Play & Solo Live Arcade!', tag: 'MULTIPLAYER', color: '#ff4d79', badge: '1–30 Players' },
+          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Quiz Studio', desc: 'Build custom quizzes with explanations, templates & instant shareable links.', tag: 'CREATE', color: '#d4ff3f', badge: 'Instant Share' },
+          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Custom Quiz', desc: 'Open a shared QZ link or enter a creator’s access code and play immediately.', tag: 'JOIN', color: '#38bdf8', badge: 'Link or Code' }
         ];
 
         const filtered = activeArenaFilter === 'all' ? cards : cards.filter(function (c) { return c.cat === activeArenaFilter; });

@@ -144,7 +144,12 @@
       const total = questions.length;
       const pct = Math.round((index / total) * 100);
       const bm = QZ.isBookmarked(q.id);
-      const hasTimer = opts.timerPerQ > 0 || opts.totalTimerSec > 0;
+      const segTrackHtml = questions.map(function (_, si) {
+        let cls = 'qz-run-seg';
+        if (si < answers.length) cls += answers[si].isCorrect ? ' ok' : ' miss';
+        else if (si === index) cls += ' current';
+        return '<span class="' + cls + '"></span>';
+      }).join('');
 
       const showLifelines = opts.enableLifelines && opts.mode !== 'blitz';
       const hasHintText = !!(q.hint && q.hint.trim());
@@ -172,12 +177,10 @@
           '</div>' +
           '<div class="qz-card qz-play-card">' +
             '<div class="qz-progress-row">' +
-              '<span id="qzCounter">Question <strong>' + (index + 1) + '</strong> of ' + total + '</span>' +
+              '<span id="qzCounter">QUESTION <strong>' + (index + 1) + '</strong> / ' + total + '</span>' +
               '<span class="qz-muted">' + esc(opts.title) + '</span>' +
             '</div>' +
-            '<div class="qz-progress-track" role="progressbar" aria-valuenow="' + (index + 1) + '" aria-valuemin="1" aria-valuemax="' + total + '">' +
-              '<span id="qzProgressFill" style="width:' + pct + '%"></span>' +
-            '</div>' +
+            '<div class="qz-run-segs" role="progressbar" aria-valuenow="' + (index + 1) + '" aria-valuemin="1" aria-valuemax="' + total + '">' + segTrackHtml + '</div>' +
             (opts.timerPerQ > 0
               ? '<div class="qz-timer-track"><span id="qzTimerBarFill" style="width:100%"></span></div>'
               : '') +
@@ -196,7 +199,7 @@
             '<div class="qz-options-grid" id="qzOptionsGrid" role="group" aria-label="Answer choices">' +
               q.a.map(function (opt, i) {
                 return (
-                  '<button type="button" class="qz-option-btn" data-opt-idx="' + i + '">' +
+                  '<button type="button" class="qz-option-btn" data-color="' + i + '" data-opt-idx="' + i + '">' +
                     '<span class="qz-opt-key" aria-hidden="true">' + LETTERS[i] + '</span>' +
                     '<span class="qz-opt-text">' + esc(opt) + '</span>' +
                     '<span class="qz-opt-status" aria-hidden="true"></span>' +
@@ -591,6 +594,9 @@
       const missedAnswers = summary.answers.filter(function (a) { return !a.isCorrect; });
       const passedCustom = opts.passingScore > 0 ? pct >= opts.passingScore : null;
       const emojiGrid = QZ.makeEmojiGrid(summary.answers);
+      const visualTilesHtml = summary.answers.map(function (a, i) {
+        return '<span class="qz-tile-dot ' + (a.isCorrect ? 'ok' : 'miss') + '" title="Q' + (i + 1) + ': ' + (a.isCorrect ? 'Correct' : 'Missed') + '">' + (a.isCorrect ? '✓' : '✗') + '</span>';
+      }).join('');
       const ringCircumference = 2 * Math.PI * 44;
       const ringOffset = ringCircumference * (1 - pct / 100);
 
@@ -644,6 +650,7 @@
             (emojiGrid
               ? '<div class="qz-share-card-preview">' +
                   '<div class="qz-share-card-head"><span>SHAREABLE SCORECARD</span><span class="qz-muted">Spoiler-free</span></div>' +
+                  '<div class="qz-tile-strip">' + visualTilesHtml + '</div>' +
                   '<pre class="qz-emoji-grid">' + esc('QZ · ' + opts.title + '\n' + summary.score + '/' + summary.total + ' (' + pct + '%) · 🔥 ' + profile.streak + 'd · +' + summary.xpEarned + ' XP\n' + emojiGrid) + '</pre>' +
                 '</div>'
               : '') +

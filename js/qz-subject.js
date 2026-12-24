@@ -8,10 +8,10 @@
   const esc = QZ.escapeHtml;
 
   const DIFF_META = {
-    easy: { label: 'Easy', badge: 'FOUNDATIONS', desc: 'Core recall, clear fundamentals, and quick warm-ups.', color: '#4ade80', defaultTimer: 0 },
-    medium: { label: 'Medium', badge: 'CORE CONCEPTS', desc: 'Multi-step reasoning, calculations, and deeper understanding.', color: '#8bc8f4', defaultTimer: 25 },
-    hard: { label: 'Hard', badge: 'MASTERY CHALLENGE', desc: 'Tricky applications, deeper analysis, and sharp problem-solving.', color: '#f0cb7a', defaultTimer: 30 },
-    mixed: { label: 'Mixed Challenge', badge: 'ALL TIERS', desc: 'A blended mix of Easy, Medium, and Hard questions.', color: '#c4b5fd', defaultTimer: 25 }
+    easy: { label: 'Easy', num: '01', badge: 'FOUNDATIONS', desc: 'Core recall, clear fundamentals, and quick warm-ups.', color: '#34d399', defaultTimer: 0 },
+    medium: { label: 'Medium', num: '02', badge: 'CORE CONCEPTS', desc: 'Multi-step reasoning, calculations, and deeper understanding.', color: '#38bdf8', defaultTimer: 25 },
+    hard: { label: 'Hard', num: '03', badge: 'MASTERY CHALLENGE', desc: 'Tricky applications, deeper analysis, and sharp problem-solving.', color: '#ff6b35', defaultTimer: 30 },
+    mixed: { label: 'Mixed Challenge', num: '★', badge: 'ALL TIERS', desc: 'A blended mix of Easy, Medium, and Hard questions.', color: '#d4ff3f', defaultTimer: 25 }
   };
 
   function getSavedPrefs(subjectKey) {
@@ -95,14 +95,14 @@
         return (
           '<article class="qz-diff-card" style="--diff-color:' + meta.color + '">' +
             '<div class="qz-arena-top">' +
-              '<span class="qz-chip" style="color:' + meta.color + ';border-color:' + meta.color + '55">' + meta.badge + '</span>' +
-              '<span class="qz-muted" style="font-size:.82rem;font-weight:750">' + qCount + ' verified Qs</span>' +
+              '<span class="qz-arena-icon" style="--arena-color:' + meta.color + ';width:42px;height:42px;font-family:var(--font-mono);font-size:1rem">' + meta.num + '</span>' +
+              '<span class="qz-chip" style="color:' + meta.color + ';border-color:' + meta.color + '">' + meta.badge + '</span>' +
             '</div>' +
             '<h2>' + meta.label + '</h2>' +
             '<p class="qz-muted" style="margin:0 0 14px;font-size:.9rem;line-height:1.55">' + esc(meta.desc) + '</p>' +
             '<div class="qz-diff-meta">' +
+              '<span class="qz-chip">' + qCount + ' Qs</span>' +
               '<span class="qz-chip ' + (best ? 'accent' : '') + '">🏆 ' + esc(bestText) + '</span>' +
-              (best ? '<span class="qz-chip">' + best.attempts + ' run' + (best.attempts === 1 ? '' : 's') + '</span>' : '') +
             '</div>' +
             '<div style="margin-top:auto;display:grid;gap:8px">' +
               (isDedicated

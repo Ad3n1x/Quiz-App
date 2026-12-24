@@ -153,7 +153,7 @@
         : '<p class="qz-muted-note">Your created quizzes will appear here for easy sharing and replay.</p>';
 
       const resultHtml = createdResult
-        ? '<div class="qz-card qz-panel-pad" style="border-color:var(--ok-line);background:var(--ok-bg);margin-bottom:18px" id="qzCreatedCard">' +
+        ? '<div class="qz-ticket-card" style="margin-bottom:20px" id="qzCreatedCard">' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
               '<div>' +
                 '<span class="qz-eyebrow" style="color:var(--ok-line)">✓ QUIZ PUBLISHED</span>' +
