@@ -120,7 +120,7 @@ const QUIZ_PACKS: QuizPack[] = [
   },
 ];
 
-const OPTION_COLORS = ['#a4f2d6', '#8bc8f4', '#f0cb7a', '#c4b5fd'];
+const OPTION_COLORS = ['#d4ff3f', '#38bdf8', '#fbbf24', '#c084fc'];
 const SESSION_KEY = 'qz-live-session-v2';
 
 const errText = (e: unknown) =>
@@ -608,8 +608,8 @@ function App() {
     <main className="shell">
       <header className="topbar">
         <button className="brand" onClick={resetHome} aria-label="QZ Live Home">
-          <span className="brand-mark"><Zap size={19} /></span>
-          <span>QZ<span className="muted"> LIVE</span></span>
+          <span className="brand-mark">⚡</span>
+          <span>QZ<span className="muted"> / LIVE</span></span>
         </button>
         <div className="topbar-actions">
           <a className="solo-link" href={soloHubUrl}>

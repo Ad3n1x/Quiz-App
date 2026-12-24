@@ -831,7 +831,7 @@
     const container = document.createElement('div');
     container.className = 'qz-confetti-layer';
     container.setAttribute('aria-hidden', 'true');
-    const colors = ['#a4f2d6', '#8bc8f4', '#e7c98b', '#c4b5fd', '#4ade80', '#fbbf24'];
+    const colors = ['#d4ff3f', '#ff6b35', '#8b7cff', '#38bdf8', '#34d399', '#fbbf24'];
     for (let i = 0; i < 36; i++) {
       const piece = document.createElement('span');
       piece.className = 'qz-confetti-bit';
@@ -1086,19 +1086,26 @@
     const missedCount = profile.missed.length;
     const homeHref = opts.homeHref || './index.html';
 
+    const path = (location.pathname || '').toLowerCase();
+    const isHome = /index\.html?$/.test(path) || path.endsWith('/');
+    const isStudio = /customquiz|anscustom/.test(path);
+    const liveHref = getLiveUrl();
+
     container.innerHTML =
       '<div class="qz-topbar-inner">' +
         '<div class="qz-topbar-left">' +
           (opts.backHref ? '<a class="qz-back-chip" href="' + escapeHtml(opts.backHref) + '">← ' + escapeHtml(opts.backLabel || 'Back') + '</a>' : '') +
           '<a class="qz-brand" href="' + escapeHtml(homeHref) + '" aria-label="QZ Home">' +
-            '<span class="qz-brand-mark">QZ</span>' +
-            '<span class="qz-brand-name">QZ <small>' + escapeHtml(opts.brandSub || '/ PLAY SMART') + '</small></span>' +
+            '<span class="qz-brand-mark">⚡</span>' +
+            '<span class="qz-brand-name">QZ <small>' + escapeHtml(opts.brandSub || '/ ARENA') + '</small></span>' +
           '</a>' +
         '</div>' +
         '<nav class="qz-topbar-nav" aria-label="Main navigation">' +
-          '<a class="qz-nav-link" href="' + escapeHtml(homeHref) + '#blitz">⚡ Blitz</a>' +
-          '<button type="button" class="qz-nav-link" data-open-mistakes>🎯 Weak Spots' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
-          '<button type="button" class="qz-nav-link" data-open-stats>📊 Stats</button>' +
+          '<a class="qz-nav-link' + (isHome ? ' active' : '') + '" href="' + escapeHtml(homeHref) + '">Hub</a>' +
+          '<a class="qz-nav-link" href="' + escapeHtml(homeHref) + '#arenas">Arenas</a>' +
+          '<a class="qz-nav-link' + (isStudio ? ' active' : '') + '" href="./customquiz.html">Studio</a>' +
+          '<a class="qz-nav-link" href="' + escapeHtml(liveHref) + '">● Live</a>' +
+          '<button type="button" class="qz-nav-link" data-open-mistakes>Weak Spots' + (missedCount > 0 ? ' <span class="qz-nav-badge">' + missedCount + '</span>' : '') + '</button>' +
         '</nav>' +
         '<div class="qz-topbar-actions">' +
           '<button type="button" class="qz-icon-btn" data-qz-sound-toggle aria-label="Toggle sound"></button>' +
