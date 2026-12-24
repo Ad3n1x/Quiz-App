@@ -902,12 +902,11 @@ function App() {
 
             <div style={{ marginTop: 12, padding: 12, borderRadius: 12, border: '1px solid var(--line, #272c3d)', background: 'rgba(255,255,255,0.03)' }}>
               <label className="field-label" style={{ marginTop: 0 }}>🌐 OR GENERATE A LIVE INTERNET QUIZ FOR ANY SUBJECT / TOPIC</label>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+              <div className="web-fetch-row">
                 <input
                   value={webTopicInput}
                   onChange={e => setWebTopicInput(e.target.value)}
                   placeholder="e.g. Physics, Chemistry, Nigeria, Space, Biology, AI..."
-                  style={{ flex: 1, minWidth: 180 }}
                 />
                 <button
                   type="button"
@@ -944,7 +943,7 @@ function App() {
                         setCustomQuestions(qs);
                         setNotice('🌐 Loaded live ' + raw + ' internet quiz (' + qs.length + ' explained questions)!');
                       } else {
-                        setNotice('Using curated pack — connect to internet or try Physics/History/Space.');
+                        setNotice('Connect to the internet and tap again — every quiz is pulled live from Wikipedia, Open Trivia, NASA & open web APIs.');
                       }
                     } finally {
                       setWebLoading(false);
@@ -1556,7 +1555,10 @@ function App() {
 
       <footer>
         <span>QZ LIVE <span className="muted">/ PLAY TOGETHER</span></span>
-        <span>Made for curious minds <span style={{ color: 'var(--volt)' }}>✳</span></span>
+        <span style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+          <a href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">✨ Quiz App Ad &amp; Media Kit</a>
+          <span>Made for curious minds <span style={{ color: 'var(--volt)' }}>✳</span></span>
+        </span>
       </footer>
     </main>
   );

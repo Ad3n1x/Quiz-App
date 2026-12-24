@@ -228,7 +228,7 @@
               '<div id="stQuestionsList">' + questionsHtml + '</div>' +
               '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
                 '<button type="button" class="qz-btn secondary" id="stAddQBottom">＋ Add Another Question</button>' +
-                '<button type="submit" class="qz-btn primary" id="stPublishBtn" style="flex:1;min-width:200px">Publish &amp; Get Shareable Link →</button>' +
+                '<button type="submit" class="qz-btn primary" id="stPublishBtn" style="flex:1;min-width:min(100%,200px)">Publish &amp; Get Shareable Link →</button>' +
               '</div>' +
               '<div id="stStatus" role="status" aria-live="polite" style="margin-top:12px;font-size:.88rem"></div>' +
             '</div>' +
