@@ -481,9 +481,13 @@
           ? (q.why || 'Great recall!')
           : (q.why ? ('Correct answer: ' + q.a[q.correct] + ' — ' + q.why) : ('Correct answer: ' + q.a[q.correct]));
         const speedTag = speedBonus > 0 ? '<span class="qz-speed-chip">⚡ Fast +25 XP</span>' : '';
+        const sourceHtml = (q.source && q.source.url)
+          ? '<div class="qz-fb-source"><a class="qz-source-link" href="' + esc(q.source.url) + '" target="_blank" rel="noopener noreferrer">📚 Learn more · ' + esc(q.source.label || 'Read source') + ' ↗</a></div>'
+          : '';
         fb.innerHTML =
           '<div class="qz-fb-top"><strong>' + esc(badgeText) + '</strong>' + speedTag + '</div>' +
-          '<p>' + esc(detailText) + '</p>';
+          '<p>' + esc(detailText) + '</p>' +
+          sourceHtml;
       }
 
       const nextBtn = container.querySelector('#qzNextBtn');
@@ -615,7 +619,9 @@
       }
 
       // Level up / personal best banners
+      const isWebRun = opts.mode === 'daily-web' || opts.mode === 'web-topic' || summary.answers.some(function (a) { return a.questionObj && a.questionObj.source; });
       const highlightChips = [];
+      if (isWebRun) highlightChips.push('<span class="qz-achip mint">🧠 +' + summary.total + ' Web Facts Learned · Total ' + (profile.webFactsLearned || summary.total) + '</span>');
       if (saveResult.newPersonalBest) highlightChips.push('<span class="qz-achip gold">🏆 NEW PERSONAL BEST</span>');
       if (saveResult.leveledUp) highlightChips.push('<span class="qz-achip mint">🎉 LEVEL UP · ' + esc(saveResult.rank.current.title) + '</span>');
       if (passedCustom === true) highlightChips.push('<span class="qz-achip mint">✓ PASSED (' + pct + '% ≥ ' + opts.passingScore + '%)</span>');
@@ -707,6 +713,9 @@
               (!a.isCorrect ? '<p class="qz-rev-yours">Your answer: <span>' + esc(yourText) + '</span></p>' : '') +
               '<p class="qz-rev-correct">Correct answer: <strong>' + esc(correctText) + '</strong></p>' +
               (a.questionObj.why ? '<p class="qz-rev-why">' + esc(a.questionObj.why) + '</p>' : '') +
+              (a.questionObj.source && a.questionObj.source.url
+                ? '<a class="qz-source-link sm" href="' + esc(a.questionObj.source.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(a.questionObj.source.label || 'Read source') + ' · ' + esc(a.questionObj.source.title || 'Full article') + ' ↗</a>'
+                : '') +
             '</article>'
           );
         }).join('');

@@ -30,7 +30,9 @@
     { id: 'science_pro', title: 'STEM Ace', desc: 'Score 80% or higher on Physics or Chemistry.', icon: '🔬' },
     { id: 'comeback_kid', title: 'Redemption Arc', desc: 'Get right a question from your Mistakes Book.', icon: '🛡️' },
     { id: 'blitz_master', title: 'Blitz Machine', desc: 'Complete a 60-Second Quick Blitz.', icon: '🚀' },
-    { id: 'quiz_builder', title: 'Quiz Architect', desc: 'Publish a custom quiz in QZ Studio.', icon: '🛠️' }
+    { id: 'quiz_builder', title: 'Quiz Architect', desc: 'Publish a custom quiz in QZ Studio.', icon: '🛠️' },
+    { id: 'web_scholar', title: 'Web Explorer', desc: 'Play a fresh daily quiz generated from the internet.', icon: '🌐' },
+    { id: 'curious_mind', title: 'Curious Mind', desc: 'Learn from 25+ web-sourced facts across Wikipedia, NASA & world trivia.', icon: '🧠' }
   ];
 
   function safeGet(key) {
@@ -176,6 +178,8 @@
       seenIds: [],
       history: [],
       achievements: [],
+      webFactsLearned: 0,
+      webQuizzesPlayed: 0,
       playerName: '',
       freezeNotice: ''
     };
@@ -202,6 +206,8 @@
     base.seenIds = Array.isArray(raw.seenIds) ? raw.seenIds.slice(-400) : [];
     base.history = Array.isArray(raw.history) ? raw.history.slice(0, 30) : [];
     base.achievements = Array.isArray(raw.achievements) ? raw.achievements : [];
+    base.webFactsLearned = Math.max(0, Number(raw.webFactsLearned) || 0);
+    base.webQuizzesPlayed = Math.max(0, Number(raw.webQuizzesPlayed) || 0);
     base.playerName = typeof raw.playerName === 'string' ? raw.playerName.slice(0, 24) : '';
     base.blitzBestScore = Math.max(0, Number(raw.blitzBestScore) || 0);
     base.dailyLocalBoards = raw.dailyLocalBoards && typeof raw.dailyLocalBoards === 'object' ? raw.dailyLocalBoards : {};
@@ -594,7 +600,14 @@
       profile.daily.lastDay = day;
     }
 
-    // Mark seen questions & update Mistakes Book
+    // Track web-generated learning facts & mark seen questions
+    const isWebMode = summary.mode === 'daily-web' || summary.mode === 'web-topic' || (summary.answers || []).some(function (a) { return a.questionObj && a.questionObj.source; });
+    if (isWebMode) {
+      profile.webQuizzesPlayed = (profile.webQuizzesPlayed || 0) + 1;
+      profile.webFactsLearned = (profile.webFactsLearned || 0) + (summary.total || 0);
+      if (profile.webQuizzesPlayed >= 1) unlockAchievement(profile, 'web_scholar');
+      if (profile.webFactsLearned >= 25) unlockAchievement(profile, 'curious_mind');
+    }
     (summary.answers || []).forEach(function (a) {
       if (a.questionObj && a.questionObj.id) markQuestionSeen(profile, a.questionObj.id);
     });

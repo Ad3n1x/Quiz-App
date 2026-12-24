@@ -1,0 +1,63 @@
+name: QZ Daily Web Quiz Worker
+
+on:
+  schedule:
+    # Runs automatically every day at 00:05 UTC to generate fresh internet-backed quizzes
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional UTC date override (YYYY-MM-DD)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qz-daily-quiz-worker
+  cancel-in-progress: false
+
+jobs:
+  generate-daily-quiz:
+    name: Generate fresh daily web quiz pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Daily Internet Quiz Worker
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            node scripts/daily-quiz-worker.mjs --date="${{ github.event.inputs.date }}"
+          else
+            node scripts/daily-quiz-worker.mjs
+          fi
+
+      - name: Validate generated daily quiz JSON
+        run: |
+          node -e "
+            const fs = require('fs');
+            const pack = JSON.parse(fs.readFileSync('data/daily-quiz-pack.json', 'utf8'));
+            if (!pack.date || !pack.mixed || pack.mixed.questions.length < 5) throw new Error('Invalid daily pack');
+            console.log('Verified daily web pack for', pack.date, '—', pack.mixed.questions.length, 'questions from:', pack.sources.join(', '));
+          "
+
+      - name: Commit and push fresh daily quiz pack
+        run: |
+          git config user.name "qz-daily-worker[bot]"
+          git config user.email "qz-daily-worker[bot]@users.noreply.github.com"
+          git add data/daily-quiz-pack.json data/daily-archive.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(daily): fresh web-generated quiz pack for $(date -u +%Y-%m-%d)"
+            git push origin main
+          else
+            echo "Daily quiz pack is already up to date."
+          fi

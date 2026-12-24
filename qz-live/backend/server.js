@@ -4,6 +4,7 @@ import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { Server } from 'socket.io';
+import { getDailyQuizPack, getDailyWorkerStatus, startDailyQuizScheduler } from './daily-worker.js';
 
 const { Pool } = pg;
 const app = express();
@@ -91,6 +92,7 @@ function sanitizeRoom(room, { isHost = false } = {}) {
 }
 
 async function init() {
+  startDailyQuizScheduler();
   if (pool) await pool.query(`
     CREATE TABLE IF NOT EXISTS qz_rooms (
       id TEXT PRIMARY KEY,
@@ -174,6 +176,18 @@ async function route(req, res, next) {
       return fail(res, 404, 'Route not found.');
     }
     if (method === 'GET' && path === '/api/_healthcheck') return res.json({ message: 'Success', status: 'ok', uptime: Math.floor(process.uptime()) });
+
+    if (method === 'GET' && path === '/api/daily-quiz/status') {
+      return res.json(getDailyWorkerStatus());
+    }
+
+    if (method === 'GET' && path === '/api/daily-quiz') {
+      const topic = String(req.query.topic || 'mixed').toLowerCase();
+      const count = Number(req.query.count || (topic === 'mixed' ? 10 : 5));
+      const refresh = req.query.refresh === '1' || req.query.refresh === 'true';
+      const pack = await getDailyQuizPack({ topic, count, refresh });
+      return res.json(pack);
+    }
 
     if (method === 'GET' && path === '/api/daily/questions') {
       const day = String(req.query.day || todayUtcKey());
