@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="./qz-shared.css">
 </head>
 <body>
-  <a class="qz-skip-link" href="#main">Skip to content</a>
-  <header class="qz-header" id="qzHeader"></header>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <header class="qz-header qz-topbar" id="qzHeader"></header>
 
   <main class="qz-shell" id="main">
     <div id="qzWebDailyContent">
@@ -451,7 +451,7 @@
 
         const noticeBanner = pack.offlineNotice
           ? '<div class="qz-offline-notice">⚠️ ' + esc(pack.offlineNotice) + '</div>'
-          : '<div class="qz-live-source-bar">🌐 Sourced live from: ' + esc((pack.sources || []).join(' · ')) + '</div>';
+          : '<div class="qz-live-source-bar"><span class="qz-footer-status-pill"><span class="qz-live-dot" aria-hidden="true"></span>LIVE SOURCES</span><span>' + esc((pack.sources || []).join(' · ')) + '</span></div>';
 
         content.innerHTML = noticeBanner + '<div id="qzWebQuizMount"></div>';
         const mountEl = document.getElementById('qzWebQuizMount');

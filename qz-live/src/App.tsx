@@ -712,11 +712,14 @@ function App() {
       <header className="topbar">
         <button className="brand" onClick={resetHome} aria-label="QZ Live Home">
           <span className="brand-mark">⚡</span>
-          <span>QZ<span className="muted"> / LIVE</span></span>
+          <span>QZ <span className="brand-tag">LIVE MULTIPLAYER</span></span>
         </button>
         <div className="topbar-actions">
           <a className="solo-link" href={soloHubUrl}>
-            Solo quiz hub <ArrowRight size={14} />
+            🌐 Daily Web &amp; Arenas <ArrowRight size={14} />
+          </a>
+          <a className="solo-link" href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">
+            ✨ Ad Kit
           </a>
           <span className="live-pill"><i /> PLAY TOGETHER</span>
         </div>
@@ -1554,11 +1557,26 @@ function App() {
       </section>
 
       <footer>
-        <span>QZ LIVE <span className="muted">/ PLAY TOGETHER</span></span>
-        <span style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          <a href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">✨ Quiz App Ad &amp; Media Kit</a>
-          <span>Made for curious minds <span style={{ color: 'var(--volt)' }}>✳</span></span>
-        </span>
+        <div className="live-footer-card">
+          <div className="live-footer-top">
+            <div className="live-footer-brand">
+              <span className="brand-mark" aria-hidden="true">⚡</span>
+              <div>
+                <strong>QZ Live · Multiplayer Quiz Arena</strong>
+                <p>Host 6-digit PIN rooms, play offline Pass-and-Play, or race live internet speed rounds — made for curious minds.</p>
+              </div>
+            </div>
+            <nav className="live-footer-pills" aria-label="QZ Live footer links">
+              <a className="live-footer-pill accent" href={soloHubUrl}>⚡ Quiz Arena Hub</a>
+              <a className="live-footer-pill" href="https://quiz-app-henna-omega.vercel.app/web-daily.html" target="_blank" rel="noreferrer">🌐 Daily Web</a>
+              <a className="live-footer-pill gold" href="https://quiz-app-henna-omega.vercel.app/ad.html" target="_blank" rel="noreferrer">✨ Ad &amp; Media Kit</a>
+            </nav>
+          </div>
+          <div className="live-footer-bottom">
+            <span>© 2026 QZ LIVE / PLAY TOGETHER</span>
+            <span>Fresh live internet quizzes · 6-digit PIN rooms · Made for curious minds <span style={{ color: 'var(--volt)' }}>✳</span></span>
+          </div>
+        </div>
       </footer>
     </main>
   );
