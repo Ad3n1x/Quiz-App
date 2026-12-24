@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="QZ Progress, Weak Spots & Achievements — Track your 7-day activity, subject mastery, Mistakes Book, bookmarks, web facts learned, and badges.">
+  <title>Progress &amp; Mastery — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main">
+      <div class="qz-sec-head" style="margin-bottom:20px">
+        <div>
+          <span class="qz-eyebrow"><span class="qz-dot"></span> YOUR LEARNING COMMAND DECK</span>
+          <h1 style="margin:6px 0 6px;font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em">Progress, Retention &amp; Badges</h1>
+          <p class="qz-muted" style="margin:0">Short daily sessions + targeted weak-spot drills + internet fact exploration build lasting mastery.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="qz-btn primary sm" id="qzOpenFullStats">📊 Full Stats Drawer</button>
+          <a class="qz-btn secondary sm" href="./web-daily.html">🌐 Daily Web Quiz →</a>
+        </div>
+      </div>
+
+      <!-- Top Summary Strip -->
+      <div class="qz-result-metrics" id="qzProgSummary" style="margin-bottom:20px"></div>
+
+      <!-- Activity, Weak Spots & Achievements -->
+      <section class="qz-progress-strip" style="margin-bottom:24px">
+        <article class="qz-card qz-panel-pad">
+          <div class="qz-progress-card-head">
+            <strong>7-Day Activity</strong>
+            <span class="qz-muted" style="font-size:.8rem" id="qzWeekTotal">0 Qs this week</span>
+          </div>
+          <div class="qz-week-bars" id="qzWeekBars"></div>
+        </article>
+
+        <article class="qz-card qz-panel-pad" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="qz-progress-card-head" style="margin-bottom:8px">
+              <strong>🎯 Mistakes Book</strong>
+              <span class="qz-chip" id="qzMissedCountChip">0 saved</span>
+            </div>
+            <p class="qz-muted" style="margin:0;font-size:.88rem" id="qzMissedDesc">Miss a question and it lands here automatically so you can turn mistakes into strengths.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button type="button" class="qz-btn primary sm" id="qzDrillMissedBtn">Drill Weak Spots →</button>
+            <button type="button" class="qz-btn secondary sm" id="qzDrillBookmarksBtn">★ Bookmarks (<span id="qzBmCount">0</span>)</button>
+          </div>
+        </article>
+
+        <article class="qz-card qz-panel-pad" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="qz-progress-card-head" style="margin-bottom:10px">
+              <strong>🌐 Internet Learning</strong>
+              <span class="qz-chip accent" id="qzWebLearnedBadge">0 facts</span>
+            </div>
+            <p class="qz-muted" style="margin:0;font-size:.88rem" id="qzWebLearnedDesc">Every internet-generated quiz adds verified facts from Wikipedia, NASA &amp; world knowledge to your long-term memory.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <a class="qz-btn flame sm" href="./web-daily.html">Play Daily Web Quiz →</a>
+            <a class="qz-btn secondary sm" href="./explore.html">Explore Web →</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Subject Mastery Breakdown -->
+      <section class="qz-section" style="margin-top:12px">
+        <div class="qz-sec-head">
+          <div><h2>Subject Mastery</h2><p>Your personal best accuracy across all 6 arenas.</p></div>
+          <a class="qz-btn secondary sm" href="./arenas.html">All Arenas →</a>
+        </div>
+        <div id="qzSubjectMasteryGrid" class="qz-arena-grid"></div>
+      </section>
+
+      <!-- Full Achievements Gallery -->
+      <section class="qz-section">
+        <div class="qz-sec-head">
+          <div><h2>Achievements Gallery</h2><p>Unlock badges by building streaks, acing arenas, creating quizzes, and exploring the web.</p></div>
+        </div>
+        <div id="qzBadgesGallery" class="qz-badge-gallery"></div>
+      </section>
+    </main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Progress &amp; Mastery</span>
+      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./arenas.html">Arenas</a> · <a href="./daily.html">Daily &amp; Blitz</a></span>
+    </footer>
+  </div>
+
+  <div id="qzInlineMount" class="hidden" style="padding:0 0 20px"></div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZData = window.QZData;
+      const QZEngine = window.QZEngine;
+      const esc = QZ.escapeHtml;
+      const mainEl = document.getElementById('main');
+      const inlineMount = document.getElementById('qzInlineMount');
+
+      function launchDrill(questions, title, eyebrow, mode) {
+        mainEl.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        const onExit = function () {
+          QZEngine.stopActive();
+          inlineMount.classList.add('hidden');
+          inlineMount.innerHTML = '';
+          mainEl.classList.remove('hidden');
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        QZEngine.mount(inlineMount, {
+          title: title,
+          eyebrow: eyebrow,
+          mode: mode || 'mistakes',
+          subject: 'mixed',
+          difficulty: 'review',
+          questions: questions,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#ff6b35',
+          backHref: './progress.html',
+          backLabel: '← Progress',
+          onQuit: onExit
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderAll() {
+        const p = QZ.getProfile();
+        const rank = QZ.getRank(p.xp);
+        const acc = p.totalAnswered ? Math.round((p.totalCorrect / p.totalAnswered) * 100) + '%' : '—';
+
+        document.getElementById('qzProgSummary').innerHTML =
+          '<div class="qz-metric"><strong style="color:var(--accent)">Lv.' + rank.level + ' ' + esc(rank.name) + '</strong><span>' + p.xp + ' Total XP</span></div>' +
+          '<div class="qz-metric"><strong style="color:var(--flame)">🔥 ' + p.dailyStreak + 'd</strong><span>Current streak (Best ' + p.bestStreak + 'd)</span></div>' +
+          '<div class="qz-metric"><strong>' + acc + '</strong><span>Accuracy · ' + p.totalQuizzes + ' quizzes</span></div>' +
+          '<div class="qz-metric"><strong style="color:var(--gold)">🧠 ' + (p.webFactsLearned || 0) + '</strong><span>Web facts learned</span></div>';
+
+        // 7-Day Activity
+        const now = new Date();
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        let weekTotal = 0;
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+          const rec = p.activityByDate && p.activityByDate[key];
+          const qCount = rec ? Number(rec.questions || 0) : 0;
+          weekTotal += qCount;
+          days.push({ label: dayNames[dt.getDay()], questions: qCount });
+        }
+        const maxQ = Math.max(5, ...days.map(d => d.questions));
+        document.getElementById('qzWeekTotal').textContent = weekTotal + ' Qs this week';
+        document.getElementById('qzWeekBars').innerHTML = days.map(d => {
+          const h = d.questions > 0 ? Math.max(16, Math.round((d.questions / maxQ) * 68)) : 10;
+          return '<div class="qz-week-col"><div class="qz-week-bar' + (d.questions > 0 ? ' active' : '') + '" style="height:' + h + 'px" title="' + d.questions + ' questions"></div><span>' + esc(d.label) + '</span></div>';
+        }).join('');
+
+        // Weak Spots & Bookmarks & Web Facts
+        document.getElementById('qzMissedCountChip').textContent = p.missed.length + ' saved';
+        document.getElementById('qzMissedDesc').textContent = p.missed.length > 0
+          ? 'You have ' + p.missed.length + ' saved question' + (p.missed.length === 1 ? '' : 's') + ' ready for untimed Leitner review.'
+          : 'Miss a question and it lands here automatically so you can turn mistakes into strengths.';
+        document.getElementById('qzBmCount').textContent = p.bookmarks.length;
+        document.getElementById('qzWebLearnedBadge').textContent = (p.webFactsLearned || 0) + ' facts';
+        document.getElementById('qzWebLearnedDesc').textContent = 'You have explored ' + (p.webQuizzesPlayed || 0) + ' internet-generated quiz' + ((p.webQuizzesPlayed || 0) === 1 ? '' : 'zes') + ' across Wikipedia, NASA & world knowledge.';
+
+        // Subject Mastery
+        document.getElementById('qzSubjectMasteryGrid').innerHTML = Object.values(QZData.SUBJECTS).map(sub => {
+          const sb = p.subjectBests[sub.key] || {};
+          let topPct = 0;
+          let attempts = 0;
+          Object.values(sb).forEach(d => { if (d) { attempts += d.attempts || 0; if (d.bestPct > topPct) topPct = d.bestPct; } });
+          return (
+            '<a class="qz-arena-card" style="--arena-color:' + sub.color + '" href="' + esc(sub.hubUrl) + '">' +
+              '<div class="qz-arena-top"><span class="qz-arena-icon" style="--arena-color:' + sub.color + '">' + sub.icon + '</span><span class="qz-chip ' + (topPct >= 80 ? 'ok' : '') + '">' + (attempts ? 'Best ' + topPct + '%' : 'Not tried yet') + '</span></div>' +
+              '<h3>' + esc(sub.name) + '</h3>' +
+              '<p>' + (attempts ? attempts + ' run' + (attempts === 1 ? '' : 's') + ' recorded · ' + topPct + '% top accuracy' : 'Ready for your first run — includes live internet feed!') + '</p>' +
+              '<div class="qz-arena-foot"><span>' + attempts + ' runs</span><strong>Practice →</strong></div>' +
+            '</a>'
+          );
+        }).join('');
+
+        // Full Achievements Gallery
+        document.getElementById('qzBadgesGallery').innerHTML = QZ.ACHIEVEMENTS.map(a => {
+          const unlocked = p.achievements.includes(a.id);
+          return (
+            '<div class="qz-badge-tile' + (unlocked ? ' unlocked' : '') + '">' +
+              '<span class="qz-badge-icon">' + a.icon + '</span>' +
+              '<strong>' + esc(a.title) + '</strong>' +
+              '<small class="qz-muted">' + esc(a.desc) + '</small>' +
+              '<span class="qz-chip ' + (unlocked ? 'ok' : '') + '" style="margin-top:auto">' + (unlocked ? '✓ Unlocked' : 'Locked') + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('qzDrillMissedBtn').addEventListener('click', () => {
+        const missed = QZ.shuffle(QZ.getProfile().missed);
+        if (!missed.length) return QZ.toast('Your Mistakes Book is empty! Great job — try an Arena or Daily Web Quiz.', 'info');
+        launchDrill(missed, 'Mistakes Book Drill', '🎯 WEAK SPOTS · LEITNER REVIEW', 'mistakes');
+      });
+      document.getElementById('qzDrillBookmarksBtn').addEventListener('click', () => {
+        const bms = QZ.shuffle(QZ.getProfile().bookmarks);
+        if (!bms.length) return QZ.toast('Tap ☆ bookmark during any quiz to save tricky questions here!', 'info');
+        launchDrill(bms, 'Bookmarked Questions', '★ SAVED REVIEW', 'review');
+      });
+      document.getElementById('qzOpenFullStats').addEventListener('click', QZ.openStatsDrawer);
+      document.addEventListener('qz:toast', e => QZ.toast(e.detail.msg, e.detail.type));
+      document.addEventListener('qz:profile-updated', renderAll);
+
+      QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Home', brandSub: '/ PROGRESS' });
+      renderAll();
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>

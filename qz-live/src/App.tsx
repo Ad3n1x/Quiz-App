@@ -178,6 +178,8 @@ function App() {
     return QUIZ_PACKS[0].questions.map(q => ({ ...q, options: [...q.options] }));
   });
   const [selectedPackId, setSelectedPackId] = useState('classics');
+  const [webTopicInput, setWebTopicInput] = useState('');
+  const [webLoading, setWebLoading] = useState(false);
 
   // Offline Party Pass-and-Play state (2–8 friends sharing 1 device!)
   const [partyPlayers, setPartyPlayers] = useState<{ id: string; name: string; avatar: string; score: number }[]>([
@@ -778,6 +780,106 @@ function App() {
                   {pack.emoji} {pack.name}
                 </button>
               ))}
+            </div>
+
+            <div style={{ marginTop: 12, padding: 12, borderRadius: 12, border: '1px solid var(--line, #272c3d)', background: 'rgba(255,255,255,0.03)' }}>
+              <label className="field-label" style={{ marginTop: 0 }}>🌐 OR GENERATE A LIVE INTERNET QUIZ FOR ANY SUBJECT / TOPIC</label>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                <input
+                  value={webTopicInput}
+                  onChange={e => setWebTopicInput(e.target.value)}
+                  placeholder="e.g. Physics, Chemistry, Nigeria, Space, Biology, AI..."
+                  style={{ flex: 1, minWidth: 180 }}
+                />
+                <button
+                  type="button"
+                  className="btn sm"
+                  disabled={webLoading}
+                  onClick={async () => {
+                    const raw = webTopicInput.trim() || 'Science';
+                    setWebLoading(true);
+                    setNotice('Fetching live internet quiz for "' + raw + '"…');
+                    try {
+                      const low = raw.toLowerCase();
+                      const secKey = ['math', 'physics', 'chemistry', 'general', 'biology', 'tech'].find(k => low.includes(k)) || 'general';
+                      let qs: Question[] = [];
+                      for (const url of ['./api/internet/section?section=' + encodeURIComponent(secKey) + '&fresh=1', '../data/internet-feed.json']) {
+                        try {
+                          const r = await fetch(url);
+                          if (!r.ok) continue;
+                          const d = await r.json();
+                          const rawQs = d?.quizQuestions || d?.questions || d?.sections?.[secKey]?.quizQuestions || d?.sections?.[secKey]?.questions || [];
+                          if (Array.isArray(rawQs) && rawQs.length >= 4) {
+                            qs = rawQs.slice(0, 10).map((item: any) => ({
+                              text: item.q || item.text || raw + ' Question',
+                              options: (item.a || item.options || []).slice(0, 4),
+                              answer: Number.isInteger(item.correct) ? Number(item.correct) : Number(item.answer || 0),
+                              seconds: 25,
+                              explanation: item.why || item.explanation || ''
+                            }));
+                            break;
+                          }
+                        } catch {}
+                      }
+                      if (qs.length) {
+                        setSelectedPackId('web-' + secKey);
+                        setCustomQuestions(qs);
+                        setNotice('🌐 Loaded live ' + raw + ' internet quiz (' + qs.length + ' explained questions)!');
+                      } else {
+                        setNotice('Using curated pack — connect to internet or try Physics/History/Space.');
+                      }
+                    } finally {
+                      setWebLoading(false);
+                    }
+                  }}
+                >
+                  {webLoading ? 'Fetching…' : '🌐 Fetch Web Pack'}
+                </button>
+              </div>
+              <div className="preset-row" style={{ marginTop: 8 }}>
+                {['math', 'physics', 'chemistry', 'biology', 'tech', 'general'].map(sec => (
+                  <button
+                    key={sec}
+                    type="button"
+                    className="preset-chip"
+                    onClick={async () => {
+                      setWebTopicInput(sec);
+                      setWebLoading(true);
+                      setNotice('Fetching live ' + sec + ' internet quiz…');
+                      try {
+                        let qs: Question[] = [];
+                        for (const url of ['./api/internet/section?section=' + sec + '&fresh=1', '../data/internet-feed.json']) {
+                          try {
+                            const r = await fetch(url);
+                            if (!r.ok) continue;
+                            const d = await r.json();
+                            const rawQs = d?.quizQuestions || d?.questions || d?.sections?.[sec]?.quizQuestions || d?.sections?.[sec]?.questions || [];
+                            if (Array.isArray(rawQs) && rawQs.length >= 4) {
+                              qs = rawQs.slice(0, 10).map((item: any) => ({
+                                text: item.q || item.text || sec + ' Question',
+                                options: (item.a || item.options || []).slice(0, 4),
+                                answer: Number.isInteger(item.correct) ? Number(item.correct) : Number(item.answer || 0),
+                                seconds: 25,
+                                explanation: item.why || item.explanation || ''
+                              }));
+                              break;
+                            }
+                          } catch {}
+                        }
+                        if (qs.length) {
+                          setSelectedPackId('web-' + sec);
+                          setCustomQuestions(qs);
+                          setNotice('🌐 Loaded live ' + sec.toUpperCase() + ' internet pack (' + qs.length + ' explained Qs)!');
+                        }
+                      } finally {
+                        setWebLoading(false);
+                      }
+                    }}
+                  >
+                    🌐 {sec.charAt(0).toUpperCase() + sec.slice(1)} Web
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="question-editor">

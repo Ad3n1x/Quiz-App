@@ -152,13 +152,147 @@
           '</div>' +
         '</section>' +
         '<section class="qz-diff-grid">' + cardsHtml + '</section>' +
+        '<section class="qz-section" id="qzSubjectInternetSection" aria-label="Live internet knowledge for ' + esc(sub.name) + '">' +
+          '<div class="qz-sec-head">' +
+            '<div>' +
+              '<span class="qz-eyebrow"><span class="qz-dot"></span> LIVE INTERNET KNOWLEDGE · ' + esc(sub.name.toUpperCase()) + '</span>' +
+              '<h2 style="margin-top:6px">' + sub.icon + ' Live ' + esc(sub.name) + ' From the Internet</h2>' +
+              '<p class="qz-muted" id="qzSubjNetSources">Connecting to Wikipedia, Open Trivia &amp; global encyclopedic feeds…</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button type="button" class="qz-btn primary sm" id="qzPlaySubjWebQuiz">⚡ Play Live ' + esc(sub.shortName) + ' Web Quiz</button>' +
+              '<button type="button" class="qz-btn secondary sm" id="qzRefreshSubjNet">↻ Refresh Web Info</button>' +
+              '<a class="qz-btn secondary sm" href="./explore.html?topic=' + encodeURIComponent(sub.name) + '">📡 Deep Explore Web →</a>' +
+            '</div>' +
+          '</div>' +
+          '<div id="qzSubjNetGrid" class="qz-net-grid"></div>' +
+          '<div style="margin-top:14px;display:flex;justify-content:center">' +
+            '<button type="button" class="qz-btn secondary sm" id="qzLoadMoreSubjWeb">＋ Load 12 More ' + esc(sub.shortName) + ' Articles From Web</button>' +
+          '</div>' +
+        '</section>' +
         (freshProfile.missed.filter(function (m) { return m.subject === subjectKey; }).length > 0
-          ? '<section class="qz-card qz-panel-pad" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+          ? '<section class="qz-card qz-panel-pad" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px">' +
               '<div><strong>🎯 You have ' + freshProfile.missed.filter(function (m) { return m.subject === subjectKey; }).length + ' saved weak spot(s) in ' + esc(sub.name) + '</strong>' +
               '<p class="qz-muted" style="margin:4px 0 0;font-size:.88rem">Turn past misses into permanent mastery.</p></div>' +
               '<button type="button" class="qz-btn gold" id="qzDrillSubjMissed">Drill ' + esc(sub.shortName) + ' Weak Spots →</button>' +
             '</section>'
           : '');
+
+      let subjArticles = [];
+      let subjOffset = 0;
+
+      async function launchSubjectWebQuiz(articles, customTitle) {
+        const QZInternet = global.QZInternet;
+        const QZWebGen = global.QZWebGen;
+        if (!QZInternet) return;
+        const list = (articles && articles.length >= 4) ? articles : subjArticles;
+        let qs = QZInternet.synthesizeQuizFromArticles(list, customTitle || (sub.name + ' Live Web'), 8, subjectKey);
+        if (QZWebGen && QZWebGen.fetchOpenTrivia && !customTitle) {
+          try {
+            const triv = await QZWebGen.fetchOpenTrivia(subjectKey, 5, 4000);
+            const seenQ = new Set(qs.map(function (x) { return x.q.toLowerCase(); }));
+            triv.forEach(function (item) {
+              if (!seenQ.has(item.q.toLowerCase())) { qs.push(item); seenQ.add(item.q.toLowerCase()); }
+            });
+            qs = QZ.shuffle(qs).slice(0, 10);
+          } catch (e) {}
+        }
+        if (!qs.length) {
+          QZ.toast('Loading ' + sub.shortName + ' facts from the internet first…', 'info');
+          return;
+        }
+        QZEngine.mount(mainEl, {
+          title: sub.name + ' · Live Internet Quiz',
+          eyebrow: '🌐 LIVE WEB · ' + sub.name.toUpperCase(),
+          mode: 'web-topic',
+          subject: subjectKey,
+          difficulty: 'web',
+          questions: qs,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: sub.color,
+          backHref: sub.hubUrl,
+          backLabel: '← ' + sub.shortName + ' Hub',
+          onRestart: function () {
+            launchSubjectWebQuiz(subjArticles, null);
+          },
+          onQuit: function () { renderSubjectHub(mainEl, subjectKey); }
+        });
+        global.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderSubjNetCards(articles) {
+        const grid = mainEl.querySelector('#qzSubjNetGrid');
+        if (!grid) return;
+        grid.innerHTML = articles.slice(0, 9).map(function (a, idx) {
+          const thumb = a.image
+            ? '<img class="qz-net-thumb" src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+            : '<div class="qz-net-thumb-fallback" aria-hidden="true">' + sub.icon + '</div>';
+          return (
+            '<article class="qz-card qz-subj-net-card">' +
+              '<div class="qz-net-card-top">' +
+                thumb +
+                '<div style="min-width:0;flex:1">' +
+                  '<span class="qz-chip" style="font-size:.68rem;margin-bottom:4px">' + esc(a.tag || a.source || 'Web') + '</span>' +
+                  '<h3>' + esc(a.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<p class="qz-muted">' + esc(a.summary) + '</p>' +
+              '<div class="qz-net-card-foot">' +
+                (a.url ? '<a class="qz-source-link sm" style="margin:0" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(a.source || 'Source') + ' ↗</a>' : '') +
+                '<button type="button" class="qz-btn primary sm" data-subj-quiz="' + idx + '">⚡ Quiz</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-subj-quiz]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const art = articles[Number(btn.getAttribute('data-subj-quiz'))];
+            const related = [art].concat(articles.filter(function (x) { return x.title !== art.title; }).slice(0, 7));
+            launchSubjectWebQuiz(related, art.title.slice(0, 32));
+          });
+        });
+      }
+
+      async function loadSubjectInternetFeed(fresh, loadMore) {
+        const QZInternet = global.QZInternet;
+        const grid = mainEl.querySelector('#qzSubjNetGrid');
+        const srcEl = mainEl.querySelector('#qzSubjNetSources');
+        if (!QZInternet) return;
+        if (grid && fresh && !loadMore) {
+          grid.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">Fetching fresh ' + esc(sub.name) + ' knowledge from Wikipedia, Open Trivia &amp; web sources…</div>';
+        }
+        try {
+          if (loadMore) {
+            const queryList = (QZInternet.SECTION_MAP[subjectKey] && QZInternet.SECTION_MAP[subjectKey].queries) || [sub.name];
+            const q = queryList[(subjOffset / 14) % queryList.length];
+            const extra = await QZInternet.fetchWikipediaSearch(q, 12, subjOffset);
+            subjOffset += 14;
+            const seen = new Set(subjArticles.map(function (a) { return a.title.toLowerCase(); }));
+            extra.forEach(function (a) { if (a.title && a.summary && !seen.has(a.title.toLowerCase())) subjArticles.push(a); });
+          } else {
+            const sec = await QZInternet.getSectionKnowledge(subjectKey, { fresh: !!fresh, limit: 12, quizCount: 10 });
+            subjArticles = (sec && sec.articles) ? sec.articles : [];
+            if (srcEl && sec && sec.sources && sec.sources.length) {
+              srcEl.textContent = 'Live sources active: ' + sec.sources.join(' · ') + ' — tap any card to read or quiz yourself.';
+            }
+          }
+          renderSubjNetCards(subjArticles);
+        } catch {
+          subjArticles = (QZInternet.ENCYCLOPEDIA_VAULT[subjectKey] || []).slice();
+          if (srcEl) srcEl.textContent = 'Verified ' + sub.name + ' encyclopedia vault ready (tap Refresh to query live web).';
+          renderSubjNetCards(subjArticles);
+        }
+      }
+
+      loadSubjectInternetFeed(false, false);
+      const playWebBtn = mainEl.querySelector('#qzPlaySubjWebQuiz');
+      if (playWebBtn) playWebBtn.addEventListener('click', function () { QZ.sound.play('click'); launchSubjectWebQuiz(subjArticles); });
+      const refNetBtn = mainEl.querySelector('#qzRefreshSubjNet');
+      if (refNetBtn) refNetBtn.addEventListener('click', function () { subjOffset = 0; loadSubjectInternetFeed(true, false); });
+      const moreNetBtn = mainEl.querySelector('#qzLoadMoreSubjWeb');
+      if (moreNetBtn) moreNetBtn.addEventListener('click', function () { loadSubjectInternetFeed(true, true); });
 
       // Bind segmented controls
       mainEl.querySelectorAll('[data-count]').forEach(function (btn) {

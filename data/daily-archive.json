@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T15:34:54.364Z",
+  "updatedAt": "2026-12-24T15:50:23.096Z",
   "packs": [
     {
       "schemaVersion": 1,
       "date": "2026-12-24",
-      "generatedAt": "2026-12-24T15:34:54.363Z",
+      "generatedAt": "2026-12-24T15:50:23.094Z",
       "worker": "qz-daily-internet-worker",
       "sources": [
         "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -13,7 +13,7 @@
       "mixed": {
         "date": "2026-12-24",
         "topic": "mixed",
-        "generatedAt": "2026-12-24T15:34:54.249Z",
+        "generatedAt": "2026-12-24T15:50:23.075Z",
         "mode": "curated-vault",
         "sources": [
           "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -235,7 +235,7 @@
         "science": {
           "date": "2026-12-24",
           "topic": "science",
-          "generatedAt": "2026-12-24T15:34:54.296Z",
+          "generatedAt": "2026-12-24T15:50:23.082Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -351,7 +351,7 @@
         "history": {
           "date": "2026-12-24",
           "topic": "history",
-          "generatedAt": "2026-12-24T15:34:54.361Z",
+          "generatedAt": "2026-12-24T15:50:23.093Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -467,7 +467,7 @@
         "geography": {
           "date": "2026-12-24",
           "topic": "geography",
-          "generatedAt": "2026-12-24T15:34:54.361Z",
+          "generatedAt": "2026-12-24T15:50:23.093Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -583,7 +583,7 @@
         "tech": {
           "date": "2026-12-24",
           "topic": "tech",
-          "generatedAt": "2026-12-24T15:34:54.362Z",
+          "generatedAt": "2026-12-24T15:50:23.093Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -699,7 +699,7 @@
         "nature": {
           "date": "2026-12-24",
           "topic": "nature",
-          "generatedAt": "2026-12-24T15:34:54.362Z",
+          "generatedAt": "2026-12-24T15:50:23.094Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
@@ -815,7 +815,7 @@
         "africa": {
           "date": "2026-12-24",
           "topic": "africa",
-          "generatedAt": "2026-12-24T15:34:54.363Z",
+          "generatedAt": "2026-12-24T15:50:23.094Z",
           "mode": "curated-vault",
           "sources": [
             "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"

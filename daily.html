@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="QZ Daily Challenge & 60s Quick Blitz — Play today's 10-question seeded Daily Challenge, climb the leaderboard, and test your speed.">
+  <title>Daily Challenge &amp; 60s Blitz — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main">
+      <div id="qzInlineMount" class="hidden" style="padding-top:8px"></div>
+      <div id="qzDailyPageContent">
+        <div class="qz-sec-head" style="margin-bottom:20px">
+          <div>
+            <span class="qz-eyebrow"><span class="qz-dot"></span> DAILY PUZZLE &amp; SPEED RUNS</span>
+            <h2 style="margin-top:6px">Daily Challenge &amp; 60s Blitz</h2>
+            <p>Same deterministic 10-question puzzle for everyone today, plus rapid-fire 60-second Blitz.</p>
+          </div>
+        </div>
+
+        <section class="qz-daily-grid" aria-label="Daily Challenge and Quick Blitz">
+          <article class="qz-daily-card">
+            <div class="qz-daily-top">
+              <div style="flex:1;min-width:220px">
+                <span class="qz-eyebrow" style="color:var(--iris)"><span class="qz-dot" style="background:var(--iris-solid);box-shadow:0 0 0 2px var(--iris-dim)"></span> DAILY CHALLENGE · <span id="qzDailyDateLabel">TODAY</span></span>
+                <h2 style="margin:8px 0 6px;font-family:var(--font-display);font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.1">10 Seeded Mixed Questions</h2>
+                <p class="qz-muted" style="margin:0;font-size:.9rem">Keeps your streak alive with real explanations &amp; a shareable spoiler-free emoji scorecard.</p>
+              </div>
+              <div class="qz-daily-side-col">
+                <div class="qz-daily-cal" id="qzDailyCalBadge" aria-hidden="true">
+                  <small id="qzDailyCalMon">DEC</small>
+                  <strong id="qzDailyCalDay">24</strong>
+                </div>
+                <div id="qzDailyStatusPill"></div>
+              </div>
+            </div>
+            <div class="qz-daily-slots" id="qzDailySlots" aria-label="10 daily question progress indicators"></div>
+            <div class="qz-daily-actions">
+              <button type="button" class="qz-btn primary" id="qzStartDailyBtn">✦ Play Today’s Challenge</button>
+              <button type="button" class="qz-btn secondary sm" id="qzViewDailyBoardBtn">🏆 Leaderboard</button>
+            </div>
+
+            <div id="qzDailyBoardPanel" class="qz-daily-board">
+              <div class="qz-progress-card-head">
+                <strong style="font-size:.92rem">Daily Leaderboard (<span id="qzBoardDate"></span>)</strong>
+                <div class="qz-daily-nick-row">
+                  <label for="qzDailyNick" class="qz-muted" style="font-size:.8rem">Nick:</label>
+                  <input id="qzDailyNick" class="qz-input qz-daily-nick-input" maxlength="24" placeholder="Your nickname">
+                </div>
+              </div>
+              <div class="qz-board-tabs">
+                <button type="button" class="qz-board-tab active" data-board-tab="local">On This Device</button>
+                <button type="button" class="qz-board-tab" data-board-tab="online">Online Board</button>
+              </div>
+              <div id="qzDailyBoardBody" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="qz-blitz-card">
+            <div>
+              <span class="qz-eyebrow" style="color:var(--flame)"><span class="qz-dot" style="background:var(--flame-solid);box-shadow:0 0 0 2px var(--flame-dim)"></span> SPEED RUN</span>
+              <div class="qz-blitz-ring">
+                <span class="qz-blitz-timer-badge">60s</span>
+                <h2 style="margin:0;font-family:var(--font-display);font-size:1.65rem;letter-spacing:-.03em;line-height:1.1">Quick Blitz</h2>
+              </div>
+              <p class="qz-muted" style="margin:8px 0 14px;font-size:.9rem">5 rapid-fire questions in 60 seconds flat. Chain fast answers for bonus Speed XP.</p>
+              <div id="qzBlitzBest" class="qz-chip gold" style="margin-bottom:14px">No blitz run yet</div>
+            </div>
+            <div style="display:grid;gap:10px">
+              <button type="button" class="qz-btn flame wide" id="qzLaunchBlitzCard">🔥 Start 60s Classic Blitz →</button>
+              <button type="button" class="qz-btn secondary wide" id="qzLaunchWebBlitzBtn">🌐 Live Internet 60s Blitz →</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="qz-section" aria-labelledby="otdPeekHeading">
+          <div class="qz-sec-head">
+            <div>
+              <span class="qz-eyebrow"><span class="qz-dot"></span> LIVE FROM WIKIPEDIA</span>
+              <h2 id="otdPeekHeading" style="margin-top:6px">Today in History</h2>
+              <p>Real events that happened on today’s calendar date — pulled live from the internet.</p>
+            </div>
+            <a class="qz-btn secondary sm" href="./explore.html">Explore Full Web Hub →</a>
+          </div>
+          <div id="qzDailyOtdGrid" class="qz-net-grid"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Daily Challenge &amp; Blitz</span>
+      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./arenas.html">Arenas</a> · <a href="./progress.html">Progress</a></span>
+    </footer>
+  </div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZData = window.QZData;
+      const QZEngine = window.QZEngine;
+      const QZInternet = window.QZInternet;
+      const esc = QZ.escapeHtml;
+
+      const inlineMount = document.getElementById('qzInlineMount');
+      const pageContent = document.getElementById('qzDailyPageContent');
+      let activeBoardTab = 'local';
+
+      function launchInlineQuiz(config) {
+        pageContent.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        const onExit = function () {
+          QZEngine.stopActive();
+          inlineMount.classList.add('hidden');
+          inlineMount.innerHTML = '';
+          pageContent.classList.remove('hidden');
+          refresh();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        QZEngine.mount(inlineMount, Object.assign({
+          backHref: './daily.html',
+          backLabel: '← Daily & Blitz',
+          onQuit: onExit
+        }, config, { onQuit: config.onQuit || onExit }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildDailyChallenge() {
+        const dateInfo = QZ.getDailyDateString();
+        const seeded = QZData.getDailyQuestionsForDate(dateInfo.key, 10);
+        launchInlineQuiz({
+          title: 'Daily Challenge · ' + dateInfo.label,
+          eyebrow: '✦ DAILY CHALLENGE · ' + dateInfo.key,
+          mode: 'daily',
+          subject: 'daily',
+          difficulty: 'daily',
+          questions: seeded,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#d4ff3f'
+        });
+      }
+
+      function buildQuickBlitz() {
+        const pool = QZ.prioritizeUnseen(QZData.getBlitzPool());
+        const picked = QZ.shuffle(pool).slice(0, 5);
+        launchInlineQuiz({
+          title: '60s Quick Blitz',
+          eyebrow: '🔥 60-SECOND BLITZ · 5 QUESTIONS',
+          mode: 'blitz',
+          subject: 'mixed',
+          difficulty: 'blitz',
+          questions: picked,
+          totalTimeLimit: 60,
+          timerPerQ: 0,
+          enableLifelines: false,
+          accent: '#ff6b35'
+        });
+      }
+
+      function buildLiveWebBlitz() {
+        QZDailyWeb.loadPack({ topic: 'mixed', count: 5, freshRandom: true }).then(pack => {
+          launchInlineQuiz({
+            title: '60s Live Internet Blitz',
+            eyebrow: '🌐 LIVE WEB BLITZ · 60 SEC',
+            mode: 'web-topic',
+            subject: 'general',
+            difficulty: 'web',
+            questions: pack.questions,
+            totalTimeLimit: 60,
+            timerPerQ: 0,
+            enableLifelines: false,
+            accent: '#d4ff3f',
+            onRestart: buildLiveWebBlitz
+          });
+        });
+      }
+
+      function renderDailyState() {
+        const dateInfo = QZ.getDailyDateString();
+        const p = QZ.getProfile();
+        const doneToday = p.dailyChallengeDates.includes(dateInfo.key);
+        const todayBest = p.dailyChallengeBest && p.dailyChallengeBest.key === dateInfo.key ? p.dailyChallengeBest : null;
+
+        document.getElementById('qzDailyDateLabel').textContent = dateInfo.label;
+        document.getElementById('qzBoardDate').textContent = dateInfo.key;
+        const nowD = new Date();
+        document.getElementById('qzDailyCalMon').textContent = nowD.toLocaleDateString(undefined, { month: 'short' }).toUpperCase();
+        document.getElementById('qzDailyCalDay').textContent = String(nowD.getDate()).padStart(2, '0');
+
+        const pill = document.getElementById('qzDailyStatusPill');
+        const startBtn = document.getElementById('qzStartDailyBtn');
+        const slotsEl = document.getElementById('qzDailySlots');
+        if (doneToday && todayBest) {
+          pill.innerHTML = '<span class="qz-chip ok">✓ Done today · ' + todayBest.score + '/' + todayBest.total + '</span>';
+          startBtn.textContent = '↻ Replay Daily Challenge';
+          const filled = Math.max(0, Math.min(10, Number(todayBest.score) || 0));
+          slotsEl.innerHTML = Array.from({ length: 10 }, (_, i) => '<span class="qz-daily-slot' + (i < filled ? ' filled' : '') + '"></span>').join('');
+        } else {
+          pill.innerHTML = '<span class="qz-chip gold">🔥 ' + p.dailyStreak + ' day streak</span>';
+          startBtn.textContent = '✦ Play Today’s Challenge';
+          slotsEl.innerHTML = Array.from({ length: 10 }, (_, i) => '<span class="qz-daily-slot' + (i < 2 ? ' filled' : '') + '"></span>').join('');
+        }
+        document.getElementById('qzBlitzBest').textContent = p.blitzBestScore > 0 ? '🏆 Blitz Best: ' + p.blitzBestScore + '/5' : 'No blitz run yet';
+      }
+
+      async function renderDailyBoard() {
+        const body = document.getElementById('qzDailyBoardBody');
+        const dateInfo = QZ.getDailyDateString();
+        if (activeBoardTab === 'local') {
+          const entries = QZ.getDailyLocalBoard(dateInfo.key);
+          if (!entries.length) {
+            body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">No local scores for today yet. Play today’s Daily Challenge to set the first score!</p>';
+            return;
+          }
+          body.innerHTML = '<div class="qz-board-list">' + entries.map((e, i) =>
+            '<div class="qz-board-row"><strong>#' + (i + 1) + ' ' + esc(e.name) + '</strong><span class="qz-chip accent">' + e.score + '/' + e.total + ' · ' + (e.timeSec || 0) + 's</span></div>'
+          ).join('') + '</div>';
+          return;
+        }
+        body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">Checking online leaderboard…</p>';
+        const data = await QZ.fetchOnlineDailyBoard(dateInfo.key);
+        if (!data.online) {
+          body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">Online leaderboard is currently offline — showing your local scores instead.</p>';
+          return;
+        }
+        if (!data.entries.length) {
+          body.innerHTML = '<p class="qz-muted-note" style="margin:6px 0">No online entries yet today — play and submit yours!</p>';
+          return;
+        }
+        body.innerHTML = '<div class="qz-board-list">' + data.entries.map((e, i) =>
+          '<div class="qz-board-row"><strong>#' + (i + 1) + ' ' + esc(e.name) + '</strong><span class="qz-chip accent">' + Number(e.score) + '/10</span></div>'
+        ).join('') + '</div>';
+      }
+
+      async function renderOnThisDayPeek() {
+        const grid = document.getElementById('qzDailyOtdGrid');
+        try {
+          const otd = await QZInternet.getOnThisDayBundle(new Date());
+          grid.innerHTML = (otd.events || []).slice(0, 6).map(ev =>
+            '<article class="qz-card qz-net-card">' +
+              '<span class="qz-chip accent" style="align-self:flex-start">' + esc(ev.tag) + '</span>' +
+              '<h3>' + esc(ev.title) + '</h3>' +
+              '<p class="qz-muted">' + esc(ev.summary) + '</p>' +
+              '<div class="qz-net-card-foot"><a class="qz-source-link sm" style="margin:0" href="' + esc(ev.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(ev.source) + ' ↗</a></div>' +
+            '</article>'
+          ).join('');
+        } catch { grid.innerHTML = ''; }
+      }
+
+      function refresh() {
+        renderDailyState();
+        renderDailyBoard();
+      }
+
+      QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Home', brandSub: '/ DAILY' });
+      document.getElementById('qzStartDailyBtn').addEventListener('click', buildDailyChallenge);
+      document.getElementById('qzLaunchBlitzCard').addEventListener('click', buildQuickBlitz);
+      document.getElementById('qzLaunchWebBlitzBtn').addEventListener('click', buildLiveWebBlitz);
+      document.getElementById('qzViewDailyBoardBtn').addEventListener('click', () => document.getElementById('qzDailyBoardPanel').classList.toggle('hidden'));
+
+      const nickInput = document.getElementById('qzDailyNick');
+      nickInput.value = QZ.getProfile().playerName || '';
+      nickInput.addEventListener('change', () => {
+        QZ.setPlayerName(nickInput.value);
+        QZ.toast('Leaderboard nickname saved!', 'success');
+      });
+
+      document.querySelectorAll('[data-board-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeBoardTab = tab.getAttribute('data-board-tab');
+          document.querySelectorAll('[data-board-tab]').forEach(t => t.classList.toggle('active', t === tab));
+          renderDailyBoard();
+        });
+      });
+      document.addEventListener('qz:toast', e => QZ.toast(e.detail.msg, e.detail.type));
+      document.addEventListener('qz:profile-updated', refresh);
+
+      refresh();
+      renderOnThisDayPeek();
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>

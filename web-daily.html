@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="QZ Daily Web Quiz — Fresh daily quizzes generated every day from Wikipedia, On This Day, Open Trivia DB, and NASA with source links so you learn while you play.">
+  <title>Daily Web Quiz — QZ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./qz-shared.css">
+  <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+  <a class="qz-skip" href="#main">Skip to content</a>
+  <div class="qz-shell">
+    <header class="qz-header" id="qzHeader"></header>
+    <main id="main">
+      <div id="qzInlineMount" class="hidden" style="padding-top:8px"></div>
+      <div id="qzWebDailyContent"></div>
+    </main>
+    <footer class="qz-footer">
+      <span>© 2026 QZ Quiz Arena · Daily Internet Learn &amp; Play</span>
+      <span><a href="./index.html">Home</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Arenas</a> · <a href="./progress.html">Progress</a></span>
+    </footer>
+  </div>
+
+  <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
+  <script src="./js/qz-core.js" data-qz-core></script>
+  <script src="./js/qz-engine.js" data-qz-core></script>
+  <script>
+    (function () {
+      'use strict';
+      const QZ = window.QZ;
+      const QZData = window.QZData;
+      const QZEngine = window.QZEngine;
+      const QZDailyWeb = window.QZDailyWeb;
+      const QZWebGen = window.QZWebGen;
+      const QZInternet = window.QZInternet;
+      const esc = QZ.escapeHtml;
+
+      const inlineMount = document.getElementById('qzInlineMount');
+      const content = document.getElementById('qzWebDailyContent');
+      let webLaunching = false;
+      let liveArticles = [];
+
+      function launchInlineQuiz(config) {
+        content.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        const onExit = function () {
+          QZEngine.stopActive();
+          inlineMount.classList.add('hidden');
+          inlineMount.innerHTML = '';
+          content.classList.remove('hidden');
+          renderPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        QZEngine.mount(inlineMount, Object.assign({
+          backHref: './web-daily.html',
+          backLabel: '← Daily Web',
+          onQuit: onExit
+        }, config, { onQuit: config.onQuit || onExit }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function launchWebQuiz(topicKey, freshRandom) {
+        if (webLaunching) return;
+        webLaunching = true;
+        const topicObj = (QZDailyWeb.getTopics() || []).find(t => t.key === topicKey);
+        const topicLabel = topicObj ? (topicObj.icon + ' ' + topicObj.label) : '🌐 Daily Web Quiz';
+        const count = topicKey === 'mixed' ? 10 : 5;
+
+        content.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        inlineMount.innerHTML =
+          '<div class="qz-shell-narrow">' +
+            '<div class="qz-card qz-ticket-card" style="text-align:center;padding:clamp(28px,5vw,46px 20px)">' +
+              '<div style="font-size:2.5rem;margin-bottom:10px">🌐</div>' +
+              '<span class="qz-eyebrow"><span class="qz-dot"></span> DAILY INTERNET WORKER</span>' +
+              '<h2 style="margin:8px 0 8px;font-family:var(--font-display);font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.04em">' + esc(topicLabel) + '</h2>' +
+              '<p class="qz-muted" style="margin:0 0 18px">Pulling fresh educational facts from Wikipedia, Today in History, Open Trivia &amp; NASA…</p>' +
+              '<button type="button" class="qz-btn secondary sm" id="qzCancelWebLoad">← Cancel</button>' +
+            '</div>' +
+          '</div>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        let cancelled = false;
+        inlineMount.querySelector('#qzCancelWebLoad').addEventListener('click', function () {
+          cancelled = true; webLaunching = false;
+          inlineMount.classList.add('hidden'); inlineMount.innerHTML = ''; content.classList.remove('hidden');
+        });
+
+        QZDailyWeb.loadPack({ topic: topicKey, count: count, freshRandom: !!freshRandom })
+          .then(function (pack) {
+            webLaunching = false;
+            if (cancelled) return;
+            const qs = (pack && pack.questions && pack.questions.length) ? pack.questions : QZData.getDailyQuestionsForDate(QZ.getDailyDateString().key, count);
+            if (QZWebGen && qs.length) QZWebGen.rememberSeenIds(qs.map(q => q.id));
+            const srcTag = (pack && pack.sources && pack.sources[0]) ? pack.sources[0] : 'Wikipedia & NASA';
+            launchInlineQuiz({
+              title: (topicKey === 'mixed' ? (freshRandom ? 'Fresh Live Web Quiz' : 'Daily Web Learn & Play') : topicLabel) + ' · ' + qs.length + ' Qs',
+              eyebrow: '🌐 FRESH FROM THE WEB · ' + srcTag.toUpperCase(),
+              mode: freshRandom || topicKey !== 'mixed' ? 'web-topic' : 'daily-web',
+              subject: 'general',
+              difficulty: 'web',
+              questions: qs,
+              timerPerQ: 0,
+              enableLifelines: true,
+              accent: '#d4ff3f',
+              onRestart: function () { launchWebQuiz(topicKey, true); }
+            });
+          })
+          .catch(function () {
+            webLaunching = false;
+            if (!cancelled) launchWebQuiz('mixed', false);
+          });
+      }
+
+      function launchQuizOnArticles(articles, title) {
+        const qs = QZInternet.synthesizeQuizFromArticles(articles, title, 8, 'general');
+        if (!qs.length) {
+          QZ.toast('Gathering more facts first — tap Fetch More Live Facts!', 'info');
+          return;
+        }
+        launchInlineQuiz({
+          title: 'Web Knowledge Quiz · ' + title,
+          eyebrow: '📡 LIVE INTERNET QUIZ',
+          mode: 'web-topic',
+          subject: 'general',
+          difficulty: 'web',
+          questions: qs,
+          timerPerQ: 0,
+          enableLifelines: true,
+          accent: '#d4ff3f',
+          onRestart: function () { launchQuizOnArticles(articles, title); }
+        });
+      }
+
+      function renderArticlesGrid(articles) {
+        const grid = document.getElementById('qzWebFeedGrid');
+        if (!grid) return;
+        grid.innerHTML = articles.slice(0, 12).map(function (a, idx) {
+          const imgHtml = a.image
+            ? '<img class="qz-net-thumb" src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+            : '<div class="qz-net-thumb-fallback" aria-hidden="true">' + (a.icon || '🌐') + '</div>';
+          return (
+            '<article class="qz-card qz-net-card">' +
+              '<div class="qz-net-card-top">' +
+                imgHtml +
+                '<div style="min-width:0;flex:1">' +
+                  '<span class="qz-chip" style="font-size:.68rem;margin-bottom:4px">' + esc(a.tag || a.source || 'Web') + '</span>' +
+                  '<h3>' + esc(a.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<p class="qz-muted">' + esc(a.summary) + '</p>' +
+              '<div class="qz-net-card-foot">' +
+                (a.url ? '<a class="qz-source-link sm" style="margin:0" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(a.source || 'Read') + ' ↗</a>' : '') +
+                '<button type="button" class="qz-btn primary sm" data-quiz-art="' + idx + '">⚡ Quiz on This</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-quiz-art]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const art = articles[Number(btn.getAttribute('data-quiz-art'))];
+            const related = articles.filter(a => a.id === art.id || a.tag === art.tag || a.source === art.source).slice(0, 8);
+            const mix = related.length >= 4 ? related : [art, ...articles.filter(a => a.id !== art.id).slice(0, 7)];
+            launchQuizOnArticles(mix, art.title.slice(0, 32));
+          });
+        });
+      }
+
+      function renderPage() {
+        const p = QZ.getProfile();
+        const dateInfo = QZ.getDailyDateString();
+        const status = QZDailyWeb.getStatus();
+        const topics = QZDailyWeb.getTopics();
+
+        content.innerHTML =
+          '<section class="qz-web-banner" aria-labelledby="wdTitle">' +
+            '<div class="qz-web-banner-head">' +
+              '<div class="qz-web-banner-title">' +
+                '<span class="qz-eyebrow"><span class="qz-dot"></span> DAILY INTERNET WORKER · ' + esc(dateInfo.label.toUpperCase()) + '</span>' +
+                '<h2 id="wdTitle">Fresh From the Web</h2>' +
+                '<p class="qz-muted" style="margin:0;font-size:.92rem;max-width:620px">Generated daily from Wikipedia, On This Day, Open Trivia DB, NASA APOD, REST Countries &amp; Open Library — with real explanations and clickable source links on every question.</p>' +
+              '</div>' +
+              '<div class="qz-web-status-stack">' +
+                '<span class="qz-chip accent">● WEB PACK · ' + esc(dateInfo.key) + '</span>' +
+                '<span class="qz-chip" id="qzWebCountdownChip">' + esc(status.countdown || 'New drop at 00:00 UTC') + '</span>' +
+                '<span class="qz-chip gold">🧠 ' + (p.webFactsLearned || 0) + ' facts learned</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="qz-web-source-row" id="qzWebSourcesRow">' +
+              '<span class="qz-web-pill">📚 Wikipedia</span>' +
+              '<span class="qz-web-pill">📜 On This Day</span>' +
+              '<span class="qz-web-pill">🚀 NASA APOD</span>' +
+              '<span class="qz-web-pill">🌍 REST Countries (250+)</span>' +
+              '<span class="qz-web-pill">📖 Open Library</span>' +
+              '<span class="qz-web-pill">🌐 Open Trivia (22 cats)</span>' +
+            '</div>' +
+            '<div class="qz-daily-actions">' +
+              '<button type="button" class="qz-btn primary" id="qzPlayDailyWebBtn">🌐 Play Today’s Web Quiz (10 Explained Qs)</button>' +
+              '<button type="button" class="qz-btn flame" id="qzFreshWebBtn">⚡ Generate Fresh Live Quiz</button>' +
+              '<a class="qz-btn secondary" href="./explore.html">📡 Deep Internet Explorer →</a>' +
+            '</div>' +
+            '<div class="qz-web-topic-grid" id="qzWebTopicGrid">' +
+              '<span class="qz-web-topic-label">Pick a learning track · instant 5-question web quiz</span>' +
+              topics.map(t => '<button type="button" class="qz-web-topic-btn" data-web-topic="' + esc(t.key) + '">' + t.icon + ' ' + esc(t.label) + '</button>').join('') +
+            '</div>' +
+          '</section>' +
+
+          '<section class="qz-section" style="margin-top:22px" aria-labelledby="webFeedHeading">' +
+            '<div class="qz-sec-head">' +
+              '<div>' +
+                '<h2 id="webFeedHeading">Live Web Knowledge Feed</h2>' +
+                '<p>Fresh articles, history events, and discoveries pulled right from the internet — tap any card to read or quiz yourself.</p>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button type="button" class="qz-btn primary sm" id="qzQuizVisibleFeed">⚡ Quiz Me on These Facts</button>' +
+                '<button type="button" class="qz-btn secondary sm" id="qzRefreshFeedBtn">↻ Fetch More Live Facts</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="qzWebFeedGrid" class="qz-net-grid"></div>' +
+          '</section>' +
+
+          '<section class="qz-section" id="qzArchiveSection" style="margin-top:28px"></section>';
+
+        document.getElementById('qzPlayDailyWebBtn').addEventListener('click', () => { QZ.sound.play('click'); launchWebQuiz('mixed', false); });
+        document.getElementById('qzFreshWebBtn').addEventListener('click', () => { QZ.sound.play('click'); launchWebQuiz('mixed', true); });
+        content.querySelectorAll('[data-web-topic]').forEach(btn => {
+          btn.addEventListener('click', () => { QZ.sound.play('click'); launchWebQuiz(btn.getAttribute('data-web-topic'), false); });
+        });
+        document.getElementById('qzQuizVisibleFeed').addEventListener('click', () => launchQuizOnArticles(liveArticles, 'Today’s Web Feed'));
+        document.getElementById('qzRefreshFeedBtn').addEventListener('click', () => loadLiveFeed(true));
+
+        loadLiveFeed(false);
+        loadArchive();
+      }
+
+      async function loadLiveFeed(fresh) {
+        const grid = document.getElementById('qzWebFeedGrid');
+        if (grid && fresh) grid.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">Fetching fresh articles from Wikipedia, On This Day &amp; NASA…</div>';
+        try {
+          const sec = await QZInternet.getSectionKnowledge('daily', { fresh: !!fresh, limit: 14, allowBundled: !fresh });
+          liveArticles = (sec && sec.articles) ? sec.articles : [];
+          const srcRow = document.getElementById('qzWebSourcesRow');
+          if (srcRow && sec && sec.sources && sec.sources.length) {
+            srcRow.innerHTML = sec.sources.map(s => '<span class="qz-web-pill">✓ ' + esc(s) + '</span>').join('') + '<span class="qz-web-pill">🔗 Clickable citations</span>';
+          }
+          renderArticlesGrid(liveArticles);
+        } catch {
+          liveArticles = [].concat(QZInternet.ENCYCLOPEDIA_VAULT.space, QZInternet.ENCYCLOPEDIA_VAULT.general);
+          renderArticlesGrid(liveArticles);
+        }
+      }
+
+      async function loadArchive() {
+        const sec = document.getElementById('qzArchiveSection');
+        if (!sec) return;
+        try {
+          const r = await fetch('./data/daily-archive.json');
+          const d = r.ok ? await r.json() : null;
+          const packs = (d && Array.isArray(d.packs)) ? d.packs : [];
+          if (!packs.length) { sec.innerHTML = ''; return; }
+          sec.innerHTML =
+            '<div class="qz-sec-head"><div><h2>7-Day Daily Web Archive</h2><p>Missed a day? Replay any previous internet-generated daily pack.</p></div></div>' +
+            '<div class="qz-arena-grid">' +
+              packs.slice(0, 7).map((pk, i) =>
+                '<article class="qz-arena-card" style="--arena-color:#38bdf8">' +
+                  '<div class="qz-arena-top"><span class="qz-arena-icon" style="--arena-color:#38bdf8;font-family:var(--font-mono);font-size:.85rem">' + esc(pk.date.slice(5)) + '</span><span class="qz-chip">' + (pk.mixed?.questions?.length || 10) + ' Qs</span></div>' +
+                  '<h3>Daily Pack · ' + esc(pk.date) + '</h3>' +
+                  '<p>' + esc((pk.sources || []).join(' · ')) + '</p>' +
+                  '<div class="qz-arena-foot"><button type="button" class="qz-btn primary sm" data-arch-idx="' + i + '">Play Pack →</button></div>' +
+                '</article>'
+              ).join('') +
+            '</div>';
+          sec.querySelectorAll('[data-arch-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pk = packs[Number(btn.getAttribute('data-arch-idx'))];
+              if (!pk || !pk.mixed) return;
+              launchInlineQuiz({
+                title: 'Archived Web Pack · ' + pk.date,
+                eyebrow: '📚 ARCHIVE · ' + pk.date,
+                mode: 'daily-web',
+                subject: 'general',
+                difficulty: 'web',
+                questions: pk.mixed.questions,
+                timerPerQ: 0,
+                enableLifelines: true,
+                accent: '#38bdf8'
+              });
+            });
+          });
+        } catch { sec.innerHTML = ''; }
+      }
+
+      QZ.renderHeader(document.getElementById('qzHeader'), { backHref: './index.html', backLabel: 'Home', brandSub: '/ DAILY WEB' });
+      document.addEventListener('qz:toast', e => QZ.toast(e.detail.msg, e.detail.type));
+      document.addEventListener('qz:profile-updated', () => { if (!content.classList.contains('hidden')) renderPage(); });
+      renderPage();
+    })();
+  </script>
+  <script src="./qz-spa.js" data-qz-spa-router></script>
+</body>
+</html>
