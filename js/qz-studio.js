@@ -154,7 +154,7 @@
 
       const resultHtml = createdResult
         ? '<div class="qz-ticket-card" style="margin-bottom:20px" id="qzCreatedCard">' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
+            '<div class="qz-progress-card-head" style="align-items:flex-start;gap:12px;margin-bottom:12px">' +
               '<div>' +
                 '<span class="qz-eyebrow" style="color:var(--ok-line)">✓ QUIZ PUBLISHED</span>' +
                 '<h2 style="margin:4px 0 6px;font-size:1.4rem;color:var(--ok-text)">' + esc(createdResult.title) + ' is ready to share!</h2>' +
@@ -193,7 +193,7 @@
                 '<label for="stDesc">Short description (optional)</label>' +
                 '<input id="stDesc" class="qz-input" maxlength="200" value="' + esc(state.description) + '" placeholder="e.g. 5 quick questions for Friday study group">' +
               '</div>' +
-              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">' +
+              '<div class="qz-studio-meta-grid">' +
                 '<div class="qz-field">' +
                   '<label for="stTimer">Timer per question</label>' +
                   '<select id="stTimer" class="qz-select">' +

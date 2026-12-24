@@ -637,7 +637,7 @@ function App() {
                   <strong>Active live session found!</strong>{' '}
                   <span className="muted">Rejoin room #{savedSession.roomId.slice(0, 6)}… as {savedSession.name}.</span>
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div className="resume-actions">
                   <button className="btn sm" onClick={resumeSession} disabled={busy}>Reconnect →</button>
                   <button className="btn secondary sm" onClick={() => { try { localStorage.removeItem(SESSION_KEY); } catch {} setSavedSession(null); }}>Dismiss</button>
                 </div>
@@ -888,7 +888,7 @@ function App() {
                     </div>
                   )}
                   {isHost ? (
-                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
+                    <div className="qz-action-row" style={{ marginTop: 14 }}>
                       <button className="btn" style={{ flex: 1 }} disabled={busy || room.players.length === 0} onClick={start}>
                         Start game <ArrowRight size={17} />
                       </button>
@@ -1182,7 +1182,7 @@ function App() {
                     </>
                   );
                 })()}
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <div className="qz-action-row">
                   <button className="btn" style={{ flex: 1 }} onClick={startPartyMatch}><RotateCcw size={16} /> Instant Rematch</button>
                   <button className="btn secondary" onClick={() => setView('party-setup')}>Change Players / Pack</button>
                 </div>
@@ -1264,7 +1264,7 @@ function App() {
                 <div className="results-icon"><Trophy size={28} /></div>
                 <h2>{arcadeScore.toLocaleString()} points!</h2>
                 <p>{arcadeCorrect} / {arcadeDeck.length} correct · Best streak: 🔥 {arcadeBestStreak} · Clutch 2× finale included</p>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+                <div className="qz-action-row" style={{ marginTop: 18 }}>
                   <button className="btn" style={{ flex: 1 }} onClick={() => startSoloArcade(arcadePackId)}><RotateCcw size={16} /> Play Again</button>
                   <button className="btn secondary" onClick={resetHome}>Try another mode</button>
                 </div>
@@ -1276,7 +1276,7 @@ function App() {
 
       <footer>
         <span>QZ LIVE <span className="muted">/ PLAY TOGETHER</span></span>
-        <span>Made for curious minds <span style={{ color: 'var(--mint)' }}>✳</span></span>
+        <span>Made for curious minds <span style={{ color: 'var(--volt)' }}>✳</span></span>
       </footer>
     </main>
   );
