@@ -115,10 +115,16 @@
       const nextDoc = new DOMParser().parseFromString(html, 'text/html');
       if (!nextDoc.body || id !== navigationId) return;
       if (push) history.pushState({ qzSpa: true }, '', destination.href);
+      try { if (window.QZEngine && typeof window.QZEngine.stopActive === 'function') window.QZEngine.stopActive(); } catch (e) {}
       syncHead(nextDoc, destination);
       copyBodyAttributes(nextDoc.body);
       document.body.replaceChildren(...[...nextDoc.body.childNodes].map(node => document.importNode(node, true)));
-      await runPageScripts(document.body, destination);
+      window.__qzIsSpaNav = true;
+      try {
+        await runPageScripts(document.body, destination);
+      } finally {
+        window.__qzIsSpaNav = false;
+      }
       if (id !== navigationId) return;
       if (destination.hash) {
         requestAnimationFrame(() => {

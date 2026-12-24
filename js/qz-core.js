@@ -68,21 +68,29 @@
 
   function formatDateShort(dayKey) {
     try {
-      const parts = dayKey.split('-').map(Number);
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      const key = dayKey || todayKey();
+      const parts = String(key).split('-').map(Number);
+      if (parts.length === 3 && parts.every(function (n) { return !isNaN(n); })) {
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) || key;
+      }
+      return new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     } catch (e) {
-      return dayKey;
+      return String(dayKey || 'Today');
     }
   }
 
   function formatDateLong(dayKey) {
     try {
-      const parts = dayKey.split('-').map(Number);
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      const key = dayKey || todayKey();
+      const parts = String(key).split('-').map(Number);
+      if (parts.length === 3 && parts.every(function (n) { return !isNaN(n); })) {
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) || key;
+      }
+      return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     } catch (e) {
-      return dayKey;
+      return String(dayKey || 'Today');
     }
   }
 
@@ -284,7 +292,8 @@
   }
 
   function getDailyDateString() {
-    return { key: todayKey(), label: formatDateLong() };
+    const key = todayKey();
+    return { key: key, label: formatDateLong(key) };
   }
 
   function getRank(xp) {
@@ -1317,6 +1326,20 @@
     }
   }
 
+  function renderFooter(target) {
+    if (!target) return;
+    target.innerHTML = `
+      <span>© ${new Date().getFullYear()} QZ Quiz Arena · Fresh Live Web Quizzes</span>
+      <span>
+        <a href="./index.html">Home</a> ·
+        <a href="./web-daily.html">Daily Web</a> ·
+        <a href="./daily.html">Daily Challenge</a> ·
+        <a href="./explore.html">Explore Web</a> ·
+        <a href="./arenas.html">Arenas</a>
+      </span>
+    `;
+  }
+
   // Initialize immediately
   applyTheme(getTheme());
   bindGlobalKeys();
@@ -1375,6 +1398,7 @@
     openModal: openModal,
     closeModal: closeModal,
     renderHeader: renderHeader,
+    renderFooter: renderFooter,
     openStatsDrawer: openStatsDrawer,
     openMistakesDrawer: openMistakesDrawer,
     ACHIEVEMENTS: ACHIEVEMENTS

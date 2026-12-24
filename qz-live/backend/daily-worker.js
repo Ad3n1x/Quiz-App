@@ -44,7 +44,7 @@ export async function getDailyQuizPack({ topic = 'mixed', count = 10, refresh = 
     const bundled = loadBundledPackFromDisk();
     if (bundled && bundled.date === today) {
       const candidate = safeTopic === 'mixed' ? bundled.mixed : (bundled.topics && bundled.topics[safeTopic]);
-      if (candidate && Array.isArray(candidate.questions) && candidate.questions.length >= safeCount) {
+      if (candidate && candidate.mode === 'live-web' && Array.isArray(candidate.questions) && candidate.questions.length >= safeCount) {
         const pack = { ...candidate, questions: candidate.questions.slice(0, safeCount), sourceWorker: 'github-actions-cron' };
         TOPIC_CACHE.set(cacheKey, pack);
         lastRunAt = bundled.generatedAt || new Date().toISOString();
@@ -60,7 +60,8 @@ export async function getDailyQuizPack({ topic = 'mixed', count = 10, refresh = 
       topic: safeTopic,
       count: safeCount,
       timeoutMs: refresh ? 5000 : 4000,
-      allowNetwork: true
+      allowNetwork: true,
+      freshRandom: !!refresh
     });
     pack.sourceWorker = 'live-server-worker';
     TOPIC_CACHE.set(cacheKey, pack);
@@ -74,15 +75,16 @@ export async function getDailyQuizPack({ topic = 'mixed', count = 10, refresh = 
     return pack;
   } catch (err) {
     lastError = String(err?.message || err);
-    const fallbackQs = webGen.getCuratedVaultQuestions(safeTopic, safeCount, today);
     return {
       date: today,
       topic: safeTopic,
       generatedAt: new Date().toISOString(),
-      mode: 'curated-vault',
-      sourceWorker: 'server-fallback',
-      sources: ['QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)'],
-      questions: fallbackQs
+      mode: 'offline-notice',
+      sourceWorker: 'server-offline',
+      offline: true,
+      offlineNotice: 'Live web feeds are temporarily unreachable. Please retry in a moment!',
+      sources: [],
+      questions: []
     };
   }
 }

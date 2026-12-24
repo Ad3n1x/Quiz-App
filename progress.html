@@ -210,12 +210,12 @@
 
       document.getElementById('qzDrillMissedBtn').addEventListener('click', () => {
         const missed = QZ.shuffle(QZ.getProfile().missed);
-        if (!missed.length) return QZ.toast('Your Mistakes Book is empty! Great job — try an Arena or Daily Web Quiz.', 'info');
+        if (!missed.length) return QZ.toast('Your Mistakes Book is empty — great work! Play a fresh web quiz to challenge yourself.', 'info');
         launchDrill(missed, 'Mistakes Book Drill', '🎯 WEAK SPOTS · LEITNER REVIEW', 'mistakes');
       });
       document.getElementById('qzDrillBookmarksBtn').addEventListener('click', () => {
         const bms = QZ.shuffle(QZ.getProfile().bookmarks);
-        if (!bms.length) return QZ.toast('Tap ☆ bookmark during any quiz to save tricky questions here!', 'info');
+        if (!bms.length) return QZ.toast('No saved bookmarks yet — tap the ☆ star on any question during a quiz to save it here!', 'info');
         launchDrill(bms, 'Bookmarked Questions', '★ SAVED REVIEW', 'review');
       });
       document.getElementById('qzOpenFullStats').addEventListener('click', QZ.openStatsDrawer);

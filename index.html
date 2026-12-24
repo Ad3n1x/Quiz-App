@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c10">
-  <meta name="description" content="QZ — Think fast. Prove it. Dedicated pages for Daily Web Quizzes, Live Internet Knowledge Explorer, Daily Challenge & Blitz, 12 Quiz Arenas, Progress, Studio & Live Multiplayer.">
-  <meta property="og:title" content="QZ — Think fast. Prove it.">
-  <meta property="og:description" content="Play fresh daily internet quizzes, explore millions of Wikipedia/NASA/Countries facts, challenge friends in Live Rooms, and master 6 arenas.">
+  <meta name="description" content="QZ — Fresh quizzes pulled straight from the internet every time. Daily Web Quiz, Live Internet Explorer, Daily Challenge & Blitz, 6 Subject Arenas, Progress, Studio & Live Multiplayer.">
+  <meta property="og:title" content="QZ — Fresh Quizzes From the Internet Every Day">
+  <meta property="og:description" content="No old default questions — play fresh quizzes straight from Wikipedia, Today in History, NASA, 250+ countries & live trivia.">
   <meta property="og:type" content="website">
-  <title>QZ — Think fast. Prove it.</title>
+  <title>QZ — Fresh Quizzes From the Internet Every Day</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./qz-shared.css">
   <script>
@@ -31,17 +31,17 @@
       <div id="qzHubContent">
         <div id="qzDuelBanner" class="hidden" style="margin-bottom:14px"></div>
 
-        <!-- Compact Single-Viewport Hero -->
+        <!-- Welcoming, Clear Hero -->
         <section class="qz-hero qz-hero-compact" aria-labelledby="heroTitle">
           <div class="qz-hero-copy-col">
-            <span class="qz-eyebrow"><span class="qz-dot"></span> THE INTERNET-POWERED QUIZ ARENA</span>
-            <h1 id="heroTitle">Think fast.<br><em>Learn daily.</em></h1>
-            <p class="qz-hero-copy">Every section lives on its own dedicated page — packed with live info from <strong>Wikipedia</strong>, <strong>On This Day</strong>, <strong>NASA</strong>, <strong>250+ World Countries</strong>, <strong>Open Library</strong> &amp; <strong>Open Trivia</strong>.</p>
+            <span class="qz-eyebrow"><span class="qz-dot"></span> FRESH FROM THE INTERNET · ZERO BORING DEFAULTS</span>
+            <h1 id="heroTitle">Always new.<br><em>Always fun.</em></h1>
+            <p class="qz-hero-copy" id="qzHeroCopy">Pick a quiz and jump straight in — every question is pulled fresh from <strong>Wikipedia</strong>, <strong>Today in History</strong>, <strong>NASA</strong>, <strong>250+ countries</strong>, <strong>Open Library</strong> &amp; <strong>live trivia</strong>.</p>
 
             <div class="qz-hero-actions">
-              <button type="button" class="qz-btn primary" id="qzQuickPlayBtn">⚡ Quick Play (10 Mixed)</button>
-              <a class="qz-btn flame" href="./web-daily.html">🌐 Today’s Web Quiz</a>
-              <a class="qz-btn secondary" href="./explore.html">📡 Explore Internet</a>
+              <button type="button" class="qz-btn primary" id="qzQuickPlayBtn">⚡ Quick Play (10 Fresh Qs)</button>
+              <a class="qz-btn flame" href="./web-daily.html">🌐 Today’s Daily Web Quiz</a>
+              <a class="qz-btn secondary" href="./explore.html">📡 Explore &amp; Quiz Anything</a>
             </div>
 
             <div class="qz-hero-metrics" id="qzHeroMetrics"></div>
@@ -49,22 +49,33 @@
 
           <div class="qz-hero-art qz-hero-art-compact qz-card">
             <div class="qz-hero-visual-top">
-              <span class="qz-chip accent">● LIVE INTERNET PULSE</span>
-              <a class="qz-chip" href="./explore.html">Full Feed →</a>
+              <span class="qz-chip accent">● LIVE INTERNET PREVIEW</span>
+              <a class="qz-chip" href="./explore.html">Explore All →</a>
             </div>
             <div class="qz-home-pulse" id="qzHomePulse">
-              <div class="qz-muted" style="font-size:.86rem">Fetching today’s live Wikipedia &amp; NASA highlights…</div>
+              <div class="qz-muted" style="font-size:.86rem">Loading today’s live Wikipedia, History &amp; NASA highlights…</div>
             </div>
             <div class="qz-hero-demo" id="qzHeroDemo"></div>
           </div>
         </section>
 
-        <!-- Dedicated Section Pages Grid (ZERO Endless Scrolling — Click Any Card to Open Its Dedicated Page!) -->
-        <section class="qz-section" style="margin-top:18px" aria-labelledby="sectionsHeading">
+        <!-- Customer-Friendly Trust Strip -->
+        <div class="qz-trust-strip" style="margin-top:16px">
+          <div class="qz-trust-items">
+            <span>🌐 <strong>100% Fresh From the Web</strong> — no repetitive default questions</span>
+            <span>📚 <strong>Learn As You Play</strong> — clear explanations &amp; real links</span>
+            <span>⚡ <strong>Instant Play</strong> — no sign-up required</span>
+          </div>
+          <a class="qz-btn gold sm" href="./web-daily.html">Play Today’s Web Quiz →</a>
+        </div>
+
+        <!-- Clean Dedicated Section Pages Grid -->
+        <section class="qz-section" style="margin-top:20px" aria-labelledby="sectionsHeading">
           <div class="qz-sec-head" style="margin-bottom:14px">
             <div>
-              <span class="qz-eyebrow"><span class="qz-dot"></span> DEDICATED PAGES</span>
-              <h2 id="sectionsHeading" style="margin-top:4px">Choose a Page</h2>
+              <span class="qz-eyebrow"><span class="qz-dot"></span> EXPLORE &amp; PLAY</span>
+              <h2 id="sectionsHeading" style="margin-top:4px">What would you like to do today?</h2>
+              <p class="qz-muted" style="margin:4px 0 0">Every mode has its own clean page and pulls fresh content straight from the internet.</p>
             </div>
           </div>
 
@@ -72,21 +83,21 @@
             <a class="qz-portal-card" href="./web-daily.html" style="--portal-color:#d4ff3f">
               <div class="qz-portal-top">
                 <span class="qz-portal-icon">🌐</span>
-                <span class="qz-chip accent" id="qzPortalWebBadge">AUTO DAILY</span>
+                <span class="qz-chip accent" id="qzPortalWebBadge">FRESH DAILY</span>
               </div>
               <h3>Daily Web Quiz</h3>
-              <p>Fresh quizzes generated daily from Wikipedia, Today in History, NASA APOD &amp; Open Trivia — with source links on every question.</p>
-              <div class="qz-portal-foot"><span>7 Learning Tracks</span><strong>Open Page →</strong></div>
+              <p>Today’s fresh web quiz plus 7 instant topics (History, Space, Countries, Tech, Nature &amp; Africa) with real source links on every question.</p>
+              <div class="qz-portal-foot"><span>7 Live Topics</span><strong>Play Now →</strong></div>
             </a>
 
             <a class="qz-portal-card" href="./explore.html" style="--portal-color:#38bdf8">
               <div class="qz-portal-top">
                 <span class="qz-portal-icon">📡</span>
-                <span class="qz-chip">6 LIVE APIS</span>
+                <span class="qz-chip">LIVE WEB</span>
               </div>
               <h3>Internet Explorer</h3>
-              <p>Search any topic on Earth across 6.8M+ Wikipedia articles, 250+ Countries, NASA Space, Open Library &amp; 22 Trivia feeds — quiz anything!</p>
-              <div class="qz-portal-foot"><span>Unlimited Knowledge</span><strong>Open Page →</strong></div>
+              <p>Type ANY topic you’re curious about and we’ll pull fresh Wikipedia articles, books, space photos &amp; build a custom quiz on the spot.</p>
+              <div class="qz-portal-foot"><span>Quiz Any Topic</span><strong>Explore Web →</strong></div>
             </a>
 
             <a class="qz-portal-card" href="./daily.html" style="--portal-color:#8b7cff">
@@ -95,18 +106,18 @@
                 <span class="qz-chip gold" id="qzPortalDailyBadge">🔥 0d streak</span>
               </div>
               <h3>Daily Challenge &amp; Blitz</h3>
-              <p>Today’s 10-question seeded Daily Challenge, daily leaderboard, 60s Classic Blitz &amp; 60s Live Internet Blitz.</p>
-              <div class="qz-portal-foot"><span>Leaderboard + Speed</span><strong>Open Page →</strong></div>
+              <p>Build your daily streak with 10 fresh web questions, race the 60-second Blitz clock, and see how you stack up on the leaderboard.</p>
+              <div class="qz-portal-foot"><span>Daily Streak &amp; Speed</span><strong>Play Daily →</strong></div>
             </a>
 
             <a class="qz-portal-card" href="./arenas.html" style="--portal-color:#fbbf24">
               <div class="qz-portal-top">
                 <span class="qz-portal-icon">🏛️</span>
-                <span class="qz-chip">12 ARENAS</span>
+                <span class="qz-chip">6 SUBJECTS</span>
               </div>
-              <h3>Quiz Arenas</h3>
-              <p>Mathematics, Physics, Chemistry, General Knowledge, Biology, Tech &amp; Logic — every subject powered by live internet feeds.</p>
-              <div class="qz-portal-foot"><span>6 Subjects + Studio</span><strong>Open Page →</strong></div>
+              <h3>Subject Arenas</h3>
+              <p>Math, Physics, Chemistry, General Knowledge, Biology &amp; Tech — pick Easy, Medium, or Hard and get fresh web questions every time.</p>
+              <div class="qz-portal-foot"><span>Easy · Medium · Hard</span><strong>Choose Subject →</strong></div>
             </a>
 
             <a class="qz-portal-card" href="./progress.html" style="--portal-color:#34d399">
@@ -114,28 +125,55 @@
                 <span class="qz-portal-icon">📈</span>
                 <span class="qz-chip ok" id="qzPortalProgBadge">Lv. 1</span>
               </div>
-              <h3>Progress &amp; Weak Spots</h3>
-              <p>7-day activity chart, Mistakes Book drill, bookmarks, web facts learned, subject mastery &amp; full achievement gallery.</p>
-              <div class="qz-portal-foot"><span>Retention &amp; Badges</span><strong>Open Page →</strong></div>
+              <h3>My Progress &amp; Saved Facts</h3>
+              <p>See your level, daily streak chart, saved facts, bookmarked questions, and quick practice for any questions you missed.</p>
+              <div class="qz-portal-foot"><span>Personal Stats</span><strong>View Progress →</strong></div>
             </a>
 
             <a class="qz-portal-card" id="qzPortalLiveLink" href="./qz-live/index.html" style="--portal-color:#ff4d79">
               <div class="qz-portal-top">
                 <span class="qz-portal-icon">◉</span>
-                <span class="qz-chip">1–30 PLAYERS</span>
+                <span class="qz-chip">PLAY WITH FRIENDS</span>
               </div>
               <h3>Live Multiplayer</h3>
-              <p>Host real-time PIN rooms with 1-tap Daily Web Quiz packs, Offline Party Pass-and-Play &amp; Solo Live Arcade.</p>
-              <div class="qz-portal-foot"><span>Rooms &amp; Party Mode</span><strong>Open App →</strong></div>
+              <p>Start a live PIN room for up to 30 friends, pass-and-play on one device, or jump into Solo Live Arcade with fresh internet questions.</p>
+              <div class="qz-portal-foot"><span>Friends &amp; Solo</span><strong>Open Live →</strong></div>
             </a>
+          </div>
+        </section>
+
+        <!-- Friendly How-It-Works Section for First-Time Customers -->
+        <section class="qz-section" style="margin-top:22px" aria-labelledby="howHeading">
+          <div class="qz-sec-head" style="margin-bottom:14px">
+            <div>
+              <span class="qz-eyebrow">HOW IT WORKS</span>
+              <h2 id="howHeading" style="margin-top:4px">Fun to play, rewarding to learn</h2>
+            </div>
+          </div>
+          <div class="qz-how-grid">
+            <article class="qz-how-step">
+              <span class="qz-how-num">1</span>
+              <h3>Pick anything that sparks your curiosity</h3>
+              <p>Tap Quick Play, try Today’s Daily Web Quiz, or search any topic in the world — from Black Holes and Nigeria to Math and AI.</p>
+            </article>
+            <article class="qz-how-step">
+              <span class="qz-how-num">2</span>
+              <h3>Get brand-new questions every round</h3>
+              <p>No stale default question banks. Every round pulls fresh facts directly from Wikipedia, NASA, 250+ countries, Open Library &amp; Open Trivia.</p>
+            </article>
+            <article class="qz-how-step">
+              <span class="qz-how-num">3</span>
+              <h3>See clear explanations &amp; keep your streak</h3>
+              <p>After every answer, read a plain-English explanation with a link to dive deeper — and build your daily streak automatically.</p>
+            </article>
           </div>
         </section>
       </div>
     </main>
 
     <footer class="qz-footer">
-      <span>© 2026 QZ Quiz Arena · Designed for speed, clarity &amp; real learning.</span>
-      <span><a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Arenas</a> · <a href="./progress.html">Progress</a> · <a href="./customquiz.html">Studio</a></span>
+      <span>© 2026 QZ · Fresh quizzes from the internet, made fun and simple.</span>
+      <span><a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Subjects</a> · <a href="./progress.html">Progress</a> · <a href="./customquiz.html">Quiz Maker</a></span>
     </footer>
   </div>
 
@@ -149,7 +187,6 @@
     (function () {
       'use strict';
       const QZ = window.QZ;
-      const QZData = window.QZData;
       const QZEngine = window.QZEngine;
       const QZInternet = window.QZInternet;
       const esc = QZ.escapeHtml;
@@ -158,87 +195,148 @@
       const inlineMount = document.getElementById('qzInlineMount');
       const hubContent = document.getElementById('qzHubContent');
 
-      function launchInlineQuiz(config) {
-        hubContent.classList.add('hidden');
-        inlineMount.classList.remove('hidden');
-        const onExit = function () {
-          QZEngine.stopActive();
-          inlineMount.classList.add('hidden');
-          inlineMount.innerHTML = '';
-          hubContent.classList.remove('hidden');
-          refreshHome();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-        QZEngine.mount(inlineMount, Object.assign({
-          backHref: '#',
-          backLabel: '← Home',
-          onQuit: onExit
-        }, config, { onQuit: config.onQuit || onExit }));
+      function exitInlineQuiz() {
+        QZEngine.stopActive();
+        inlineMount.classList.add('hidden');
+        inlineMount.innerHTML = '';
+        hubContent.classList.remove('hidden');
+        refreshHome();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function buildQuickPlay() {
-        const pool = QZ.prioritizeUnseen(QZData.getAllQuestions());
-        const picked = QZ.shuffle(pool).slice(0, 10);
-        launchInlineQuiz({
-          title: 'Quick Mixed Challenge',
-          eyebrow: '⚡ QUICK PLAY · 10 MIXED',
-          mode: 'mixed',
-          subject: 'mixed',
-          difficulty: 'mixed',
-          questions: picked,
-          timerPerQ: 0,
-          enableLifelines: true,
-          accent: '#d4ff3f'
-        });
+      function launchInlineQuiz(config) {
+        hubContent.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        QZEngine.mount(inlineMount, Object.assign({
+          backHref: '#',
+          backLabel: '← Back Home',
+          onQuit: exitInlineQuiz
+        }, config, { onQuit: config.onQuit || exitInlineQuiz }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function renderHeroDemo() {
+      async function buildQuickPlay() {
+        QZ.sound.play('click');
+        hubContent.classList.add('hidden');
+        inlineMount.classList.remove('hidden');
+        QZInternet.showInternetLoading(inlineMount, 'Building your fresh 10-question quiz…', 'Pulling brand-new questions live from Wikipedia, Today in History, Open Trivia DB, NASA & 250+ countries.');
+        try {
+          const res = await QZInternet.generateFreshInternetQuiz({ subject: 'mixed', count: 10, avoidSeen: true });
+          const qs = res.quizQuestions || [];
+          if (!qs.length) {
+            QZInternet.renderInternetRetryCard(inlineMount, {
+              message: 'Couldn’t load fresh web questions right now. Tap to try again!',
+              onRetry: buildQuickPlay,
+              backHref: '#',
+              backLabel: '← Back Home'
+            });
+            const back = inlineMount.querySelector('a[href="#"]');
+            if (back) back.addEventListener('click', function (e) { e.preventDefault(); exitInlineQuiz(); });
+            return;
+          }
+          const notice = res.offline
+            ? '<div class="qz-offline-notice">⚠️ ' + esc(res.offlineNotice) + '</div>'
+            : '<div class="qz-live-source-bar">🌐 Fresh from the internet: ' + esc((res.sources || []).join(' · ')) + '</div>';
+          inlineMount.innerHTML = notice + '<div id="qzQuickPlayMount"></div>';
+          QZEngine.mount(inlineMount.querySelector('#qzQuickPlayMount'), {
+            title: 'Fresh Internet Quick Play',
+            eyebrow: '⚡ QUICK PLAY · LIVE FROM THE WEB',
+            mode: 'mixed',
+            subject: 'mixed',
+            difficulty: 'mixed',
+            questions: qs,
+            timerPerQ: 0,
+            enableLifelines: true,
+            accent: '#d4ff3f',
+            onRestart: buildQuickPlay,
+            onQuit: exitInlineQuiz,
+            onFinish: function () {
+              const p = QZ.getProfile();
+              p.webFactsLearned = (p.webFactsLearned || 0) + qs.length;
+              QZ.saveProfile(p);
+            }
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          QZInternet.renderInternetRetryCard(inlineMount, {
+            message: 'Couldn’t connect to the live internet feeds. Check your connection and try again.',
+            onRetry: buildQuickPlay,
+            backHref: '#',
+            backLabel: '← Back Home'
+          });
+          const back = inlineMount.querySelector('a[href="#"]');
+          if (back) back.addEventListener('click', function (e) { e.preventDefault(); exitInlineQuiz(); });
+        }
+      }
+
+      async function renderHeroDemo() {
         const box = document.getElementById('qzHeroDemo');
-        if (!box) return;
-        const sample = QZData.SUBJECTS.general.difficulties.easy[0];
+        if (!box || !QZInternet) return;
         box.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
-            '<strong style="font-size:.82rem;color:var(--accent)">⚡ QUICK CHECK</strong>' +
-            '<span class="qz-chip" style="font-size:.68rem;padding:2px 8px">Try it</span>' +
+            '<strong style="font-size:.82rem;color:var(--accent)">⚡ LIVE QUICK CHECK</strong>' +
+            '<span class="qz-chip" style="font-size:.68rem;padding:2px 8px">From the web</span>' +
           '</div>' +
-          '<div style="font-weight:750;font-size:.88rem;margin-bottom:8px">' + esc(sample.q) + '</div>' +
-          '<div id="qzDemoOpts" class="qz-demo-opts"></div>' +
-          '<div id="qzDemoExp" class="hidden" style="margin-top:8px;font-size:.78rem;padding:7px 10px;border-radius:10px;background:var(--accent-dim);color:var(--accent);line-height:1.4"></div>';
+          '<div class="qz-muted" style="font-size:.82rem">Grabbing a fresh live question from the internet…</div>';
+        try {
+          const res = await QZInternet.generateFreshInternetQuiz({ subject: 'mixed', count: 1, avoidSeen: true });
+          const sample = (res.quizQuestions && res.quizQuestions[0]) || null;
+          if (!sample) {
+            box.innerHTML = '<div class="qz-muted" style="font-size:.82rem">Tap “Quick Play” above for 10 fresh live questions!</div>';
+            return;
+          }
+          demoAnswered = false;
+          box.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+              '<strong style="font-size:.82rem;color:var(--accent)">⚡ LIVE QUICK CHECK</strong>' +
+              '<span class="qz-chip" style="font-size:.68rem;padding:2px 8px">' + esc((sample.source && sample.source.label) || 'Live Web') + '</span>' +
+            '</div>' +
+            '<div style="font-weight:750;font-size:.88rem;margin-bottom:8px">' + esc(sample.q) + '</div>' +
+            '<div id="qzDemoOpts" class="qz-demo-opts"></div>' +
+            '<div id="qzDemoExp" class="hidden" style="margin-top:8px;font-size:.78rem;padding:7px 10px;border-radius:10px;background:var(--accent-dim);color:var(--accent);line-height:1.4"></div>' +
+            '<div style="margin-top:8px;text-align:right"><button type="button" class="qz-link-btn" id="qzDemoNext" style="font-size:.78rem">↻ Another live question</button></div>';
 
-        const optsWrap = box.querySelector('#qzDemoOpts');
-        const letterColors = ['#d4ff3f', '#38bdf8', '#fbbf24', '#c084fc'];
-        sample.a.forEach(function (opt, idx) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'qz-demo-opt';
-          b.innerHTML = '<span style="display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;background:' + letterColors[idx] + ';color:#0b0c10;font-family:var(--font-mono);font-size:.68rem;font-weight:800;margin-right:5px">' + ['A', 'B', 'C', 'D'][idx] + '</span>' + esc(opt);
-          b.addEventListener('click', function () {
-            if (demoAnswered) return;
-            demoAnswered = true;
-            const right = idx === sample.correct;
-            QZ.sound.play(right ? 'correct' : 'wrong');
-            if (right) QZ.burstConfetti(null, 26);
-            [...optsWrap.children].forEach(function (el, i) {
-              el.disabled = true;
-              if (i === sample.correct) {
-                el.style.borderColor = 'var(--ok-line)';
-                el.style.background = 'var(--ok-bg)';
-                el.style.color = 'var(--ok-text)';
-                el.textContent = '✓ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
-              } else if (i === idx && !right) {
-                el.style.borderColor = 'var(--err-line)';
-                el.style.background = 'var(--err-bg)';
-                el.style.color = 'var(--err-text)';
-                el.textContent = '✗ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
-              }
+          const optsWrap = box.querySelector('#qzDemoOpts');
+          const letterColors = ['#d4ff3f', '#38bdf8', '#fbbf24', '#c084fc'];
+          sample.a.forEach(function (opt, idx) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'qz-demo-opt';
+            b.innerHTML = '<span style="display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;background:' + letterColors[idx] + ';color:#0b0c10;font-family:var(--font-mono);font-size:.68rem;font-weight:800;margin-right:5px">' + ['A', 'B', 'C', 'D'][idx] + '</span>' + esc(opt);
+            b.addEventListener('click', function () {
+              if (demoAnswered) return;
+              demoAnswered = true;
+              const right = idx === sample.correct;
+              QZ.sound.play(right ? 'correct' : 'wrong');
+              if (right) QZ.burstConfetti(null, 26);
+              [...optsWrap.children].forEach(function (el, i) {
+                el.disabled = true;
+                if (i === sample.correct) {
+                  el.style.borderColor = 'var(--ok-line)';
+                  el.style.background = 'var(--ok-bg)';
+                  el.style.color = 'var(--ok-text)';
+                  el.textContent = '✓ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
+                } else if (i === idx && !right) {
+                  el.style.borderColor = 'var(--err-line)';
+                  el.style.background = 'var(--err-bg)';
+                  el.style.color = 'var(--err-text)';
+                  el.textContent = '✗ ' + ['A', 'B', 'C', 'D'][i] + ' · ' + sample.a[i];
+                }
+              });
+              const exp = box.querySelector('#qzDemoExp');
+              exp.classList.remove('hidden');
+              const srcLink = (sample.source && sample.source.url)
+                ? ' <a href="' + esc(sample.source.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">Read more ↗</a>'
+                : '';
+              exp.innerHTML = '<strong>' + (right ? 'Spot on!' : 'Good try!') + '</strong> ' + esc(sample.why || '') + srcLink;
             });
-            const exp = box.querySelector('#qzDemoExp');
-            exp.classList.remove('hidden');
-            exp.innerHTML = '<strong>' + (right ? 'Nice!' : 'Good try!') + '</strong> ' + esc(sample.why);
+            optsWrap.appendChild(b);
           });
-          optsWrap.appendChild(b);
-        });
+          const nextBtn = box.querySelector('#qzDemoNext');
+          if (nextBtn) nextBtn.addEventListener('click', function () { QZ.sound.play('click'); renderHeroDemo(); });
+        } catch (e) {
+          box.innerHTML = '<div class="qz-muted" style="font-size:.82rem">Tap “Quick Play” above for 10 fresh live questions!</div>';
+        }
       }
 
       async function renderHomeInternetPulse() {
@@ -251,11 +349,11 @@
             '<a class="qz-pulse-item" href="./explore.html?topic=' + encodeURIComponent(a.title.slice(0, 40)) + '">' +
               '<span class="qz-pulse-tag">' + esc(a.source || 'Web') + '</span>' +
               '<strong>' + esc(a.title) + '</strong>' +
-              '<small>' + esc(a.summary.slice(0, 96)) + '…</small>' +
+              '<small>' + esc((a.summary || '').slice(0, 96)) + '…</small>' +
             '</a>'
           ).join('');
-        } catch {
-          el.innerHTML = '<div class="qz-muted" style="font-size:.84rem">Wikipedia · On This Day · NASA · 250+ Countries · Open Library</div>';
+        } catch (e) {
+          el.innerHTML = '<div class="qz-muted" style="font-size:.84rem">Wikipedia · Today in History · NASA · 250+ Countries · Open Library</div>';
         }
       }
 
@@ -285,6 +383,11 @@
       function refreshHome() {
         const p = QZ.getProfile();
         const rank = QZ.getRank(p.xp);
+        const name = QZ.getPlayerName();
+        const copyEl = document.getElementById('qzHeroCopy');
+        if (copyEl && name) {
+          copyEl.innerHTML = 'Welcome back, <strong>' + esc(name) + '</strong>! Every quiz pulls brand-new facts straight from <strong>Wikipedia</strong>, <strong>Today in History</strong>, <strong>NASA</strong>, <strong>250+ countries</strong> &amp; <strong>live trivia</strong>.';
+        }
         document.getElementById('qzHeroMetrics').innerHTML =
           '<div class="qz-mini-stat"><strong style="color:var(--accent)">Lv.' + rank.level + ' ' + esc(rank.name) + '</strong><span>' + p.xp + ' XP</span></div>' +
           '<div class="qz-mini-stat"><strong style="color:var(--flame)">🔥 ' + p.dailyStreak + 'd</strong><span>Daily streak</span></div>' +
@@ -292,7 +395,7 @@
 
         document.getElementById('qzPortalWebBadge').textContent = (p.webFactsLearned || 0) + ' facts learned';
         document.getElementById('qzPortalDailyBadge').textContent = '🔥 ' + p.dailyStreak + 'd streak';
-        document.getElementById('qzPortalProgBadge').textContent = 'Lv. ' + rank.level + ' · ' + p.missed.length + ' weak';
+        document.getElementById('qzPortalProgBadge').textContent = 'Lv. ' + rank.level + ' · ' + p.missed.length + ' saved';
         document.getElementById('qzPortalLiveLink').setAttribute('href', QZ.getLiveUrl());
       }
 

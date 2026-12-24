@@ -17,9 +17,9 @@
     <main id="main">
       <div class="qz-sec-head" style="margin-bottom:18px">
         <div>
-          <span class="qz-eyebrow"><span class="qz-dot"></span> ALL 12 QUIZ ARENAS · INTERNET-POWERED</span>
-          <h1 style="margin:6px 0 6px;font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em">Choose Your Arena</h1>
-          <p class="qz-muted" style="margin:0">Every subject arena combines curated verified question banks with live Wikipedia, Open Trivia &amp; NASA internet feeds.</p>
+          <span class="qz-eyebrow"><span class="qz-dot"></span> ALL 12 QUIZ ARENAS · 100% INTERNET-POWERED</span>
+          <h1 style="margin:6px 0 6px;font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.045em">Pick What You Want to Play</h1>
+          <p class="qz-muted" style="margin:0">Every arena pulls brand-new questions straight from Wikipedia, Open Trivia DB, NASA &amp; global encyclopedias — no old default questions.</p>
         </div>
         <a class="qz-btn secondary sm" href="./explore.html">📡 Open Internet Explorer →</a>
       </div>
@@ -54,35 +54,30 @@
       const esc = QZ.escapeHtml;
       let activeFilter = 'all';
 
-      function subjTotalQs(key) {
-        const s = QZData.SUBJECTS[key];
-        if (!s) return 0;
-        return Object.values(s.difficulties).reduce((a, b) => a + b.length, 0);
-      }
       function subjBestText(p, key) {
         const sb = p.subjectBests[key];
-        if (!sb) return 'Start';
+        if (!sb) return 'Play';
         let top = 0;
         Object.values(sb).forEach(d => { if (d && d.bestPct > top) top = d.bestPct; });
-        return top > 0 ? 'Best ' + top + '%' : 'Start';
+        return top > 0 ? 'Best ' + top + '%' : 'Play';
       }
 
       function renderArenas() {
         const p = QZ.getProfile();
         const liveUrl = QZ.getLiveUrl();
         const cards = [
-          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Algebra, geometry, calculus & number theory + live Wikipedia & Open Trivia Math feed.', tag: '54 Qs + LIVE WEB', color: '#d4ff3f', badge: subjBestText(p, 'math') },
-          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Mechanics, waves, quantum physics & NASA astrophysics discoveries from the web.', tag: '54 Qs + LIVE WEB', color: '#38bdf8', badge: subjBestText(p, 'physics') },
-          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Atomic structure, periodic table, organic reactions & live encyclopedia articles.', tag: '54 Qs + LIVE WEB', color: '#c084fc', badge: subjBestText(p, 'chemistry') },
-          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: 'World geography, live REST Countries (250+ nations), history, culture & trivia.', tag: subjTotalQs('general') + ' Qs + 250 NATIONS', color: '#fbbf24', badge: subjBestText(p, 'general') },
-          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Cells, genetics, CRISPR, animals & ecology pulled live from Wikipedia & Open Trivia.', tag: subjTotalQs('biology') + ' Qs + LIVE WEB', color: '#34d399', badge: subjBestText(p, 'biology') },
-          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computer science, AI, internet history, gadgets & Open Library tech books.', tag: subjTotalQs('tech') + ' Qs + LIVE WEB', color: '#22d3ee', badge: subjBestText(p, 'tech') },
-          { cat: 'modes', href: './web-daily.html', icon: '🌐', name: 'Daily Web Quiz', desc: 'Fresh daily quizzes generated from Wikipedia, On This Day, NASA & Open Trivia with citations.', tag: 'AUTO DAILY', color: '#d4ff3f', badge: '🧠 ' + (p.webFactsLearned || 0) + ' learned' },
-          { cat: 'modes', href: './explore.html', icon: '📡', name: 'Internet Explorer', desc: 'Search any topic on Earth across 6 live internet sources & turn anything into a quiz!', tag: 'UNLIMITED WEB', color: '#38bdf8', badge: '6 Sources' },
-          { cat: 'modes', href: './daily.html', icon: '✦', name: 'Daily Challenge & Blitz', desc: 'Today’s 10-question seeded puzzle, daily leaderboard, 60s Classic Blitz & 60s Live Web Blitz.', tag: 'DAILY + 60s', color: '#8b7cff', badge: '🔥 ' + p.dailyStreak + 'd' },
-          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host or join real-time PIN rooms — plus Offline Party Pass-and-Play & Solo Live Arcade!', tag: 'MULTIPLAYER', color: '#ff4d79', badge: '1–30 Players' },
-          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Quiz Studio', desc: 'Build custom quizzes with explanations, templates & 1-click Import Any Topic From the Internet!', tag: 'CREATE', color: '#fbbf24', badge: 'Web Import' },
-          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Custom Quiz', desc: 'Open a shared QZ link or enter a creator’s access code and play immediately.', tag: 'JOIN', color: '#c084fc', badge: 'Link or Code' }
+          { cat: 'core', href: './math.html', icon: '∑', name: 'Mathematics', desc: 'Fresh number facts, algebra, geometry & prime discoveries pulled live from Wikipedia, Numbers API & Open Trivia.', tag: '∞ LIVE WEB Qs', color: '#d4ff3f', badge: subjBestText(p, 'math') },
+          { cat: 'core', href: './phyquiz.html', icon: '⚛', name: 'Physics', desc: 'Motion, waves, quantum physics & NASA astrophysics discoveries pulled fresh from the internet.', tag: '∞ LIVE WEB Qs', color: '#38bdf8', badge: subjBestText(p, 'physics') },
+          { cat: 'core', href: './chemquiz.html', icon: '⌬', name: 'Chemistry', desc: 'Elements, molecules, periodic table & reactions pulled live from Wikipedia & Open Trivia DB.', tag: '∞ LIVE WEB Qs', color: '#c084fc', badge: subjBestText(p, 'chemistry') },
+          { cat: 'more', href: './general.html', icon: '🌍', name: 'General Knowledge', desc: '250+ world countries, Today in History, geography, culture & fresh live trivia.', tag: '250+ NATIONS · LIVE WEB', color: '#fbbf24', badge: subjBestText(p, 'general') },
+          { cat: 'more', href: './biology.html', icon: '🧬', name: 'Biology', desc: 'Genetics, wildlife, human anatomy & ecosystems pulled live from Wikipedia & Open Trivia.', tag: '∞ LIVE WEB Qs', color: '#34d399', badge: subjBestText(p, 'biology') },
+          { cat: 'more', href: './tech.html', icon: '💻', name: 'Tech & Logic', desc: 'Computing, AI, inventions, web history & digital breakthroughs pulled fresh from the internet.', tag: '∞ LIVE WEB Qs', color: '#22d3ee', badge: subjBestText(p, 'tech') },
+          { cat: 'modes', href: './web-daily.html', icon: '🌐', name: 'Daily Web Quiz', desc: 'Fresh daily quizzes from Wikipedia, Today in History, NASA & 250+ countries with real source links.', tag: 'FRESH DAILY', color: '#d4ff3f', badge: '🧠 ' + (p.webFactsLearned || 0) + ' learned' },
+          { cat: 'modes', href: './explore.html', icon: '📡', name: 'Internet Explorer', desc: 'Type any topic on Earth across Wikipedia, NASA, 250+ Countries, Open Library & 22 Trivia feeds and quiz anything!', tag: 'UNLIMITED WEB', color: '#38bdf8', badge: '6 Live Sources' },
+          { cat: 'modes', href: './daily.html', icon: '✦', name: 'Daily Challenge & Blitz', desc: 'Keep your daily streak with 10 fresh web questions, climb the leaderboard & race the 60s Blitz clock.', tag: 'DAILY + 60s', color: '#8b7cff', badge: '🔥 ' + p.dailyStreak + 'd' },
+          { cat: 'modes', href: liveUrl, icon: '◉', name: 'Live Multiplayer', desc: 'Host live PIN rooms for up to 30 friends, pass-and-play party mode & Solo Live Arcade!', tag: 'PLAY WITH FRIENDS', color: '#ff4d79', badge: '1–30 Players' },
+          { cat: 'modes', href: './customquiz.html', icon: '＋', name: 'Custom Quiz Maker', desc: 'Write your own quiz or pull fresh verified questions from the internet in 1 click, then share instantly.', tag: 'CREATE & SHARE', color: '#fbbf24', badge: 'Live Web Import' },
+          { cat: 'modes', href: './anscustom.html', icon: '▶', name: 'Play Shared Quiz', desc: 'Open a friend’s quiz link or enter an access code and play right away.', tag: 'JOIN A QUIZ', color: '#c084fc', badge: 'Link or Code' }
         ];
 
         const filtered = activeFilter === 'all' ? cards : cards.filter(c => c.cat === activeFilter);

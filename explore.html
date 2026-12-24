@@ -190,42 +190,58 @@
         }
         currentQuery = String(query || '').trim();
         if (currentQuery) searchInput.value = currentQuery;
-        panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">🌐 Searching Wikipedia, Open Library, NASA &amp; Open Trivia for "' + esc(currentQuery || 'discoveries') + '"…</div>';
+        panel.innerHTML = '<div class="qz-card qz-loading-card"><div class="qz-spinner"></div><span class="qz-eyebrow">SEARCHING THE INTERNET</span><h2>Looking up “' + esc(currentQuery || 'fresh discoveries') + '”…</h2><p class="qz-muted">Fetching live articles from Wikipedia, Open Library &amp; NASA right now.</p></div>';
 
-        if (!currentQuery) {
-          const [randWiki, feat] = await Promise.allSettled([
-            QZInternet.fetchWikipediaRandom(12),
-            QZInternet.fetchWikipediaFeatured(new Date())
-          ]);
-          const merged = [].concat(
-            randWiki.status === 'fulfilled' ? randWiki.value : [],
-            feat.status === 'fulfilled' ? feat.value : [],
-            QZInternet.ENCYCLOPEDIA_VAULT.space,
-            QZInternet.ENCYCLOPEDIA_VAULT.science || QZInternet.ENCYCLOPEDIA_VAULT.physics
-          );
-          const seen = new Set();
-          loadedArticles = merged.filter(a => { const k = (a.title || '').toLowerCase(); if (!a.title || !a.summary || seen.has(k)) return false; seen.add(k); return true; });
-          srcChip.textContent = '● WIKIPEDIA LIVE + DISCOVERY';
-          countChip.textContent = loadedArticles.length + ' live articles loaded';
+        try {
+          if (!currentQuery) {
+            const [randWiki, feat, otd] = await Promise.allSettled([
+              QZInternet.fetchWikipediaRandom(14),
+              QZInternet.fetchWikipediaFeatured(new Date()),
+              QZInternet.fetchOnThisDayAll(new Date())
+            ]);
+            const merged = [].concat(
+              randWiki.status === 'fulfilled' ? randWiki.value : [],
+              feat.status === 'fulfilled' ? feat.value : [],
+              otd.status === 'fulfilled' && otd.value ? (otd.value.events || []).slice(0, 6) : []
+            );
+            const seen = new Set();
+            loadedArticles = merged.filter(a => { const k = (a.title || '').toLowerCase(); if (!a.title || !a.summary || seen.has(k)) return false; seen.add(k); return true; });
+            srcChip.textContent = loadedArticles.length ? '● WIKIPEDIA LIVE + DISCOVERY' : '● OFFLINE — TAP RETRY';
+            countChip.textContent = loadedArticles.length + ' live articles loaded';
+            renderSearchPanel();
+            return;
+          }
+
+          const res = await QZInternet.searchInternetEverything(currentQuery, { limit: 14, offset: searchOffset, fresh: !append });
+          if (append) {
+            const seen = new Set(loadedArticles.map(a => a.title.toLowerCase()));
+            res.articles.forEach(a => { if (!seen.has(a.title.toLowerCase())) loadedArticles.push(a); });
+            const bSeen = new Set(loadedBooks.map(b => b.title.toLowerCase()));
+            res.books.forEach(b => { if (!bSeen.has(b.title.toLowerCase())) loadedBooks.push(b); });
+          } else {
+            loadedArticles = res.articles || [];
+            loadedBooks = res.books || [];
+            loadedNasa = res.nasaItems || [];
+          }
+          searchOffset += 14;
+          srcChip.textContent = '● ' + (res.sources && res.sources.length ? res.sources.join(' · ') : 'INTERNET LIVE');
+          countChip.textContent = loadedArticles.length + ' articles · ' + loadedBooks.length + ' books';
           renderSearchPanel();
-          return;
+        } catch (e) {
+          srcChip.textContent = '● CONNECTION PAUSED';
+          panel.innerHTML =
+            '<div class="qz-card qz-empty-box">' +
+              '<span>🌐</span>' +
+              '<h2>Couldn’t reach the internet right now</h2>' +
+              '<p class="qz-muted">Check your connection and try searching again, or open Wikipedia directly.</p>' +
+              '<div class="qz-result-actions" style="justify-content:center;margin-top:14px;">' +
+                '<button type="button" class="qz-btn primary" id="qzRetrySearchBtn">↻ Try Again</button>' +
+                '<a class="qz-btn secondary" href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(currentQuery || 'Science') + '" target="_blank" rel="noopener noreferrer">Search on Wikipedia ↗</a>' +
+              '</div>' +
+            '</div>';
+          const rb = document.getElementById('qzRetrySearchBtn');
+          if (rb) rb.addEventListener('click', () => loadSearchResults(currentQuery, false));
         }
-
-        const res = await QZInternet.searchInternetEverything(currentQuery, { limit: 14, offset: searchOffset });
-        if (append) {
-          const seen = new Set(loadedArticles.map(a => a.title.toLowerCase()));
-          res.articles.forEach(a => { if (!seen.has(a.title.toLowerCase())) loadedArticles.push(a); });
-          const bSeen = new Set(loadedBooks.map(b => b.title.toLowerCase()));
-          res.books.forEach(b => { if (!bSeen.has(b.title.toLowerCase())) loadedBooks.push(b); });
-        } else {
-          loadedArticles = res.articles || [];
-          loadedBooks = res.books || [];
-          loadedNasa = res.nasaItems || [];
-        }
-        searchOffset += 14;
-        srcChip.textContent = '● ' + (res.sources && res.sources.length ? res.sources.join(' · ') : 'INTERNET LIVE');
-        countChip.textContent = loadedArticles.length + ' articles · ' + loadedBooks.length + ' books';
-        renderSearchPanel();
       }
 
       function renderSearchPanel() {
@@ -303,15 +319,14 @@
         if (q) nasaQuery = q;
         panel.innerHTML = '<div class="qz-card qz-panel-pad qz-muted">🚀 Fetching NASA Astronomy Picture of the Day &amp; NASA Space Image Library…</div>';
         const [apodRes, libRes] = await Promise.allSettled([
-          QZInternet.fetchNasaApodBatch(5),
-          QZInternet.fetchNasaLibrary(nasaQuery, 12)
+          QZInternet.fetchNasaApodBatch(6),
+          QZInternet.fetchNasaLibrary(nasaQuery, 14)
         ]);
         loadedNasa = [].concat(
           apodRes.status === 'fulfilled' ? apodRes.value : [],
-          libRes.status === 'fulfilled' ? libRes.value : [],
-          QZInternet.ENCYCLOPEDIA_VAULT.space
+          libRes.status === 'fulfilled' ? libRes.value : []
         );
-        srcChip.textContent = '● NASA APOD + NASA IMAGE LIBRARY';
+        srcChip.textContent = loadedNasa.length ? '● NASA APOD + NASA IMAGE LIBRARY' : '● NASA SPACE (OFFLINE)';
         countChip.textContent = loadedNasa.length + ' space discoveries';
         panel.innerHTML =
           '<div class="qz-sec-head">' +
@@ -468,10 +483,10 @@
             const catId = Number(btn.getAttribute('data-tcat'));
             const catName = btn.getAttribute('data-tname');
             QZ.toast('Fetching 10 fresh ' + catName + ' questions from Open Trivia DB…', 'info');
-            let qs = await QZInternet.fetchOpenTriviaCategory(catId, 10, null, 5000).catch(() => []);
+            let qs = await QZInternet.fetchOpenTriviaCategory(catId, 10, null, 4500).catch(() => []);
             if (qs.length < 4) {
-              const vault = [].concat(QZInternet.ENCYCLOPEDIA_VAULT.general, QZInternet.ENCYCLOPEDIA_VAULT.tech, QZInternet.ENCYCLOPEDIA_VAULT.space);
-              qs = QZInternet.synthesizeQuizFromArticles(vault, catName, 10, 'general');
+              const freshRes = await QZInternet.generateFreshInternetQuiz({ subject: 'daily', topic: catName, count: 10, avoidSeen: true }).catch(() => null);
+              qs = (freshRes && freshRes.quizQuestions) || [];
             }
             playQuiz(qs, catName + ' · Open Trivia Live', '🌐 OPEN TRIVIA DB · ' + catName.toUpperCase());
           });
