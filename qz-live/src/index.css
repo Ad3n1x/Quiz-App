@@ -826,12 +826,6 @@ footer {
   box-shadow: 0 3px 0 var(--volt-lip);
 }
 
-.live-footer-pill.gold {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(251, 191, 36, 0.12);
-}
-
 .live-footer-bottom {
   display: flex;
   align-items: center;

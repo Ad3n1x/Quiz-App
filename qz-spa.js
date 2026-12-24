@@ -11,8 +11,8 @@
     if (anchor.target && anchor.target !== '_self') return false;
     const url = new URL(anchor.href, location.href);
     if (url.origin !== location.origin) return false;
-    // Do not intercept /qz-live/ standalone app route
-    if (/\/qz-live(\/|$)/i.test(url.pathname) && !/\/qz-live\/index\.html$/i.test(url.pathname)) return false;
+    // Never intercept the standalone QZ Live React app route (full page load required)
+    if (/\/qz-live(\/|$)/i.test(url.pathname)) return false;
     const rootPath = new URL('./', location.href).pathname;
     if (!/\.html?$/i.test(url.pathname) && url.pathname !== rootPath) return false;
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return false;
