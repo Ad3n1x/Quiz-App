@@ -3438,11 +3438,143 @@ summary:focus-visible {
 .qz-subj-net-card h3 { margin: 0; font-family: var(--font-display); font-size: 1rem; line-height: 1.3; }
 .qz-subj-net-card p { margin: 0; font-size: 0.85rem; line-height: 1.48; flex: 1; }
 
+/* Friendly Customer UX — Live Internet Loading, Source Bar, How It Works & Trust Strip */
+.qz-loading-card {
+  text-align: center;
+  padding: clamp(32px, 6vw, 54px) clamp(18px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.qz-loading-card h2 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+.qz-loading-card p {
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.55;
+}
+.qz-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3.5px solid var(--line);
+  border-top-color: var(--accent);
+  animation: qzSpin 0.8s linear infinite;
+  margin-bottom: 4px;
+}
+@keyframes qzSpin { to { transform: rotate(360deg); } }
+.qz-loading-sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qz-loading-sources span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+}
+.qz-live-source-bar {
+  max-width: 780px;
+  margin: 0 auto 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.qz-offline-notice {
+  max-width: 780px;
+  margin: 0 auto 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 12%, var(--panel));
+  border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+.qz-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 2px solid var(--border-card);
+  margin-bottom: 20px;
+  font-size: 0.86rem;
+}
+.qz-trust-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.qz-trust-items span strong { color: var(--text); }
+.qz-how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 18px);
+}
+.qz-how-step {
+  padding: clamp(16px, 2.4vw, 22px);
+  border-radius: 18px;
+  background: var(--panel);
+  border: 2px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qz-how-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.9rem;
+  background: var(--accent-solid);
+  color: var(--accent-ink);
+}
+.qz-how-step h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+.qz-how-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
 @media (max-width: 980px) {
-  .qz-portal-grid, .qz-net-grid, .qz-country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qz-portal-grid, .qz-net-grid, .qz-country-grid, .qz-how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qz-badge-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .qz-portal-grid, .qz-net-grid, .qz-country-grid { grid-template-columns: 1fr; }
+  .qz-portal-grid, .qz-net-grid, .qz-country-grid, .qz-how-grid { grid-template-columns: 1fr; }
   .qz-badge-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qz-trust-strip { padding: 12px 14px; gap: 10px; }
+  .qz-trust-items { gap: 8px 14px; font-size: 0.82rem; }
+  .qz-live-source-bar, .qz-offline-notice { padding: 10px 13px; font-size: 0.82rem; }
+  .qz-hero-actions .qz-btn, .qz-action-row .qz-btn { min-height: 44px; justify-content: center; }
 }

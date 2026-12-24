@@ -15,11 +15,12 @@
       icon: '∑',
       color: '#d4ff3f',
       wikiCategories: ['Mathematics', 'Algebra', 'Geometry', 'Number_theory'],
-      wikiQueries: ['mathematics algebra geometry', 'prime numbers calculus'],
+      wikiQueries: ['prime numbers mathematics', 'geometry algebra theorem', 'famous mathematicians history', 'probability statistics mathematics', 'calculus mathematical constant'],
       triviaCategories: [19],
-      openLibraryQuery: 'mathematics',
+      useNumbersApi: true,
+      openLibraryQuery: 'mathematics history',
       searchSeed: 'mathematics',
-      blurb: 'Live encyclopedia articles, formulas, number theory breakthroughs & verified math trivia from across the web.'
+      blurb: 'Fresh math discoveries, number facts from Numbers API, live Wikipedia & Open Trivia DB.'
     },
     physics: {
       key: 'physics',
@@ -27,11 +28,12 @@
       icon: '⚛',
       color: '#38bdf8',
       wikiCategories: ['Physics', 'Astrophysics', 'Quantum_mechanics', 'Electromagnetism'],
-      wikiQueries: ['quantum physics relativity', 'mechanics waves energy'],
+      wikiQueries: ['quantum physics relativity', 'thermodynamics optics waves', 'particle physics standard model', 'black holes astrophysics'],
       triviaCategories: [17],
       nasaQuery: 'universe physics black hole',
+      useNasa: true,
       searchSeed: 'physics',
-      blurb: 'Live physics discoveries, quantum concepts, astrophysics & NASA space science from across the web.'
+      blurb: 'Live physics breakthroughs, quantum science, NASA space discoveries & Open Trivia.'
     },
     chemistry: {
       key: 'chemistry',
@@ -39,11 +41,11 @@
       icon: '⌬',
       color: '#c084fc',
       wikiCategories: ['Chemistry', 'Chemical_element', 'Organic_chemistry', 'Periodic_table'],
-      wikiQueries: ['chemical elements reactions', 'organic chemistry molecules'],
+      wikiQueries: ['periodic table elements chemistry', 'chemical reactions molecules', 'biochemistry acids bases', 'famous chemists discoveries'],
       triviaCategories: [17],
-      openLibraryQuery: 'chemistry',
+      openLibraryQuery: 'chemistry science',
       searchSeed: 'chemistry',
-      blurb: 'Periodic table insights, elements, organic reactions & molecular breakthroughs pulled live from the web.'
+      blurb: 'Elements, molecules, reactions & live chemistry facts straight from Wikipedia & Open Trivia.'
     },
     general: {
       key: 'general',
@@ -51,12 +53,12 @@
       icon: '🌍',
       color: '#fbbf24',
       wikiCategories: ['World_history', 'Geography', 'Culture', 'Astronomy'],
-      wikiQueries: ['world geography history culture', 'famous inventions landmarks'],
-      triviaCategories: [9, 22, 23, 21, 20, 25],
+      wikiQueries: ['world geography landmarks', 'world history inventions', 'culture music sports', 'famous discoveries science'],
+      triviaCategories: [9, 22, 23, 21, 20, 25, 11, 12, 15, 26],
       useCountries: true,
       useOnThisDay: true,
       searchSeed: 'world history geography',
-      blurb: 'World history, countries, geography, culture, sports, mythology & Wikipedia daily highlights.'
+      blurb: 'World countries (250+ nations), Today in History, culture, geography & fresh live trivia.'
     },
     biology: {
       key: 'biology',
@@ -64,10 +66,10 @@
       icon: '🧬',
       color: '#34d399',
       wikiCategories: ['Biology', 'Genetics', 'Ecology', 'Zoology'],
-      wikiQueries: ['genetics cells human biology', 'ecology animals plants'],
+      wikiQueries: ['genetics DNA cells biology', 'animals mammals marine biology', 'plants botany photosynthesis', 'human anatomy organs', 'evolution ecology wildlife'],
       triviaCategories: [27, 17],
       searchSeed: 'biology genetics nature',
-      blurb: 'Genetics, cells, human anatomy, wildlife & ecosystems fetched live from Wikipedia and global science databases.'
+      blurb: 'Genetics, wildlife, human anatomy & living-world facts pulled live from the web.'
     },
     tech: {
       key: 'tech',
@@ -75,26 +77,27 @@
       icon: '💻',
       color: '#22d3ee',
       wikiCategories: ['Computer_science', 'Artificial_intelligence', 'Internet', 'Invention'],
-      wikiQueries: ['computer science internet invention', 'artificial intelligence technology'],
-      triviaCategories: [18, 30],
+      wikiQueries: ['computer science programming history', 'artificial intelligence robotics', 'internet world wide web', 'inventions engineering gadgets', 'cybersecurity cryptography'],
+      triviaCategories: [18, 30, 15, 28],
       openLibraryQuery: 'computer science technology',
       searchSeed: 'computer science technology',
-      blurb: 'Computer science, AI, internet history, gadgets & engineering breakthroughs straight from the web.'
+      blurb: 'Computing, AI, inventions, internet history & gadget trivia pulled fresh from the web.'
     },
     daily: {
       key: 'daily',
-      name: 'Daily Web Pulse',
+      name: 'Daily Web Discoveries',
       icon: '🌐',
       color: '#d4ff3f',
       wikiCategories: ['History', 'Science', 'Culture'],
-      wikiQueries: ['science discovery world history', 'geography nature invention'],
-      triviaCategories: [9, 17, 22, 23, 27, 18, 10, 20, 21, 25],
+      wikiQueries: ['science discovery world history', 'geography nature invention', 'space exploration astronomy'],
+      triviaCategories: [9, 10, 11, 12, 14, 15, 17, 18, 20, 21, 22, 23, 25, 27, 28, 30],
       useOnThisDay: true,
       useNasa: true,
       useCountries: true,
       useOpenLibrary: true,
+      useNumbersApi: true,
       searchSeed: 'science history discovery',
-      blurb: 'Daily aggregate of Wikipedia On This Day, Featured Article, NASA Space, World Countries & Open Trivia.'
+      blurb: 'Always-fresh mix of Wikipedia, Today in History, NASA space, 250+ world countries & live trivia.'
     }
   };
 
@@ -302,11 +305,11 @@
   async function searchWikipedia(query, opts) {
     const o = opts || {};
     const limit = Math.max(3, Math.min(25, Number(o.limit) || 12));
-    const offset = Math.max(0, Number(o.offset) || 0);
+    const offset = o.fresh ? Math.floor(Math.random() * 30) : Math.max(0, Number(o.offset) || 0);
     const url = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
       encodeURIComponent(query) + '&gsrnamespace=0&gsrlimit=' + limit + '&gsroffset=' + offset +
       '&prop=extracts|pageimages|info&exintro=1&explaintext=1&exlimit=max&piprop=thumbnail&pithumbsize=480&inprop=url&format=json&origin=*';
-    const data = await fetchJson(url, o.timeoutMs || 4800);
+    const data = await fetchJson(url, o.timeoutMs || 4200);
     const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
     return pages
       .map(p => ({
@@ -457,15 +460,45 @@
     return items;
   }
 
-  // --- Live Source 3: Open Trivia DB (Supports ALL 22 Categories!) ---
+  // --- Live Source 3: Open Trivia DB (All 22 Categories + Session Anti-Repeat Token + Difficulty!) ---
+  let otdbSessionToken = '';
+  const ALL_OTDB_CAT_IDS = [9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
+  const recentlyServedQuestionKeys = new Set();
+
+  async function ensureOtdbToken(timeoutMs) {
+    if (otdbSessionToken) return otdbSessionToken;
+    try {
+      const d = await fetchJson('https://opentdb.com/api_token.php?command=request', timeoutMs || 2400);
+      if (d && d.response_code === 0 && d.token) {
+        otdbSessionToken = d.token;
+        return otdbSessionToken;
+      }
+    } catch (e) {}
+    return '';
+  }
+
   async function fetchOpenTriviaCategory(categoryId, amount, difficulty, timeoutMs) {
-    const count = Math.max(3, Math.min(40, Number(amount) || 12));
+    const count = Math.max(3, Math.min(25, Number(amount) || 12));
     let url = 'https://opentdb.com/api.php?amount=' + count + '&type=multiple&encode=url3986';
     if (categoryId) url += '&category=' + encodeURIComponent(categoryId);
-    if (difficulty && ['easy', 'medium', 'hard'].includes(difficulty)) url += '&difficulty=' + difficulty;
-    const data = await fetchJson(url, timeoutMs || 4800);
+    if (difficulty && ['easy', 'medium', 'hard'].includes(String(difficulty).toLowerCase())) {
+      url += '&difficulty=' + String(difficulty).toLowerCase();
+    }
+    if (otdbSessionToken) url += '&token=' + encodeURIComponent(otdbSessionToken);
+
+    let data = await fetchJson(url, timeoutMs || 4200).catch(() => null);
+    if (data && data.response_code === 4 && otdbSessionToken) {
+      await fetchJson('https://opentdb.com/api_token.php?command=reset&token=' + encodeURIComponent(otdbSessionToken), 2000).catch(() => null);
+      data = await fetchJson(url, timeoutMs || 4200).catch(() => null);
+    }
+    if ((!data || data.response_code !== 0) && difficulty && categoryId) {
+      // Retry without strict difficulty if a niche category has few questions of that difficulty
+      const retryUrl = 'https://opentdb.com/api.php?amount=' + count + '&category=' + encodeURIComponent(categoryId) + '&type=multiple&encode=url3986';
+      data = await fetchJson(retryUrl, timeoutMs || 4200).catch(() => null);
+    }
     if (!data || data.response_code !== 0 || !Array.isArray(data.results)) return [];
-    return data.results.map((r, i) => {
+
+    return data.results.map((r) => {
       const q = stripHtml(decodeURIComponent(r.question || ''));
       const correct = stripHtml(decodeURIComponent(r.correct_answer || ''));
       const wrong = (r.incorrect_answers || []).map(x => stripHtml(decodeURIComponent(x)));
@@ -478,7 +511,7 @@
         q: q,
         a: four,
         correct: correctIdx,
-        why: 'Verified answer: ' + correct + '. Explore more about ' + correct + ' on Wikipedia!',
+        why: 'Correct answer: ' + correct + '. Learn more about ' + correct + ' on Wikipedia.',
         hint: 'Category: ' + cat + ' · Level: ' + (r.difficulty || 'medium'),
         subject: 'general',
         topic: cat,
@@ -486,6 +519,75 @@
         source: { label: 'Open Trivia DB · ' + cat, title: 'Learn about ' + correct, url: 'https://en.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(correct) }
       };
     }).filter(Boolean);
+  }
+
+  // --- Live Source 3B: Numbers API (Real Math, Date & Number Facts from the Web!) ---
+  async function fetchNumbersApiFacts(type, count, timeoutMs) {
+    const t = ['math', 'trivia', 'date'].includes(type) ? type : 'trivia';
+    const n = Math.max(1, Math.min(4, Number(count) || 2));
+    const settled = await Promise.allSettled(
+      Array.from({ length: n }, () => fetchJson('https://numbersapi.com/random/' + t + '?json', timeoutMs || 3500))
+    );
+    return settled
+      .filter(r => r.status === 'fulfilled' && r.value && r.value.text && r.value.number !== undefined)
+      .map(r => ({
+        number: String(r.value.number),
+        text: stripHtml(r.value.text),
+        type: r.value.type || t,
+        url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(r.value.number))
+      }));
+  }
+
+  function generateNumbersQuestions(facts, count) {
+    const list = (facts || []).filter(f => f && f.text && f.text.length >= 24 && f.text.length <= 195);
+    if (!list.length) return [];
+    const decoyPool = ['7', '12', '24', '42', '64', '100', '128', '256', '365', '1729', '1969', '2024', '88', '512', '1000'];
+    return shuffle(list).slice(0, count || 3).map(f => {
+      const wrong = shuffle(decoyPool.filter(x => x !== f.number)).slice(0, 3);
+      if (wrong.length < 3) return null;
+      const four = shuffle([f.number, ...wrong]);
+      return {
+        id: 'numapi-' + Math.abs(hashStr(f.text)).toString(36),
+        q: 'Which number matches this live ' + (f.type === 'math' ? 'math' : 'web trivia') + ' fact: "' + f.text + '"?',
+        a: four,
+        correct: four.indexOf(f.number),
+        why: f.text,
+        hint: 'Think about famous numbers in ' + f.type + '.',
+        subject: f.type === 'math' ? 'math' : 'general',
+        topic: f.type === 'math' ? 'Mathematics' : 'Number Trivia',
+        difficulty: 'medium',
+        source: { label: 'Numbers API · Live Web', title: 'Number ' + f.number, url: f.url }
+      };
+    }).filter(Boolean);
+  }
+
+  function generateOnThisDayQuestions(otd, count) {
+    const events = (otd && Array.isArray(otd.events) ? otd.events : []).filter(e => e && e.year && e.summary && e.summary.length >= 30 && e.summary.length <= 220);
+    if (events.length < 4) return [];
+    const yearsPool = [...new Set(events.map(e => Number(e.year)).filter(y => y >= 1450 && y <= 2026))];
+    if (yearsPool.length < 4) return [];
+    const picked = shuffle(events).slice(0, Math.max(2, Math.min(8, Number(count) || 5)));
+    const qs = [];
+    picked.forEach(ev => {
+      const yr = String(ev.year);
+      const decoys = shuffle(yearsPool.filter(y => String(y) !== yr && Math.abs(y - Number(ev.year)) >= 2 && Math.abs(y - Number(ev.year)) <= 70)).slice(0, 3).map(String);
+      if (decoys.length === 3) {
+        const four = shuffle([yr, ...decoys]);
+        qs.push({
+          id: 'otd-q-' + Math.abs(hashStr(ev.title + ev.summary)).toString(36),
+          q: 'In what year did this historical event take place: "' + (ev.summary.length > 128 ? ev.summary.slice(0, 125) + '…' : ev.summary) + '"?',
+          a: four,
+          correct: four.indexOf(yr),
+          why: ev.summary + ' (Year: ' + yr + ').',
+          hint: 'Featured on Wikipedia On This Day.',
+          subject: 'general',
+          topic: 'Today in History',
+          difficulty: 'medium',
+          source: { label: ev.source || 'Wikipedia · On This Day', title: ev.title, url: ev.url }
+        });
+      }
+    });
+    return qs;
   }
 
   // --- Live Source 4: NASA Image & Video Library + NASA APOD ---
@@ -565,68 +667,80 @@
     const pool = (countries && countries.length >= 8) ? countries : CORE_COUNTRIES;
     const validCaps = pool.filter(c => c.capital && c.capital !== 'None / N/A' && c.capital.length <= 34);
     const validCurr = pool.filter(c => c.currencies && c.currencies !== '—' && c.currencies.length <= 32);
-    const validFlag = pool.filter(c => c.flagImg || (c.flag && c.flag.length <= 4));
+    const validFlag = pool.filter(c => c.name && (c.flagImg || (c.flag && c.flag.length <= 4)));
+    const validPop = pool.filter(c => Number(c.population) >= 100000 && c.name.length <= 28);
     const pickedCountries = shuffle(validCaps).slice(0, Math.max(3, Math.min(15, Number(count) || 10)));
     const qs = [];
+    const salt = Math.floor(Math.random() * 100000).toString(36);
+
+    function pushCountryQ(id, prompt, correctVal, decoyVals, why, hint, topicTag, diff, c) {
+      const cleanDecoys = [...new Set(decoyVals.filter(d => d && d.toLowerCase() !== String(correctVal).toLowerCase()))].slice(0, 3);
+      if (cleanDecoys.length < 3) return;
+      const four = shuffle([String(correctVal), ...cleanDecoys.map(String)]);
+      const correctIdx = four.indexOf(String(correctVal));
+      if (correctIdx < 0) return;
+      qs.push({
+        id: id + '-' + salt,
+        q: prompt,
+        a: four,
+        correct: correctIdx,
+        why: why,
+        hint: hint,
+        subject: 'general',
+        topic: topicTag,
+        difficulty: diff || 'medium',
+        source: { label: 'REST Countries / Wikipedia', title: c.name, url: c.wiki }
+      });
+    }
 
     pickedCountries.forEach((c, idx) => {
-      const mode = idx % 3;
+      const mode = idx % 5;
       if (mode === 0 && validCaps.length >= 4) {
         const decoys = shuffle(validCaps.filter(x => x.capital !== c.capital && x.name !== c.name)).slice(0, 3).map(x => x.capital);
-        if (decoys.length === 3) {
-          qs.push({
-            id: 'ctry-cap-' + Math.abs(hashStr(c.name)).toString(36),
-            q: 'What is the capital city of ' + c.name + ' ' + (c.flag || '') + '?',
-            a: shuffle([c.capital, ...decoys]),
-            correct: -1,
-            why: c.capital + ' is the capital of ' + c.name + ' (' + c.region + '). Population: ' + (c.populationText || c.population.toLocaleString()) + ' · Currency: ' + c.currencies + '.',
-            hint: 'Region: ' + c.region + (c.subregion ? ' · ' + c.subregion : ''),
-            subject: 'general',
-            topic: 'World Geography',
-            difficulty: 'medium',
-            source: { label: 'REST Countries / Wikipedia', title: c.name, url: c.wiki }
-          });
-        }
-      } else if (mode === 1 && validFlag.length >= 4) {
+        pushCountryQ('ctry-cap-' + Math.abs(hashStr(c.name)).toString(36),
+          'What is the capital city of ' + c.name + ' ' + (c.flag || '') + '?',
+          c.capital, decoys,
+          c.capital + ' is the capital of ' + c.name + ' (' + c.region + '). Population: ' + (c.populationText || Number(c.population || 0).toLocaleString()) + '.',
+          'Region: ' + c.region + (c.subregion ? ' · ' + c.subregion : ''), 'World Capitals', 'easy', c);
+      } else if (mode === 1 && validCaps.length >= 4) {
+        const decoys = shuffle(validCaps.filter(x => x.name !== c.name && x.capital !== c.capital)).slice(0, 3).map(x => x.name);
+        pushCountryQ('ctry-rev-' + Math.abs(hashStr(c.name + '-rev')).toString(36),
+          'Which country has ' + c.capital + ' as its capital in ' + (c.subregion || c.region) + '?',
+          c.name, decoys,
+          c.capital + ' is the capital city of ' + c.name + ' ' + (c.flag || '') + '.',
+          'Flag: ' + (c.flag || '🌍') + ' · Region: ' + c.region, 'World Capitals', 'medium', c);
+      } else if (mode === 2 && validFlag.length >= 4) {
         const decoys = shuffle(validFlag.filter(x => x.name !== c.name)).slice(0, 3).map(x => x.name);
-        if (decoys.length === 3) {
-          qs.push({
-            id: 'ctry-flg-' + Math.abs(hashStr(c.name + '-f')).toString(36),
-            q: 'Which nation uses the flag ' + (c.flag || '') + ' and is located in ' + c.region + '?',
-            a: shuffle([c.name, ...decoys]),
-            correct: -1,
-            why: c.name + ' (' + (c.flag || '') + ') has its capital in ' + c.capital + ' and speaks ' + c.languages + '.',
-            hint: 'Capital: ' + c.capital,
-            subject: 'general',
-            topic: 'Flags & Nations',
-            difficulty: 'easy',
-            source: { label: 'REST Countries / Wikipedia', title: c.name, url: c.wiki }
-          });
-        }
-      } else if (validCurr.length >= 4) {
+        pushCountryQ('ctry-flg-' + Math.abs(hashStr(c.name + '-f')).toString(36),
+          'Which nation uses the flag ' + (c.flag || '') + ' and is located in ' + c.region + '?',
+          c.name, decoys,
+          c.name + ' (' + (c.flag || '') + ') has its capital in ' + c.capital + '.',
+          'Capital: ' + c.capital, 'Flags & Nations', 'easy', c);
+      } else if (mode === 3 && validCurr.length >= 4) {
         const decoys = shuffle(validCurr.filter(x => x.currencies !== c.currencies && x.name !== c.name)).slice(0, 3).map(x => x.currencies);
-        if (decoys.length === 3) {
-          qs.push({
-            id: 'ctry-cur-' + Math.abs(hashStr(c.name + '-c')).toString(36),
-            q: 'What currency is used in ' + c.name + ' ' + (c.flag || '') + '?',
-            a: shuffle([c.currencies, ...decoys]),
-            correct: -1,
-            why: c.name + ' uses the ' + c.currencies + '. Its capital is ' + c.capital + ' in ' + c.region + '.',
-            hint: 'Think of the local currency of ' + c.capital + '.',
-            subject: 'general',
-            topic: 'World Currencies',
-            difficulty: 'medium',
-            source: { label: 'REST Countries / Wikipedia', title: c.name, url: c.wiki }
-          });
+        pushCountryQ('ctry-cur-' + Math.abs(hashStr(c.name + '-c')).toString(36),
+          'What currency is used in ' + c.name + ' ' + (c.flag || '') + '?',
+          c.currencies, decoys,
+          c.name + ' uses the ' + c.currencies + '. Its capital is ' + c.capital + ' in ' + c.region + '.',
+          'Think of the local currency of ' + c.capital + '.', 'World Currencies', 'medium', c);
+      } else if (validPop.length >= 4) {
+        // Largest population among 4 random nations!
+        const group = shuffle([c, ...shuffle(validPop.filter(x => x.name !== c.name && Math.abs(Number(x.population) - Number(c.population)) > 2000000)).slice(0, 3)]);
+        if (group.length === 4) {
+          const sorted = group.slice().sort((a, b) => Number(b.population) - Number(a.population));
+          const biggest = sorted[0];
+          if (Number(biggest.population) > Number(sorted[1].population) * 1.15) {
+            pushCountryQ('ctry-pop-' + Math.abs(hashStr(biggest.name + sorted.map(x => x.name).join(''))).toString(36),
+              'Which of these four countries has the largest population?',
+              biggest.name, sorted.slice(1).map(x => x.name),
+              biggest.name + ' has ~' + (biggest.populationText || (Number(biggest.population) / 1e6).toFixed(1) + 'M') + ' people — more than ' + sorted.slice(1).map(x => x.name).join(', ') + '.',
+              'One of these four is significantly more populous than the other three.', 'World Geography', 'hard', biggest);
+          }
         }
       }
     });
 
-    return qs.map(q => {
-      const corr = q.a.findIndex(x => x === (q.q.includes('capital city of') ? pool.find(c => q.source.title === c.name)?.capital : q.q.includes('currency is used') ? pool.find(c => q.source.title === c.name)?.currencies : q.source.title));
-      q.correct = corr >= 0 ? corr : 0;
-      return q;
-    }).filter(q => q.a.length === 4 && q.correct >= 0);
+    return qs.filter(q => q.a.length === 4 && q.correct >= 0);
   }
 
   // --- Live Source 6: Open Library Search API ---
@@ -763,44 +877,55 @@
     }
 
     const tasks = [];
-    // 1. Wikipedia live search & category fetch (multiple queries in parallel!)
+    // 1. Wikipedia live search, category & random fetch (multiple queries in parallel!)
     const cats = o.fresh ? shuffle(cfg.wikiCategories) : cfg.wikiCategories;
     cats.slice(0, 2).forEach(cat => {
-      tasks.push(fetchWikipediaCategory(cat, 8, 4200).catch(() => []));
+      tasks.push(fetchWikipediaCategory(cat, 8, 3600).catch(() => []));
     });
     if (cfg.wikiQueries && cfg.wikiQueries.length) {
       const q = o.fresh ? shuffle(cfg.wikiQueries)[0] : cfg.wikiQueries[0];
-      tasks.push(searchWikipedia(q, { limit: 10, offset: offset, tag: cfg.name, timeoutMs: 4500 }).catch(() => []));
+      tasks.push(searchWikipedia(q, { limit: 10, offset: offset, fresh: !!o.fresh, tag: cfg.name, timeoutMs: 3800 }).catch(() => []));
     }
-    // 2. Open Trivia DB (real live trivia!)
-    const triviaQsPromise = Promise.allSettled(
-      (cfg.triviaCategories || [9]).slice(0, 3).map(catId => fetchOpenTriviaCategory(catId, 10, null, 4500))
-    );
-    // 3. Optional NASA / Countries / OnThisDay / OpenLibrary per section!
+    if (o.fresh && (cfg.key === 'daily' || cfg.key === 'general')) {
+      tasks.push(fetchWikipediaRandom(10, 3600).catch(() => []));
+    }
+    // 2. Open Trivia DB (real live trivia with anti-repeat token!)
+    const triviaCats = o.fresh ? shuffle(cfg.triviaCategories || [9]).slice(0, 3) : (cfg.triviaCategories || [9]).slice(0, 3);
+    const triviaQsPromise = (async () => {
+      if (o.fresh) await ensureOtdbToken(1800);
+      return Promise.allSettled(triviaCats.map(catId => fetchOpenTriviaCategory(catId, 10, null, 3800)));
+    })();
+    // 3. Optional NASA / Countries / OnThisDay / OpenLibrary / NumbersAPI per section!
     let nasaPromise = Promise.resolve([]);
     if (cfg.useNasa || cfg.nasaQuery || cfg.key === 'physics' || cfg.key === 'daily') {
-      nasaPromise = cfg.useNasa ? fetchNasaApodBatch(4, 4000).catch(() => []) : fetchNasaLibrary(cfg.nasaQuery || 'space', 6, 4000).catch(() => []);
+      nasaPromise = cfg.useNasa ? fetchNasaApodBatch(4, 3600).catch(() => []) : fetchNasaLibrary(cfg.nasaQuery || 'space', 6, 3600).catch(() => []);
     }
     let countriesPromise = Promise.resolve([]);
     if (cfg.useCountries) {
-      countriesPromise = fetchAllCountries(4500).catch(() => CORE_COUNTRIES.slice());
+      countriesPromise = fetchAllCountries(3800).catch(() => CORE_COUNTRIES.slice());
     }
     let otdPromise = Promise.resolve({ events: [], births: [], holidays: [], dayLabel: '' });
     if (cfg.useOnThisDay) {
-      otdPromise = fetchOnThisDayAll(new Date(), 4200).catch(() => ({ events: [], births: [], holidays: [], dayLabel: '' }));
+      otdPromise = fetchOnThisDayAll(new Date(), 3800).catch(() => ({ events: [], births: [], holidays: [], dayLabel: '' }));
     }
     let booksPromise = Promise.resolve([]);
     if (cfg.openLibraryQuery || cfg.useOpenLibrary) {
-      booksPromise = searchOpenLibrary(cfg.openLibraryQuery || 'science history', 6, 4200).catch(() => []);
+      const olQ = o.fresh && cfg.key === 'daily' ? shuffle(['world literature', 'science books', 'history biography', 'popular science'])[0] : (cfg.openLibraryQuery || 'science history');
+      booksPromise = searchOpenLibrary(olQ, 6, 3600).catch(() => []);
+    }
+    let numbersPromise = Promise.resolve([]);
+    if (cfg.useNumbersApi || cfg.key === 'math' || cfg.key === 'daily') {
+      numbersPromise = fetchNumbersApiFacts(cfg.key === 'math' ? 'math' : 'trivia', 2, 3200).catch(() => []);
     }
 
-    const [articleChunks, triviaSettled, nasaItems, countries, otd, books] = await Promise.all([
+    const [articleChunks, triviaSettled, nasaItems, countries, otd, books, numFacts] = await Promise.all([
       Promise.all(tasks),
       triviaQsPromise,
       nasaPromise,
       countriesPromise,
       otdPromise,
-      booksPromise
+      booksPromise,
+      numbersPromise
     ]);
 
     const liveArticles = articleChunks.flat();
@@ -808,7 +933,7 @@
       .filter(r => r.status === 'fulfilled')
       .flatMap(r => r.value || []);
 
-    // Deduplicate articles
+    // Deduplicate articles — ALWAYS put live internet articles FIRST!
     const seenT = new Set();
     const articles = [];
     const addArticles = list => {
@@ -828,30 +953,52 @@
       if (bundledSection && Array.isArray(bundledSection.articles)) addArticles(bundledSection.articles);
     }
     addArticles(nasaItems);
-    if (otd && otd.events) addArticles(otd.events.slice(0, 4));
-    addArticles(books.slice(0, 3).map(b => ({ ...b, source: 'Open Library' })));
+    if (otd && otd.events) addArticles(otd.events.slice(0, 5));
+    addArticles(books.slice(0, 4).map(b => ({ ...b, source: 'Open Library' })));
+    if (numFacts.length) {
+      addArticles(numFacts.map((f, i) => ({
+        id: 'num-art-' + i + '-' + hashStr(f.text),
+        title: 'Number ' + f.number + ' (' + f.type + ')',
+        summary: f.text,
+        image: '',
+        source: 'Numbers API',
+        url: f.url,
+        tag: 'Live Math Fact'
+      })));
+    }
 
-    // Fill with rich verified section encyclopedia vault if network returned fewer than 8 articles
-    const vaultPool = cfg.key === 'daily'
-      ? [].concat(ENCYCLOPEDIA_VAULT.science || [], ENCYCLOPEDIA_VAULT.space, ENCYCLOPEDIA_VAULT.general, ENCYCLOPEDIA_VAULT.africa, ENCYCLOPEDIA_VAULT.tech, ENCYCLOPEDIA_VAULT.biology, ENCYCLOPEDIA_VAULT.math)
-      : (ENCYCLOPEDIA_VAULT[cfg.key] || ENCYCLOPEDIA_VAULT.general);
-    addArticles(o.fresh ? shuffle(vaultPool) : vaultPool);
+    // Only use encyclopedia articles if live internet returned fewer than 6 articles (e.g. offline/airplane mode)
+    if (articles.length < 6) {
+      const vaultPool = cfg.key === 'daily'
+        ? [].concat(ENCYCLOPEDIA_VAULT.science || [], ENCYCLOPEDIA_VAULT.space, ENCYCLOPEDIA_VAULT.general, ENCYCLOPEDIA_VAULT.africa, ENCYCLOPEDIA_VAULT.tech, ENCYCLOPEDIA_VAULT.biology, ENCYCLOPEDIA_VAULT.math)
+        : (ENCYCLOPEDIA_VAULT[cfg.key] || ENCYCLOPEDIA_VAULT.general);
+      addArticles(o.fresh ? shuffle(vaultPool) : vaultPool);
+    }
 
-    // Build a ready-to-play live internet quiz for THIS section!
+    // Build a ready-to-play 100% live internet quiz for THIS section!
     let extraQuizQs = [];
     if (countries && countries.length >= 6 && (cfg.useCountries || cfg.key === 'general' || cfg.key === 'daily')) {
-      extraQuizQs = extraQuizQs.concat(generateCountriesQuiz(countries, 4));
+      extraQuizQs = extraQuizQs.concat(generateCountriesQuiz(countries, 5));
     }
     if (books && books.length >= 4 && (cfg.openLibraryQuery || cfg.useOpenLibrary)) {
-      extraQuizQs = extraQuizQs.concat(generateBooksQuiz(books, 3));
+      extraQuizQs = extraQuizQs.concat(generateBooksQuiz(books, 4));
     }
     if (otd && otd.events && otd.events.length >= 4) {
-      extraQuizQs = extraQuizQs.concat(synthesizeQuizFromArticles(otd.events, 'Today in History', 4, 'general'));
+      extraQuizQs = extraQuizQs.concat(generateOnThisDayQuestions(otd, 4));
+    }
+    if (numFacts && numFacts.length) {
+      extraQuizQs = extraQuizQs.concat(generateNumbersQuestions(numFacts, 2));
     }
     const synthQs = synthesizeQuizFromArticles(articles, cfg.name, 8, cfg.key);
     const combinedQuiz = [];
     const seenQ = new Set();
-    [].concat(o.fresh ? shuffle(triviaQuestions) : triviaQuestions, extraQuizQs, synthQs).forEach(q => {
+    const rawQuizPool = [].concat(shuffle(triviaQuestions), shuffle(extraQuizQs), shuffle(synthQs));
+    // Prefer unseen questions first!
+    const orderedQuiz = o.fresh
+      ? rawQuizPool.slice().sort((a, b) => (recentlyServedQuestionKeys.has(a.q.toLowerCase()) ? 1 : 0) - (recentlyServedQuestionKeys.has(b.q.toLowerCase()) ? 1 : 0))
+      : rawQuizPool;
+
+    orderedQuiz.forEach(q => {
       if (!q || !q.q || !Array.isArray(q.a) || q.a.length !== 4) return;
       const k = q.q.toLowerCase().trim();
       if (seenQ.has(k)) return;
@@ -860,15 +1007,16 @@
     });
 
     const sources = [];
-    if (liveArticles.length) sources.push('Wikipedia Live');
+    if (liveArticles.length) sources.push('Wikipedia Live (' + liveArticles.length + ')');
     if (triviaQuestions.length) sources.push('Open Trivia DB');
     if (nasaItems.length) sources.push('NASA Space');
     if (countries && countries.length > CORE_COUNTRIES.length) sources.push('REST Countries (' + countries.length + ' nations)');
     if (otd && (otd.events.length || otd.births.length)) sources.push('Wikipedia On This Day');
     if (books.length) sources.push('Open Library');
-    if (!sources.length) sources.push('QZ Verified Encyclopedia Vault (Wikipedia / NASA / UNESCO)');
+    if (numFacts.length) sources.push('Numbers API');
+    if (!sources.length) sources.push('Encyclopedia Reference (Offline Mode)');
 
-    const quizOut = (o.fresh ? shuffle(combinedQuiz) : combinedQuiz).slice(0, o.quizCount || 10);
+    const quizOut = shuffle(combinedQuiz).slice(0, o.quizCount || 10);
     const result = {
       section: cfg.key,
       name: cfg.name,
@@ -877,7 +1025,7 @@
       blurb: cfg.blurb,
       date: utcDateKey(),
       fetchedAt: new Date().toISOString(),
-      liveWebCount: liveArticles.length + triviaQuestions.length + nasaItems.length + books.length,
+      liveWebCount: liveArticles.length + triviaQuestions.length + nasaItems.length + books.length + numFacts.length,
       sources: [...new Set(sources)],
       articles: articles.slice(0, Math.max(18, o.limit || 24)),
       triviaQuestions: triviaQuestions.slice(0, 20),
@@ -891,6 +1039,317 @@
 
     if (!o.fresh && offset === 0) setCached(cacheKey, result);
     return result;
+  }
+
+  // --- UNIFIED 100% LIVE INTERNET QUIZ GENERATOR (Zero Default Question Banks!) ---
+  async function generateFreshInternetQuiz(opts) {
+    const o = opts || {};
+    const rawSubj = String(o.subject || 'mixed').toLowerCase().trim();
+    const topicQuery = String(o.topic || '').trim();
+    const count = Math.max(3, Math.min(20, Number(o.count) || 10));
+    const rawDiff = String(o.difficulty || '').toLowerCase().trim();
+    const difficulty = ['easy', 'medium', 'hard'].includes(rawDiff) ? rawDiff : null;
+    const avoidSeen = o.avoidSeen !== false;
+    const timeoutMs = Number(o.timeoutMs) || 3800;
+
+    const isCustomTopic = Boolean(topicQuery && !['mixed', 'daily', 'blitz', 'general', 'math', 'physics', 'chemistry', 'biology', 'tech'].includes(topicQuery.toLowerCase()));
+    const subj = isCustomTopic ? 'custom' : (SECTION_CONFIGS[rawSubj] ? rawSubj : 'daily');
+
+    if (typeof fetch !== 'function') {
+      return buildOfflineFallbackQuiz(subj, topicQuery, count, difficulty);
+    }
+
+    const sources = [];
+    const collected = [];
+    const pushSource = (label, qs) => {
+      if (Array.isArray(qs) && qs.length) {
+        sources.push(label);
+        collected.push(...qs);
+      }
+    };
+
+    await ensureOtdbToken(1800);
+
+    const tasks = [];
+
+    if (isCustomTopic) {
+      // Custom topic from the user (e.g. "Nigeria", "Artificial Intelligence", "Black Holes", "Anime", "World War II")
+      const tl = topicQuery.toLowerCase();
+      const isSpace = /space|planet|mars|moon|star|galaxy|nasa|black hole|sun|cosmos|astronomy|universe/.test(tl);
+      const isGeo = /country|countries|world|africa|nigeria|geography|capital|flag|nation/.test(tl);
+      const isMath = /math|number|algebra|geometry|prime/.test(tl);
+      const isSci = /science|physics|chemistry|biology|nature|animal|plant|ocean/.test(tl);
+      const isTech = /tech|computer|code|software|ai|internet|gadget|invention/.test(tl);
+      const isHist = /history|ancient|war|empire|kingdom|civilization/.test(tl);
+      const isBook = /book|literature|novel|author|poem/.test(tl);
+
+      tasks.push(searchWikipedia(topicQuery, { limit: 16, fresh: true, tag: 'Wikipedia · ' + topicQuery, timeoutMs })
+        .then(arts => {
+          let list = arts;
+          if (isGeo && /africa|nigeria/.test(tl)) {
+            tasks.push(searchWikipedia('Nigeria African history culture', { limit: 10, fresh: true, tag: 'Wikipedia · Africa', timeoutMs })
+              .then(a2 => { pushSource('Wikipedia Live', synthesizeQuizFromArticles(list.concat(a2), topicQuery, count, 'general')); })
+              .catch(() => pushSource('Wikipedia Live', synthesizeQuizFromArticles(list, topicQuery, count, 'general'))));
+          } else {
+            pushSource('Wikipedia Live (' + topicQuery + ')', synthesizeQuizFromArticles(list, topicQuery, Math.max(count, 10), 'general'));
+          }
+        }).catch(() => []));
+
+      // Second diverse Wikipedia query with random article blend so there are always >= 8 crisp options
+      tasks.push(searchWikipedia(topicQuery + ' facts', { limit: 12, fresh: true, tag: 'Wikipedia', timeoutMs })
+        .then(arts => pushSource('Wikipedia Encyclopedia', synthesizeQuizFromArticles(arts, topicQuery, 8, 'general')))
+        .catch(() => []));
+
+      if (isSpace) {
+        tasks.push(Promise.allSettled([fetchNasaApodBatch(4, timeoutMs), fetchNasaLibrary(topicQuery, 8, timeoutMs)])
+          .then(([apod, lib]) => {
+            const arts = [].concat(apod.status === 'fulfilled' ? apod.value : [], lib.status === 'fulfilled' ? lib.value : []);
+            pushSource('NASA Space', synthesizeQuizFromArticles(arts, topicQuery, 8, 'physics'));
+          }).catch(() => []));
+      }
+      if (isGeo) {
+        tasks.push(fetchAllCountries(timeoutMs).then(all => {
+          const filtered = /africa|nigeria/i.test(topicQuery) ? all.filter(c => c.region === 'Africa') : all;
+          pushSource('REST Countries (' + filtered.length + ' nations)', generateCountriesQuiz(filtered, count));
+        }).catch(() => []));
+      }
+      if (isMath) {
+        tasks.push(fetchNumbersApiFacts('math', 3, timeoutMs).then(f => pushSource('Numbers API', generateNumbersQuestions(f, 4))).catch(() => []));
+      }
+      if (isBook) {
+        tasks.push(searchOpenLibrary(topicQuery, 10, timeoutMs).then(b => pushSource('Open Library', generateBooksQuiz(b, 6))).catch(() => []));
+      }
+
+      const triviaCat = isMath ? 19 : isTech ? 18 : isSci ? 17 : isHist ? 23 : isGeo ? 22 : isBook ? 10 : null;
+      tasks.push(fetchOpenTriviaCategory(triviaCat, Math.max(8, count), difficulty, timeoutMs)
+        .then(qs => {
+          const matched = qs.filter(q => q.q.toLowerCase().includes(tl) || (q.a[q.correct] || '').toLowerCase().includes(tl) || (q.topic || '').toLowerCase().includes(tl));
+          pushSource('Open Trivia DB', matched.length >= 3 ? matched : (triviaCat ? qs : qs.slice(0, 4)));
+        }).catch(() => []));
+
+      if (!isGeo && !isSpace) {
+        tasks.push(fetchWikipediaRandom(10, timeoutMs)
+          .then(arts => { if (collected.length < count) pushSource('Wikipedia Random', synthesizeQuizFromArticles(arts, topicQuery, 6, 'general')); })
+          .catch(() => []));
+      }
+    } else if (subj === 'daily' || subj === 'blitz' || subj === 'mixed') {
+      // Rich multi-source live internet blend — RANDOMIZED every single time so every play feels NEW!
+      const randomCats = shuffle(ALL_OTDB_CAT_IDS).slice(0, 3);
+      randomCats.forEach(catId => {
+        tasks.push(fetchOpenTriviaCategory(catId, 10, difficulty, timeoutMs)
+          .then(qs => pushSource('Open Trivia DB', qs))
+          .catch(() => []));
+      });
+      tasks.push(fetchWikipediaRandom(14, timeoutMs)
+        .then(arts => pushSource('Wikipedia Random', synthesizeQuizFromArticles(arts, 'Wikipedia Discovery', 8, 'general')))
+        .catch(() => []));
+      tasks.push(fetchOnThisDayAll(new Date(), timeoutMs)
+        .then(otd => pushSource('Wikipedia On This Day', generateOnThisDayQuestions(otd, 6)))
+        .catch(() => []));
+      tasks.push(fetchAllCountries(timeoutMs)
+        .then(ctry => pushSource('REST Countries (' + ctry.length + ' nations)', generateCountriesQuiz(ctry, 6)))
+        .catch(() => []));
+      tasks.push(fetchNasaApodBatch(3, timeoutMs)
+        .then(items => {
+          if (items.length >= 4) pushSource('NASA APOD', synthesizeQuizFromArticles(items, 'NASA Space', 4, 'physics'));
+          else if (items.length >= 1) pushSource('NASA APOD', synthesizeQuizFromArticles([].concat(items, ENCYCLOPEDIA_VAULT.space), 'NASA Space', 4, 'physics'));
+        }).catch(() => []));
+      tasks.push(searchOpenLibrary(shuffle(['classic literature world', 'popular science', 'world history biography'])[0], 10, timeoutMs)
+        .then(books => pushSource('Open Library', generateBooksQuiz(books, 4)))
+        .catch(() => []));
+      tasks.push(fetchNumbersApiFacts('trivia', 2, timeoutMs)
+        .then(f => pushSource('Numbers API', generateNumbersQuestions(f, 3)))
+        .catch(() => []));
+    } else {
+      // Subject-specific LIVE INTERNET QUIZ (math, physics, chemistry, general, biology, tech)!
+      const cfg = SECTION_CONFIGS[subj] || SECTION_CONFIGS.general;
+      const triviaCats = shuffle(cfg.triviaCategories || [9]).slice(0, 3);
+      triviaCats.forEach(catId => {
+        tasks.push(fetchOpenTriviaCategory(catId, 10, difficulty, timeoutMs)
+          .then(qs => {
+            // Tag subject cleanly
+            qs.forEach(q => { if (!q.subject || q.subject === 'general') q.subject = cfg.key; });
+            pushSource('Open Trivia DB · ' + cfg.name, qs);
+          })
+          .catch(() => []));
+      });
+
+      // Pull fresh rotating Wikipedia articles for this exact subject!
+      const queries = shuffle(cfg.wikiQueries || [cfg.searchSeed || cfg.name]).slice(0, 2);
+      queries.forEach(qStr => {
+        tasks.push(searchWikipedia(qStr, { limit: 14, fresh: true, tag: cfg.name, timeoutMs })
+          .then(arts => pushSource('Wikipedia Live · ' + cfg.name, synthesizeQuizFromArticles(arts, cfg.name, 7, cfg.key)))
+          .catch(() => []));
+      });
+
+      const cats = shuffle(cfg.wikiCategories || []).slice(0, 2);
+      cats.forEach(cat => {
+        tasks.push(fetchWikipediaCategory(cat, 10, timeoutMs)
+          .then(arts => pushSource('Wikipedia · ' + cat.replace(/_/g, ' '), synthesizeQuizFromArticles(arts, cfg.name, 6, cfg.key)))
+          .catch(() => []));
+      });
+
+      if (cfg.useNumbersApi || subj === 'math') {
+        tasks.push(fetchNumbersApiFacts('math', 3, timeoutMs)
+          .then(f => pushSource('Numbers API (Math)', generateNumbersQuestions(f, 4).map(q => ({ ...q, subject: 'math' }))))
+          .catch(() => []));
+      }
+      if (cfg.useNasa || subj === 'physics') {
+        tasks.push(Promise.allSettled([fetchNasaApodBatch(4, timeoutMs), fetchNasaLibrary(cfg.nasaQuery || 'universe physics', 8, timeoutMs)])
+          .then(([apod, lib]) => {
+            const arts = [].concat(apod.status === 'fulfilled' ? apod.value : [], lib.status === 'fulfilled' ? lib.value : []);
+            pushSource('NASA Space', synthesizeQuizFromArticles(arts, 'NASA Space & Physics', 6, 'physics'));
+          }).catch(() => []));
+      }
+      if (cfg.useCountries || subj === 'general') {
+        tasks.push(fetchAllCountries(timeoutMs)
+          .then(ctry => pushSource('REST Countries (' + ctry.length + ' nations)', generateCountriesQuiz(ctry, 6)))
+          .catch(() => []));
+      }
+      if (cfg.useOnThisDay || subj === 'general') {
+        tasks.push(fetchOnThisDayAll(new Date(), timeoutMs)
+          .then(otd => pushSource('Wikipedia On This Day', generateOnThisDayQuestions(otd, 5)))
+          .catch(() => []));
+      }
+      if (cfg.openLibraryQuery) {
+        tasks.push(searchOpenLibrary(cfg.openLibraryQuery, 10, timeoutMs)
+          .then(books => pushSource('Open Library', generateBooksQuiz(books, 4)))
+          .catch(() => []));
+      }
+    }
+
+    await Promise.all(tasks);
+
+    // Filter valid questions, deduplicate, prioritize unseen ones!
+    const valid = collected.filter(q => q && q.q && Array.isArray(q.a) && q.a.length === 4 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct <= 3);
+    const seenPrompt = new Set();
+    const dedup = [];
+    valid.forEach(q => {
+      const k = q.q.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (k.length < 10 || seenPrompt.has(k)) return;
+      seenPrompt.add(k);
+      dedup.push(q);
+    });
+
+    // Track recently seen in this session + prioritize unseen!
+    const unseen = dedup.filter(q => !avoidSeen || !recentlyServedQuestionKeys.has(q.q.toLowerCase().trim()));
+    const alreadySeen = dedup.filter(q => avoidSeen && recentlyServedQuestionKeys.has(q.q.toLowerCase().trim()));
+    let picked = [].concat(shuffle(unseen), shuffle(alreadySeen)).slice(0, count);
+
+    // If live web returned fewer than `count` (e.g. user is offline or strict network), top up dynamically with fresh procedural country/book/article questions (NEVER old default bank!)
+    let offline = false;
+    let offlineNotice = '';
+    if (picked.length < count) {
+      const need = count - picked.length;
+      const extra = buildDynamicTopUpQuestions(subj, topicQuery, need + 4);
+      extra.forEach(q => {
+        if (picked.length >= count) return;
+        const k = q.q.toLowerCase().trim();
+        if (seenPrompt.has(k)) return;
+        seenPrompt.add(k);
+        picked.push(q);
+      });
+      if (!dedup.length) {
+        offline = true;
+        offlineNotice = 'Live web feeds couldn’t be reached right now (you may be offline). Connect to the internet for brand-new questions pulled fresh from Wikipedia, NASA, and global trivia every round.';
+        sources.push('Offline World & Library Reference');
+      } else {
+        sources.push('World & Library Facts');
+      }
+    }
+
+    picked.forEach(q => {
+      recentlyServedQuestionKeys.add(q.q.toLowerCase().trim());
+      if (recentlyServedQuestionKeys.size > 300) {
+        const first = recentlyServedQuestionKeys.values().next().value;
+        recentlyServedQuestionKeys.delete(first);
+      }
+    });
+
+    const uniqueSources = [...new Set(sources)];
+    return {
+      subject: subj,
+      topic: topicQuery || subj,
+      difficulty: difficulty || 'mixed',
+      fetchedAt: new Date().toISOString(),
+      offline: offline,
+      offlineNotice: offlineNotice,
+      sources: uniqueSources,
+      quizQuestions: shuffle(picked).slice(0, count),
+      questions: shuffle(picked).slice(0, count)
+    };
+  }
+
+  function buildDynamicTopUpQuestions(subj, topicQuery, need) {
+    const list = [];
+    if (subj === 'general' || subj === 'daily' || subj === 'custom' || subj === 'blitz' || subj === 'mixed') {
+      list.push(...generateCountriesQuiz(CORE_COUNTRIES, Math.max(need, 6)));
+      list.push(...generateBooksQuiz(CORE_BOOKS, 4));
+    }
+    const arts = subj === 'daily' || subj === 'mixed' || subj === 'blitz'
+      ? [].concat(ENCYCLOPEDIA_VAULT.math, ENCYCLOPEDIA_VAULT.physics, ENCYCLOPEDIA_VAULT.tech, ENCYCLOPEDIA_VAULT.biology, ENCYCLOPEDIA_VAULT.space, ENCYCLOPEDIA_VAULT.africa, ENCYCLOPEDIA_VAULT.general)
+      : (ENCYCLOPEDIA_VAULT[subj] || ENCYCLOPEDIA_VAULT.general);
+    list.push(...synthesizeQuizFromArticles(shuffle(arts), topicQuery || subj, Math.max(need, 6), subj));
+    return shuffle(list);
+  }
+
+  function buildOfflineFallbackQuiz(subj, topicQuery, count, difficulty) {
+    const qs = buildDynamicTopUpQuestions(subj, topicQuery, count);
+    return {
+      subject: subj,
+      topic: topicQuery || subj,
+      difficulty: difficulty || 'mixed',
+      fetchedAt: new Date().toISOString(),
+      offline: true,
+      offlineNotice: 'Live internet APIs aren’t available right now in this environment. Reconnect online to pull brand-new questions live from Wikipedia, NASA, Open Trivia DB, and 250+ countries.',
+      sources: ['Offline World & Library Reference'],
+      quizQuestions: qs.slice(0, count),
+      questions: qs.slice(0, count)
+    };
+  }
+
+  function escapeHtmlSimple(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // --- Friendly Customer Loading Screen (Never leaves a blank screen!) ---
+  function showInternetLoading(container, title, subtitle) {
+    if (!container) return;
+    container.innerHTML =
+      '<div class="qz-shell-narrow">' +
+        '<div class="qz-card qz-loading-card" role="status" aria-live="polite">' +
+          '<div class="qz-spinner" aria-hidden="true"></div>' +
+          '<span class="qz-eyebrow">FRESH FROM THE INTERNET</span>' +
+          '<h2>' + escapeHtmlSimple(title || 'Fetching fresh questions from the web…') + '</h2>' +
+          '<p class="qz-muted">' + escapeHtmlSimple(subtitle || 'Pulling brand-new facts from Wikipedia, Open Trivia DB, NASA & world databases so every round feels new.') + '</p>' +
+          '<div class="qz-loading-sources">' +
+            '<span>🌐 Wikipedia</span><span>🎯 Open Trivia</span><span>🚀 NASA</span><span>🌍 250+ Countries</span><span>📚 Open Library</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // --- Friendly Customer Error / Retry Card (Never a scary crash or blank screen!) ---
+  function renderInternetRetryCard(container, opts) {
+    if (!container) return;
+    const o = opts || {};
+    container.innerHTML =
+      '<div class="qz-shell-narrow">' +
+        '<div class="qz-card qz-empty-box">' +
+          '<span>🌐</span>' +
+          '<h2>Couldn’t reach the internet right now</h2>' +
+          '<p>' + escapeHtmlSimple(o.message || 'It looks like your connection is offline or taking a moment. Tap below to try again, or play a quick World & Library quiz.') + '</p>' +
+          '<div class="qz-result-actions" style="justify-content:center;margin-top:16px;">' +
+            '<button type="button" class="qz-btn primary" id="qzRetryInternetBtn">↻ Try Again Online</button>' +
+            (o.onOfflinePlay ? '<button type="button" class="qz-btn secondary" id="qzOfflineFallbackBtn">🌍 Play World & Library Quiz</button>' : '') +
+            (o.backHref ? '<a class="qz-btn secondary" href="' + escapeHtmlSimple(o.backHref) + '">' + escapeHtmlSimple(o.backLabel || 'Back Home') + '</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    const retryBtn = container.querySelector('#qzRetryInternetBtn');
+    if (retryBtn && typeof o.onRetry === 'function') retryBtn.addEventListener('click', o.onRetry);
+    const offBtn = container.querySelector('#qzOfflineFallbackBtn');
+    if (offBtn && typeof o.onOfflinePlay === 'function') offBtn.addEventListener('click', o.onOfflinePlay);
   }
 
   // --- Universal Live Internet Topic Search (Wikipedia + Open Library + NASA + Open Trivia in parallel!) ---
@@ -1030,6 +1489,10 @@
     getOnThisDayBundle: getOnThisDayBundle,
     fetchWikipediaFeatured: fetchWikipediaFeatured,
     fetchOpenTriviaCategory: fetchOpenTriviaCategory,
+    ensureOtdbToken: ensureOtdbToken,
+    fetchNumbersApiFacts: fetchNumbersApiFacts,
+    generateNumbersQuestions: generateNumbersQuestions,
+    generateOnThisDayQuestions: generateOnThisDayQuestions,
     fetchNasaLibrary: fetchNasaLibrary,
     fetchNasaApodBatch: fetchNasaApodBatch,
     fetchAllCountries: fetchAllCountries,
@@ -1038,6 +1501,9 @@
     generateBooksQuiz: generateBooksQuiz,
     synthesizeQuizFromArticles: synthesizeQuizFromArticles,
     getSectionKnowledge: getSectionKnowledge,
-    searchInternetEverything: searchInternetEverything
+    searchInternetEverything: searchInternetEverything,
+    generateFreshInternetQuiz: generateFreshInternetQuiz,
+    showInternetLoading: showInternetLoading,
+    renderInternetRetryCard: renderInternetRetryCard
   };
 });

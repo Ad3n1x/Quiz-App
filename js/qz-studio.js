@@ -84,11 +84,12 @@
       }).length;
       const progressPct = Math.round((completeCount / Math.max(1, state.questions.length)) * 100);
 
-      const templatesHtml = QZData.STUDIO_TEMPLATES.map(function (tpl) {
-        return '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="' + esc(tpl.id) + '" style="justify-content:flex-start">' +
-          '✨ ' + esc(tpl.name) +
-        '</button>';
-      }).join('');
+      const templatesHtml =
+        '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="fresh-mix" style="justify-content:flex-start">🌐 Fresh Web Mix (5 Live Qs)</button>' +
+        '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="history" style="justify-content:flex-start">📜 Today in History (Live Wikipedia)</button>' +
+        '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="space" style="justify-content:flex-start">🚀 NASA Space &amp; Astronomy</button>' +
+        '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="countries" style="justify-content:flex-start">🌍 250 World Countries</button>' +
+        '<button type="button" class="qz-btn secondary sm wide" data-load-tpl="books" style="justify-content:flex-start">📚 Open Library Books</button>';
 
       const questionsHtml = state.questions.map(function (q, idx) {
         const optsHtml = q.options.map(function (opt, oi) {
@@ -255,7 +256,8 @@
                 '</div>' +
               '</div>' +
               '<div class="qz-card qz-panel-pad">' +
-                '<h3 style="margin:0 0 10px;font-size:1rem">Quick Starter Templates</h3>' +
+                '<h3 style="margin:0 0 8px;font-size:1rem">⚡ 1-Click Fresh Internet Starters</h3>' +
+                '<p class="qz-muted" style="margin:0 0 10px;font-size:.82rem">Load brand-new verified questions straight from the web — zero canned defaults.</p>' +
                 '<div style="display:grid;gap:8px">' + templatesHtml + '</div>' +
                 '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
                   '<button type="button" class="qz-btn secondary sm" id="stExportJson">⬇ Export JSON</button>' +
@@ -422,27 +424,19 @@
         });
       });
 
-      // Templates
+      // 1-Click Live Internet Starters (Zero default template question banks!)
       mainEl.querySelectorAll('[data-load-tpl]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const tpl = QZData.STUDIO_TEMPLATES.find(function (t) { return t.id === btn.getAttribute('data-load-tpl'); });
-          if (!tpl) return;
-          state = {
-            title: tpl.title,
-            description: tpl.description,
-            timerPerQ: tpl.timerPerQ,
-            passingScore: tpl.passingScore,
-            shuffleQuestions: false,
-            shuffleOptions: true,
-            oneTime: false,
-            deadline: '',
-            questions: tpl.questions.map(function (q) {
-              return { question: q.question, options: q.options.slice(), correctIndex: q.correctIndex, explanation: q.explanation || '' };
-            })
+          const key = btn.getAttribute('data-load-tpl');
+          const titleMap = {
+            'fresh-mix': 'Fresh Internet Discovery Quiz',
+            'history': 'Today in History · Live Quiz',
+            'space': 'NASA Space & Astronomy Quiz',
+            'countries': 'World Countries, Capitals & Flags',
+            'books': 'Open Library Books & Authors'
           };
-          saveDraft(state);
-          QZ.toast('Loaded template: ' + tpl.name, 'success');
-          render();
+          state.title = titleMap[key] || 'Fresh Internet Quiz';
+          importFromWeb(key === 'fresh-mix' ? '' : key);
         });
       });
 
@@ -452,36 +446,45 @@
         const statusEl = mainEl.querySelector('#stWebStatus');
         const QZInternet = global.QZInternet;
         if (!QZInternet) return;
-        statusEl.textContent = 'Fetching fresh verified questions from the internet…';
+        if (statusEl) statusEl.textContent = '🌐 Fetching fresh verified questions live from the internet…';
         let generated = [];
         let suggestedTitle = state.title;
         try {
-          if (modeOrTopic === 'countries') {
+          const m = String(modeOrTopic || '').toLowerCase();
+          if (m === 'countries') {
             const list = await QZInternet.fetchAllCountries().catch(function () { return QZInternet.CORE_COUNTRIES; });
             generated = QZInternet.generateCountriesQuiz(list, 5);
             suggestedTitle = suggestedTitle || 'World Countries, Capitals & Flags';
-          } else if (modeOrTopic === 'space') {
-            const [nasa, apod] = await Promise.allSettled([QZInternet.fetchNasaLibrary('James Webb Space Telescope', 8), QZInternet.fetchNasaApodBatch(4)]);
-            const arts = [].concat(apod.status === 'fulfilled' ? apod.value : [], nasa.status === 'fulfilled' ? nasa.value : [], QZInternet.ENCYCLOPEDIA_VAULT.space);
-            generated = QZInternet.synthesizeQuizFromArticles(arts, 'NASA Space', 5, 'physics');
+          } else if (m === 'space') {
+            const res = await QZInternet.generateFreshInternetQuiz({ subject: 'physics', topic: 'NASA space astronomy universe', count: 5, avoidSeen: true });
+            generated = res.quizQuestions || [];
             suggestedTitle = suggestedTitle || 'NASA Space & Astronomy Quiz';
-          } else if (modeOrTopic === 'history') {
+          } else if (m === 'history') {
             const otd = await QZInternet.getOnThisDayBundle(new Date());
-            generated = QZInternet.synthesizeQuizFromArticles(otd.events, 'Today in History', 5, 'general');
+            generated = QZInternet.generateOnThisDayQuestions(otd, 5);
+            if (!generated.length) {
+              const res = await QZInternet.generateFreshInternetQuiz({ subject: 'general', topic: 'world history historical event', count: 5, avoidSeen: true });
+              generated = res.quizQuestions || [];
+            }
             suggestedTitle = suggestedTitle || ('Today in History · ' + otd.dayLabel);
-          } else if (modeOrTopic === 'books') {
-            generated = QZInternet.generateBooksQuiz(QZInternet.CORE_BOOKS, 5);
+          } else if (m === 'books') {
+            const books = await QZInternet.searchOpenLibrary('world literature classic', 12).catch(function () { return QZInternet.CORE_BOOKS; });
+            generated = QZInternet.generateBooksQuiz(books.length >= 4 ? books : QZInternet.CORE_BOOKS, 5);
             suggestedTitle = suggestedTitle || 'Famous Books & Literature Quiz';
+          } else if (!m) {
+            const res = await QZInternet.generateFreshInternetQuiz({ subject: 'daily', count: 5, avoidSeen: true });
+            generated = res.quizQuestions || [];
+            suggestedTitle = suggestedTitle || 'Fresh Internet Discovery Quiz';
           } else {
-            const res = await QZInternet.searchInternetEverything(modeOrTopic, { limit: 10 });
-            generated = QZInternet.synthesizeQuizFromArticles(res.articles, modeOrTopic, 5, 'general');
+            const res = await QZInternet.generateFreshInternetQuiz({ subject: 'general', topic: modeOrTopic, count: 5, avoidSeen: true });
+            generated = res.quizQuestions || [];
             suggestedTitle = suggestedTitle || (modeOrTopic + ' Web Quiz');
           }
         } catch (e) {
-          generated = QZInternet.synthesizeQuizFromArticles(QZInternet.ENCYCLOPEDIA_VAULT.general, 'General Knowledge', 5, 'general');
+          generated = [];
         }
         if (!generated.length) {
-          statusEl.textContent = 'No questions found — try another topic!';
+          if (statusEl) statusEl.textContent = 'Couldn’t reach the internet right now — check your connection and try again.';
           return;
         }
         // Replace blank starter questions first, then append
@@ -497,7 +500,7 @@
         state.questions = nonBlank.concat(added);
         if (!state.title.trim()) state.title = suggestedTitle;
         saveDraft(state);
-        QZ.toast('🌐 Added ' + added.length + ' verified internet questions!', 'success');
+        QZ.toast('🌐 Added ' + added.length + ' fresh questions from the internet!', 'success');
         render();
       }
       mainEl.querySelector('#stWebImportBtn').addEventListener('click', function () {

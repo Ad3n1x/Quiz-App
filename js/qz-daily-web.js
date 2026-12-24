@@ -53,7 +53,7 @@
   }
 
   function loadBundledStaticPack(topic, count) {
-    return safeFetchJson('./data/daily-quiz-pack.json', 2500).then(function (bundle) {
+    return safeFetchJson('./data/daily-quiz-pack.json', 2000).then(function (bundle) {
       const gen = global.QZWebGen;
       if (!bundle || !gen) return null;
       const today = gen.utcDateKey();
@@ -61,17 +61,18 @@
       const candidate = (!topic || topic === 'mixed')
         ? bundle.mixed
         : (bundle.topics && bundle.topics[topic]);
-      if (!candidate || !Array.isArray(candidate.questions) || !candidate.questions.length) return null;
+      // Only accept verified live-web packs from the daily worker — never serve old static default vaults!
+      if (!candidate || candidate.mode !== 'live-web' || !Array.isArray(candidate.questions) || !candidate.questions.length) return null;
       const qs = normalizePackQuestions(candidate.questions).slice(0, count || 10);
       if (!qs.length) return null;
       return {
         date: bundle.date,
         topic: topic || 'mixed',
         generatedAt: bundle.generatedAt || new Date().toISOString(),
-        mode: candidate.mode || 'github-actions-worker',
-        sources: candidate.sources || bundle.sources || ['Daily Web Worker'],
+        mode: 'live-web',
+        sources: candidate.sources || bundle.sources || ['Live Web Daily Worker'],
         questions: qs,
-        workerSource: 'bundled-daily-worker'
+        workerSource: 'bundled-live-worker'
       };
     });
   }
@@ -81,21 +82,21 @@
     const qs = '?topic=' + encodeURIComponent(topic || 'mixed') + '&count=' + encodeURIComponent(count || 10) + (refresh ? '&refresh=1' : '');
     const primary = base ? safeFetchJson(base + '/api/daily-quiz' + qs, 3200) : Promise.resolve(null);
     return primary.then(function (data) {
-      if (data && Array.isArray(data.questions) && data.questions.length) return data;
+      if (data && data.mode !== 'curated-vault' && Array.isArray(data.questions) && data.questions.length) return data;
       // Also try relative /api/daily-quiz when hosted behind unified server
       return safeFetchJson('./api/daily-quiz' + qs, 2200);
     }).then(function (data) {
-      if (!data || !Array.isArray(data.questions) || !data.questions.length) return null;
+      if (!data || data.mode === 'curated-vault' || !Array.isArray(data.questions) || !data.questions.length) return null;
       const clean = normalizePackQuestions(data.questions);
       if (!clean.length) return null;
       return {
         date: data.date || (global.QZWebGen ? global.QZWebGen.utcDateKey() : ''),
         topic: data.topic || topic || 'mixed',
         generatedAt: data.generatedAt || new Date().toISOString(),
-        mode: data.mode || 'live-server-worker',
-        sources: Array.isArray(data.sources) ? data.sources : ['Daily Web Worker'],
+        mode: data.mode || 'live-web',
+        sources: Array.isArray(data.sources) ? data.sources : ['Live Web Daily Worker'],
         questions: clean.slice(0, count || 10),
-        workerSource: data.sourceWorker || 'server-worker'
+        workerSource: data.sourceWorker || 'server-live-worker'
       };
     });
   }
@@ -118,7 +119,9 @@
         mode: pack.mode,
         sources: pack.sources,
         questions: normalizePackQuestions(pack.questions),
-        workerSource: pack.mode === 'live-web' ? 'live-browser-web' : 'curated-web-vault'
+        workerSource: pack.offline ? 'offline-web-preview' : 'live-browser-web',
+        offline: !!pack.offline,
+        offlineNotice: pack.offlineNotice || ''
       };
     });
   }

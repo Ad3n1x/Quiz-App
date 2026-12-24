@@ -55,70 +55,139 @@ type Room = {
   last_question_correct?: number;
 };
 
-type QuizPack = {
+type QuizPackMeta = {
   id: string;
   name: string;
   emoji: string;
   desc: string;
-  questions: Question[];
+  topic: string;
+  categoryId?: number;
 };
 
 const AVATARS = ['⚡', '🦊', '🦁', '🔥', '🎯', '🚀', '👑', '🎨', '🦉', '🌊'];
 
-const QUIZ_PACKS: QuizPack[] = [
-  {
-    id: 'classics',
-    name: 'QZ Classics',
-    emoji: '⚡',
-    desc: '5 quick mixed questions across general knowledge, science, and maths.',
-    questions: [
-      { text: 'Which city is Nigeria’s capital?', options: ['Lagos', 'Abuja', 'Kano', 'Ibadan'], answer: 1, seconds: 15, explanation: 'Abuja became Nigeria’s capital in 1991.' },
-      { text: 'What is the chemical symbol for gold?', options: ['Go', 'Gd', 'Au', 'Ag'], answer: 2, seconds: 15, explanation: 'Au comes from the Latin word aurum.' },
-      { text: 'Which planet is known as the Red Planet?', options: ['Venus', 'Mars', 'Jupiter', 'Mercury'], answer: 1, seconds: 15, explanation: 'Iron-rich dust gives Mars its reddish appearance.' },
-      { text: 'What is 12 × 8?', options: ['86', '92', '96', '108'], answer: 2, seconds: 15, explanation: '12 multiplied by 8 equals 96.' },
-      { text: 'Which ocean borders Nigeria to the south?', options: ['Indian Ocean', 'Pacific Ocean', 'Arctic Ocean', 'Atlantic Ocean'], answer: 3, seconds: 15, explanation: 'Nigeria’s southern coastline borders the Gulf of Guinea in the Atlantic Ocean.' },
-    ],
-  },
-  {
-    id: 'nigeria-africa',
-    name: 'Nigeria & Africa',
-    emoji: '🌍',
-    desc: 'Celebrate African geography, history, culture, and landmarks.',
-    questions: [
-      { text: 'Which West African country is known as the Giant of Africa?', options: ['Ghana', 'Nigeria', 'Kenya', 'Egypt'], answer: 1, seconds: 15, explanation: 'Nigeria is widely called the Giant of Africa due to its population and economy.' },
-      { text: 'Mount Kilimanjaro is located in which country?', options: ['Kenya', 'Tanzania', 'Ethiopia', 'Uganda'], answer: 1, seconds: 15, explanation: 'Mount Kilimanjaro, Africa’s highest peak, sits in northeastern Tanzania.' },
-      { text: 'Which Nigerian author wrote Things Fall Apart?', options: ['Wole Soyinka', 'Chimamanda Ngozi Adichie', 'Chinua Achebe', 'Ben Okri'], answer: 2, seconds: 15, explanation: 'Chinua Achebe published Things Fall Apart in 1958.' },
-      { text: 'What is the largest desert in Africa?', options: ['Kalahari', 'Sahara', 'Namib', 'Danakil'], answer: 1, seconds: 15, explanation: 'The Sahara is the largest hot desert on Earth, covering much of North Africa.' },
-      { text: 'Lekki Conservation Centre is famous for which record-breaking attraction?', options: ['Longest Canopy Walkway in Africa', 'Tallest Waterfall', 'Largest Zoo', 'Biggest Stadium'], answer: 0, seconds: 15, explanation: 'The Lekki canopy walkway stretches 401 metres above the Lagos lagoon forest.' },
-    ],
-  },
-  {
-    id: 'stem',
-    name: 'STEM Sprint',
-    emoji: '🔬',
-    desc: 'Fast-paced maths, physics, chemistry, and space challenge.',
-    questions: [
-      { text: 'What is the speed of light in a vacuum (approx.)?', options: ['300,000 km/s', '150,000 km/s', '30,000 km/s', '1,000 km/s'], answer: 0, seconds: 15, explanation: 'Light travels at approximately 299,792 kilometres per second.' },
-      { text: 'What is the value of π (pi) rounded to 2 decimal places?', options: ['3.12', '3.14', '3.16', '2.14'], answer: 1, seconds: 15, explanation: 'Pi is approximately 3.14159...' },
-      { text: 'Which gas makes up about 78% of Earth’s atmosphere?', options: ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Hydrogen'], answer: 2, seconds: 15, explanation: 'Nitrogen accounts for roughly 78% of dry air, with oxygen at 21%.' },
-      { text: 'What is the square root of 144?', options: ['10', '11', '12', '14'], answer: 2, seconds: 15, explanation: '12 × 12 = 144.' },
-      { text: 'Which force keeps planets in orbit around the Sun?', options: ['Friction', 'Gravity', 'Magnetism', 'Tension'], answer: 1, seconds: 15, explanation: 'Gravitational attraction keeps the planets orbiting the Sun.' },
-    ],
-  },
-  {
-    id: 'pop-tech',
-    name: 'Pop Culture & Tech',
-    emoji: '💻',
-    desc: 'Games, internet culture, gadgets, and modern trivia.',
-    questions: [
-      { text: 'What does CPU stand for in computing?', options: ['Central Processing Unit', 'Computer Power Utility', 'Core Program User', 'Control Panel Unit'], answer: 0, seconds: 15, explanation: 'CPU stands for Central Processing Unit, the brain of a computer.' },
-      { text: 'Which game features falling tetromino blocks?', options: ['Pac-Man', 'Tetris', 'Minecraft', 'Pong'], answer: 1, seconds: 15, explanation: 'Tetris was created by Alexey Pajitnov in 1984.' },
-      { text: 'How many bits are in one byte?', options: ['4', '8', '16', '32'], answer: 1, seconds: 15, explanation: 'One byte consists of 8 bits, allowing 256 distinct values.' },
-      { text: 'Which company originally created the Android operating system before Google acquired it?', options: ['Android Inc.', 'Nokia', 'BlackBerry', 'IBM'], answer: 0, seconds: 15, explanation: 'Android Inc. was founded in 2003 and acquired by Google in 2005.' },
-      { text: 'In chess, which piece can jump over other pieces?', options: ['Bishop', 'Rook', 'Knight', 'Queen'], answer: 2, seconds: 15, explanation: 'The knight moves in an L-shape and is the only piece that can jump over others.' },
-    ],
-  },
+// Zero hardcoded default question banks! Every mode fetches fresh questions live from Wikipedia, Open Trivia DB & 250+ countries.
+const LIVE_WEB_PACKS: QuizPackMeta[] = [
+  { id: 'live-mix', name: 'Surprise Web Mix', emoji: '🌐', desc: 'Fresh live mix pulled from Wikipedia, Open Trivia DB & world facts.', topic: 'mixed' },
+  { id: 'science-space', name: 'Science & Space', emoji: '🚀', desc: 'Fresh science, physics & astronomy questions from Open Trivia & Wikipedia.', topic: 'science', categoryId: 17 },
+  { id: 'world-countries', name: '250 World Countries', emoji: '🌍', desc: 'Fresh capitals, flags, currencies & nations pulled from REST Countries.', topic: 'countries', categoryId: 22 },
+  { id: 'today-history', name: 'Today in History', emoji: '📜', desc: 'Real historical events pulled live from Wikipedia On This Day.', topic: 'history', categoryId: 23 },
+  { id: 'tech-ai', name: 'Tech & AI', emoji: '💻', desc: 'Fresh computing, inventions & gadget trivia straight from the web.', topic: 'tech', categoryId: 18 },
+  { id: 'nigeria-africa', name: 'Nigeria & Africa', emoji: '🌍', desc: 'Fresh rotating questions on Nigeria & African nations from the web.', topic: 'africa' },
 ];
+
+function shuffleArr<T>(arr: T[]): T[] {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function stripWebText(s: string): string {
+  return String(s || '').replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').trim();
+}
+
+async function fetchLiveInternetQuestions(topic: string, count = 5, categoryId?: number, seconds = 20): Promise<Question[]> {
+  const out: Question[] = [];
+  const cleanFour = (prompt: string, correct: string, wrong: string[], explanation: string) => {
+    const opts = shuffleArr([correct, ...wrong.filter(w => w && w.toLowerCase() !== correct.toLowerCase())].slice(0, 4));
+    if (opts.length !== 4 || !prompt) return;
+    const ans = opts.findIndex(o => o.toLowerCase() === correct.toLowerCase());
+    if (ans < 0) return;
+    out.push({ text: prompt, options: opts, answer: ans, seconds, explanation });
+  };
+
+  const tl = (topic || 'mixed').toLowerCase();
+
+  // 1. Open Trivia DB (22 categories!)
+  const fetchOtdb = async () => {
+    const allCats = [9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 25, 27, 28, 30];
+    const cat = categoryId || (tl.includes('math') ? 19 : tl.includes('tech') || tl.includes('ai') ? 18 : tl.includes('science') || tl.includes('space') ? 17 : tl.includes('hist') ? 23 : tl.includes('countr') || tl.includes('geo') ? 22 : tl.includes('bio') ? 27 : shuffleArr(allCats)[0]);
+    const r = await fetch(`https://opentdb.com/api.php?amount=${Math.min(10, count)}&category=${cat}&type=multiple&encode=url3986`);
+    const d = await r.json();
+    if (d && d.response_code === 0 && Array.isArray(d.results)) {
+      d.results.forEach((item: any) => {
+        const q = stripWebText(decodeURIComponent(item.question || ''));
+        const c = stripWebText(decodeURIComponent(item.correct_answer || ''));
+        const w = (item.incorrect_answers || []).map((x: string) => stripWebText(decodeURIComponent(x)));
+        cleanFour(q, c, w, `Verified answer: ${c}. Source: Open Trivia DB (${stripWebText(decodeURIComponent(item.category || 'Trivia'))}).`);
+      });
+    }
+  };
+
+  // 2. Wikipedia Live Search + Random articles -> dynamic quiz
+  const fetchWiki = async () => {
+    const query = tl === 'mixed' ? '' : tl === 'africa' ? 'Nigeria African history geography' : tl === 'countries' ? 'world geography country' : tl === 'history' ? 'world history ancient civilization' : tl === 'science' ? 'physics astronomy space' : tl;
+    const url = query
+      ? `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=0&gsrlimit=12&prop=extracts&exintro=1&explaintext=1&format=json&origin=*`
+      : `https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=12&prop=extracts&exintro=1&explaintext=1&format=json&origin=*`;
+    const r = await fetch(url);
+    const d = await r.json();
+    const pages = d?.query?.pages ? Object.values(d.query.pages) as any[] : [];
+    const usable = pages.filter(p => p && p.title && p.extract && p.extract.length >= 75 && p.extract.length <= 360 && p.title.length <= 38 && !/^List of /i.test(p.title) && !/disambiguation/i.test(p.title));
+    const picked = shuffleArr(usable);
+    for (let i = 0; i < Math.min(6, picked.length - 3); i++) {
+      const p = picked[i];
+      const sent = (p.extract.match(/^[^.!?]{35,165}[.!?]/) || [p.extract.slice(0, 150)])[0].trim();
+      if (!sent.toLowerCase().includes(p.title.toLowerCase())) {
+        const wrong = [picked[(i + 1) % picked.length].title, picked[(i + 2) % picked.length].title, picked[(i + 3) % picked.length].title];
+        cleanFour(`Which topic matches this real Wikipedia summary: "${sent}"?`, p.title, wrong, p.extract.slice(0, 220) + ' (Source: Wikipedia)');
+      }
+    }
+  };
+
+  // 3. REST Countries (250+ nations!)
+  const fetchCountries = async () => {
+    const r = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,region,subregion,flag');
+    const d = await r.json();
+    if (!Array.isArray(d)) return;
+    let pool = d.map((c: any) => ({
+      name: c?.name?.common || '',
+      capital: Array.isArray(c?.capital) ? c.capital[0] : '',
+      region: c?.region || 'World',
+      flag: c?.flag || '🌍',
+    })).filter(c => c.name && c.capital && c.capital.length <= 28);
+    if (tl === 'africa') pool = pool.filter(c => c.region === 'Africa');
+    const picked = shuffleArr(pool).slice(0, count);
+    picked.forEach((c, idx) => {
+      if (idx % 2 === 0) {
+        const wrong = shuffleArr(pool.filter(x => x.capital !== c.capital && x.name !== c.name)).slice(0, 3).map(x => x.capital);
+        cleanFour(`What is the capital city of ${c.name} ${c.flag}?`, c.capital, wrong, `${c.capital} is the capital of ${c.name} (${c.region}).`);
+      } else {
+        const wrong = shuffleArr(pool.filter(x => x.name !== c.name)).slice(0, 3).map(x => x.name);
+        cleanFour(`Which country has ${c.capital} as its capital in ${c.region} (${c.flag})?`, c.name, wrong, `${c.capital} is the capital city of ${c.name}.`);
+      }
+    });
+  };
+
+  // 4. Wikipedia On This Day History Events
+  const fetchHistory = async () => {
+    const now = new Date();
+    const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(now.getUTCDate()).padStart(2, '0');
+    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`);
+    const d = await r.json();
+    const evs = (Array.isArray(d?.events) ? d.events : []).filter((e: any) => e && e.year >= 1450 && e.text && e.text.length >= 35 && e.text.length <= 200);
+    const years = Array.from(new Set(evs.map((e: any) => e.year))) as number[];
+    shuffleArr(evs).slice(0, count).forEach((ev: any) => {
+      const wrong = shuffleArr(years.filter(y => y !== ev.year && Math.abs(y - ev.year) >= 3 && Math.abs(y - ev.year) <= 65)).slice(0, 3).map(String);
+      cleanFour(`In what year did this happen: "${ev.text.length > 120 ? ev.text.slice(0, 118) + '…' : ev.text}"?`, String(ev.year), wrong, `${ev.text} (${ev.year}) — Wikipedia On This Day.`);
+    });
+  };
+
+  const tasks: Promise<void>[] = [];
+  if (tl === 'countries' || tl === 'africa') tasks.push(fetchCountries().catch(() => {}));
+  if (tl === 'history') tasks.push(fetchHistory().catch(() => {}));
+  if (tl === 'mixed' || tl === 'africa') tasks.push(fetchWiki().catch(() => {}));
+  if (tl === 'countries' || tl === 'history') tasks.push(fetchOtdb().catch(() => {}));
+  else tasks.push(fetchOtdb().catch(() => {}));
+  if (tl === 'mixed') tasks.push(fetchCountries().catch(() => {}), fetchHistory().catch(() => {}));
+
+  await Promise.all(tasks);
+  return shuffleArr(out).slice(0, count);
+}
 
 const OPTION_COLORS = ['#d4ff3f', '#38bdf8', '#fbbf24', '#c084fc'];
 const SESSION_KEY = 'qz-live-session-v2';
@@ -166,7 +235,7 @@ function App() {
   const [clock, setClock] = useState(() => Date.now());
   const [savedSession, setSavedSession] = useState(loadSavedSession);
 
-  // Host question editor
+  // Host question editor (starts empty & loads fresh live web questions on demand!)
   const [customQuestions, setCustomQuestions] = useState<Question[]>(() => {
     try {
       const saved = localStorage.getItem('qz-live-question-draft');
@@ -175,9 +244,9 @@ function App() {
         if (Array.isArray(parsed) && parsed.length > 0 && parsed.length <= 20) return parsed;
       }
     } catch {}
-    return QUIZ_PACKS[0].questions.map(q => ({ ...q, options: [...q.options] }));
+    return [];
   });
-  const [selectedPackId, setSelectedPackId] = useState('classics');
+  const [selectedPackId, setSelectedPackId] = useState('live-mix');
   const [webTopicInput, setWebTopicInput] = useState('');
   const [webLoading, setWebLoading] = useState(false);
 
@@ -304,14 +373,24 @@ function App() {
 
   const hostGame = () =>
     run(async () => {
-      if (!name.trim()) throw new Error('Enter a host name first.');
-      if (customQuestions.length > 20) throw new Error('Keep each game to 20 questions or fewer.');
-      if (customQuestions.some(q => !q.text.trim() || q.options.length !== 4 || q.options.some(o => !o.trim()))) {
+      if (!name.trim()) throw new Error('Enter your host name first so players know who invited them.');
+      let qsToSend = customQuestions;
+      if (!qsToSend.length) {
+        const packMeta = LIVE_WEB_PACKS.find(p => p.id === selectedPackId) || LIVE_WEB_PACKS[0];
+        setNotice('🌐 Fetching fresh live internet questions for your room…');
+        qsToSend = await fetchLiveInternetQuestions(packMeta.topic, 8, packMeta.categoryId, 20);
+        if (!qsToSend.length) {
+          throw new Error('Pick a live web pack above or add at least 1 question below to start your room.');
+        }
+        setCustomQuestions(qsToSend);
+      }
+      if (qsToSend.length > 20) throw new Error('Keep each game to 20 questions or fewer.');
+      if (qsToSend.some(q => !q.text.trim() || q.options.length !== 4 || q.options.some(o => !o.trim()))) {
         throw new Error('Every question needs a prompt and four non-empty options.');
       }
       const res = await api.post('/api/rooms', {
         host_name: name.trim(),
-        questions: customQuestions,
+        questions: qsToSend,
       });
       const r = res.data.room as Room;
       const hk = r.host_key || '';
@@ -470,23 +549,33 @@ function App() {
   };
 
   // --- Offline Party Pass-and-Play helpers ---
-  function startPartyMatch() {
+  async function startPartyMatch() {
     const valid = partyPlayers.filter(p => p.name.trim());
     if (valid.length < 2) {
       setErrorMsg('Add at least 2 players for Pass-and-Play Party Mode.');
       return;
     }
-    const pack = QUIZ_PACKS.find(p => p.id === partyPackId) || QUIZ_PACKS[0];
-    const reset = valid.map(p => ({ ...p, name: p.name.trim(), score: 0 }));
-    setPartyPlayers(reset);
-    setPartyDeck(pack.questions.map(q => ({ ...q, options: [...q.options] })));
-    setPartyTurnIdx(0);
-    setPartyQIdx(0);
-    setPartyChoice(null);
-    setPartyAward(0);
-    setPartyPhase('pass');
+    const packMeta = LIVE_WEB_PACKS.find(p => p.id === partyPackId) || LIVE_WEB_PACKS[0];
+    setBusy(true);
     setErrorMsg('');
-    setView('party-play');
+    try {
+      const liveQs = await fetchLiveInternetQuestions(packMeta.topic, Math.max(5, valid.length * 2), packMeta.categoryId, 15);
+      if (liveQs.length < 3) {
+        setErrorMsg('Couldn’t reach live web feeds right now. Check your internet connection and try again!');
+        return;
+      }
+      const reset = valid.map(p => ({ ...p, name: p.name.trim(), score: 0 }));
+      setPartyPlayers(reset);
+      setPartyDeck(liveQs);
+      setPartyTurnIdx(0);
+      setPartyQIdx(0);
+      setPartyChoice(null);
+      setPartyAward(0);
+      setPartyPhase('pass');
+      setView('party-play');
+    } finally {
+      setBusy(false);
+    }
   }
 
   function submitPartyAnswer(optIdx: number) {
@@ -523,22 +612,34 @@ function App() {
     }
   }
 
-  // --- Solo Live Arcade helpers ---
-  function startSoloArcade(packId = arcadePackId) {
-    const pack = QUIZ_PACKS.find(p => p.id === packId) || QUIZ_PACKS[0];
+  // --- Solo Live Arcade helpers (100% Fresh Live Internet Questions!) ---
+  const [arcadeLoading, setArcadeLoading] = useState(false);
+  async function startSoloArcade(packId = arcadePackId) {
+    const packMeta = LIVE_WEB_PACKS.find(p => p.id === packId) || LIVE_WEB_PACKS[0];
     setArcadePackId(packId);
-    setArcadeDeck(pack.questions.map(q => ({ ...q, options: [...q.options] })));
-    setArcadeQIdx(0);
-    setArcadeScore(0);
-    setArcadeStreak(0);
-    setArcadeBestStreak(0);
-    setArcadeCorrect(0);
-    setArcadeSelected(null);
-    setArcadeRevealed(false);
-    setArcadeFinished(false);
-    setArcadeQStart(Date.now());
-    setArcadeQSeconds(pack.questions[0]?.seconds || 15);
-    setView('solo-arcade');
+    setArcadeLoading(true);
+    setErrorMsg('');
+    try {
+      const liveQs = await fetchLiveInternetQuestions(packMeta.topic, 5, packMeta.categoryId, 15);
+      if (!liveQs.length) {
+        setErrorMsg('Couldn’t reach the live internet feeds right now. Check your connection and try again!');
+        return;
+      }
+      setArcadeDeck(liveQs);
+      setArcadeQIdx(0);
+      setArcadeScore(0);
+      setArcadeStreak(0);
+      setArcadeBestStreak(0);
+      setArcadeCorrect(0);
+      setArcadeSelected(null);
+      setArcadeRevealed(false);
+      setArcadeFinished(false);
+      setArcadeQStart(Date.now());
+      setArcadeQSeconds(liveQs[0]?.seconds || 15);
+      setView('solo-arcade');
+    } finally {
+      setArcadeLoading(false);
+    }
   }
 
   function submitArcadeAnswer(optIdx: number) {
@@ -686,12 +787,12 @@ function App() {
             {/* Solo Live Arcade Quick Launch Strip */}
             <div className="panel" style={{ marginTop: 18, maxWidth: '100%' }}>
               <div className="section-head" style={{ marginBottom: 10 }}>
-                <h3><Sparkles size={18} /> Solo Live Arcade — instant timed speed run (100% offline)</h3>
-                <span>PLAY NOW</span>
+                <h3><Sparkles size={18} /> Solo Live Arcade — fresh internet questions, instant speed run</h3>
+                <span>{arcadeLoading ? 'FETCHING…' : 'LIVE WEB'}</span>
               </div>
               <div className="preset-row">
-                {QUIZ_PACKS.map(pack => (
-                  <button key={pack.id} className="preset-chip" onClick={() => startSoloArcade(pack.id)}>
+                {LIVE_WEB_PACKS.map(pack => (
+                  <button key={pack.id} disabled={arcadeLoading} className="preset-chip" onClick={() => startSoloArcade(pack.id)}>
                     {pack.emoji} {pack.name} →
                   </button>
                 ))}
@@ -758,23 +859,40 @@ function App() {
                       setNotice('🌐 Loaded Today’s Fresh Web Quiz Pack (' + qs.length + ' explained questions)!');
                       return;
                     }
-                  } catch {}
-                  setSelectedPackId(QUIZ_PACKS[0].id);
-                  setCustomQuestions(QUIZ_PACKS[0].questions.map(q => ({ ...q, options: [...q.options] })));
-                  setNotice('Loaded Daily Web fallback pack!');
+                    const liveQs = await fetchLiveInternetQuestions('mixed', 10, undefined, 25);
+                    if (liveQs.length) {
+                      setSelectedPackId('daily-web');
+                      setCustomQuestions(liveQs);
+                      setNotice('🌐 Loaded ' + liveQs.length + ' fresh internet questions!');
+                    }
+                  } catch {
+                    setNotice('Couldn’t reach live web feeds right now — check connection or enter your own questions below.');
+                  }
                 }}
               >
                 🌐 Today’s Web Quiz
               </button>
-              {QUIZ_PACKS.map(pack => (
+              {LIVE_WEB_PACKS.map(pack => (
                 <button
                   key={pack.id}
                   type="button"
+                  disabled={webLoading}
                   className={'preset-chip' + (selectedPackId === pack.id ? ' active' : '')}
-                  onClick={() => {
+                  onClick={async () => {
+                    setWebLoading(true);
                     setSelectedPackId(pack.id);
-                    setCustomQuestions(pack.questions.map(q => ({ ...q, options: [...q.options] })));
-                    setNotice('Loaded ' + pack.name + ' (' + pack.questions.length + ' questions)!');
+                    setNotice('🌐 Pulling fresh ' + pack.name + ' questions from the internet…');
+                    try {
+                      const qs = await fetchLiveInternetQuestions(pack.topic, 8, pack.categoryId, 25);
+                      if (qs.length) {
+                        setCustomQuestions(qs);
+                        setNotice('🌐 Loaded ' + qs.length + ' fresh ' + pack.name + ' questions from the web!');
+                      } else {
+                        setNotice('Couldn’t reach live web feeds right now — check your internet connection.');
+                      }
+                    } finally {
+                      setWebLoading(false);
+                    }
                   }}
                 >
                   {pack.emoji} {pack.name}
@@ -866,11 +984,20 @@ function App() {
                             }
                           } catch {}
                         }
-                        if (qs.length) {
+                      if (qs.length) {
+                        setSelectedPackId('web-' + sec);
+                        setCustomQuestions(qs);
+                        setNotice('🌐 Loaded live ' + sec.toUpperCase() + ' internet pack (' + qs.length + ' explained Qs)!');
+                      } else {
+                        const directQs = await fetchLiveInternetQuestions(sec, 8, undefined, 25);
+                        if (directQs.length) {
                           setSelectedPackId('web-' + sec);
-                          setCustomQuestions(qs);
-                          setNotice('🌐 Loaded live ' + sec.toUpperCase() + ' internet pack (' + qs.length + ' explained Qs)!');
+                          setCustomQuestions(directQs);
+                          setNotice('🌐 Loaded ' + directQs.length + ' fresh ' + sec.toUpperCase() + ' questions straight from the web!');
+                        } else {
+                          setNotice('Couldn’t reach live web feeds right now — try again in a moment.');
                         }
+                      }
                       } finally {
                         setWebLoading(false);
                       }
@@ -889,7 +1016,19 @@ function App() {
               </div>
               <div className="editor-tools">
                 <span>Anti-cheat enabled: answers stay hidden until each round finishes.</span>
-                <button className="text-button" onClick={() => setCustomQuestions(QUIZ_PACKS[0].questions.map(q => ({ ...q, options: [...q.options] })))}>Reset pack</button>
+                <button className="text-button" disabled={webLoading} onClick={async () => {
+                  setWebLoading(true);
+                  try {
+                    const qs = await fetchLiveInternetQuestions('mixed', 8, undefined, 20);
+                    if (qs.length) {
+                      setSelectedPackId('live-mix');
+                      setCustomQuestions(qs);
+                      setNotice('🌐 Refreshed with ' + qs.length + ' brand-new web questions!');
+                    }
+                  } finally {
+                    setWebLoading(false);
+                  }
+                }}>↻ Load fresh web pack</button>
               </div>
               {customQuestions.map((q, i) => (
                 <details key={i} className="edit-question">
@@ -1206,9 +1345,9 @@ function App() {
               </div>
             )}
 
-            <label className="field-label" style={{ marginTop: 16 }}>CHOOSE A QUIZ PACK</label>
+            <label className="field-label" style={{ marginTop: 16 }}>CHOOSE A LIVE INTERNET PACK</label>
             <div className="preset-row">
-              {QUIZ_PACKS.map(pack => (
+              {LIVE_WEB_PACKS.map(pack => (
                 <button
                   key={pack.id}
                   type="button"
@@ -1220,8 +1359,8 @@ function App() {
               ))}
             </div>
 
-            <button className="btn gold wide" onClick={startPartyMatch}>
-              <Users size={17} /> Start Pass-and-Play Party →
+            <button className="btn gold wide" disabled={busy} onClick={startPartyMatch}>
+              <Users size={17} /> {busy ? 'Fetching fresh web questions…' : 'Start Pass-and-Play Party →'}
             </button>
           </div>
         )}

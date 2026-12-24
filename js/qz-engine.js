@@ -33,7 +33,9 @@
       why: q.why || '',
       hint: q.hint || '',
       subject: q.subject || 'general',
-      difficulty: q.difficulty || 'mixed'
+      difficulty: q.difficulty || 'mixed',
+      topic: q.topic || '',
+      source: q.source || null
     };
   }
 
@@ -78,10 +80,50 @@
         why: q.why || q.explanation || '',
         hint: q.hint || '',
         subject: q.subject || opts.subject || 'general',
-        difficulty: q.difficulty || opts.difficulty || 'standard'
+        difficulty: q.difficulty || opts.difficulty || 'standard',
+        topic: q.topic || '',
+        source: q.source || null
       };
       return opts.shuffleOptions ? shuffleQuestionOptions(normalized) : normalized;
     });
+    let extraBlitzPool = [];
+    let fetchingBlitzRefill = false;
+    function triggerBlitzInternetRefill() {
+      if (fetchingBlitzRefill) return;
+      if (typeof opts.onFetchMoreBlitz === 'function') {
+        fetchingBlitzRefill = true;
+        Promise.resolve(opts.onFetchMoreBlitz()).then(function (more) {
+          if (Array.isArray(more) && more.length) {
+            const existingIds = new Set(questions.concat(extraBlitzPool).map(function (x) { return x.id; }));
+            const fresh = more.filter(function (x) { return x && x.q && Array.isArray(x.a) && !existingIds.has(x.id); }).map(function (q) {
+              return {
+                id: q.id || QZ.uid('q_web_'),
+                q: q.q || q.question || '',
+                a: (q.a || q.options || []).slice(0, 4).map(String),
+                correct: typeof q.correct === 'number' ? q.correct : 0,
+                why: q.why || q.explanation || '',
+                hint: q.hint || '',
+                subject: q.subject || opts.subject || 'general',
+                difficulty: q.difficulty || 'mixed',
+                topic: q.topic || '',
+                source: q.source || null
+              };
+            });
+            extraBlitzPool = extraBlitzPool.concat(QZ.shuffle(fresh));
+          }
+        }).catch(function () {}).finally(function () {
+          fetchingBlitzRefill = false;
+        });
+      } else if (global.QZInternet && typeof global.QZInternet.generateFreshInternetQuiz === 'function') {
+        fetchingBlitzRefill = true;
+        global.QZInternet.generateFreshInternetQuiz({ subject: 'mixed', count: 12 }).then(function (res) {
+          const more = (res && res.quizQuestions) || [];
+          if (more.length) extraBlitzPool = extraBlitzPool.concat(QZ.shuffle(more));
+        }).catch(function () {}).finally(function () {
+          fetchingBlitzRefill = false;
+        });
+      }
+    }
 
     if (!questions.length) {
       container.innerHTML =
@@ -322,13 +364,15 @@
       if (opts.totalTimerSec <= 0) return;
       clearInterval(globalTimerId);
       globalDeadline = Date.now() + opts.totalTimerSec * 1000;
+      triggerBlitzInternetRefill();
       globalTimerId = setInterval(function () {
         if (finished) { clearInterval(globalTimerId); return; }
         const remMs = globalDeadline - Date.now();
         globalTimeLeft = Math.max(0, remMs / 1000);
         const pill = container.querySelector('#qzGlobalTimer');
         if (pill) {
-          pill.querySelector('strong').textContent = formatSec(globalTimeLeft);
+          const strongEl = pill.querySelector('strong');
+          if (strongEl) strongEl.textContent = formatSec(globalTimeLeft);
           pill.classList.toggle('urgent', globalTimeLeft <= 10);
         }
         const secInt = Math.ceil(globalTimeLeft);
@@ -504,13 +548,15 @@
       if (!answered || finished) return;
       QZ.sound.play('click');
       if (opts.totalTimerSec > 0) {
-        // In Blitz mode, loop through shuffled questions until the 60s clock expires!
         if (index < questions.length - 1) {
+          if (index >= questions.length - 3) triggerBlitzInternetRefill();
           index += 1;
           renderPlay();
         } else {
-          // Extend seamlessly with more shuffled questions so 60s Blitz never runs dry!
-          const extra = QZ.shuffle(global.QZData ? global.QZData.getBlitzPool() : questions).slice(0, 15);
+          triggerBlitzInternetRefill();
+          const extra = extraBlitzPool.length
+            ? extraBlitzPool.splice(0, 12)
+            : QZ.shuffle(questions).slice(0, 12);
           questions = questions.concat(extra);
           index += 1;
           renderPlay();

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#081116">
-  <meta name="description" content="QZ Custom Quiz Player — Open a shared QZ quiz link or enter a creator's access code and play with explanations and instant review.">
-  <title>Take a Custom Quiz — QZ</title>
+  <meta name="description" content="QZ Custom Quiz Player — Open a shared quiz link or enter a friend's access code and play instantly with clear explanations.">
+  <title>Take a Shared Quiz — QZ</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./qz-shared.css">
   <script>(function(){try{if(localStorage.getItem('qzTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
@@ -16,11 +16,14 @@
     <header class="qz-header" id="qzHeader"></header>
     <main id="main"></main>
     <footer class="qz-footer">
-      <span>© 2026 QZ Quiz Arena · Custom Quiz Player</span>
-      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Arenas</a> · <a href="./progress.html">Progress</a> · <a href="./customquiz.html">Quiz Studio</a></span>
+      <span>© 2026 QZ · Custom Quiz Player</span>
+      <span><a href="./index.html">Home</a> · <a href="./web-daily.html">Daily Web</a> · <a href="./explore.html">Explore Web</a> · <a href="./daily.html">Daily &amp; Blitz</a> · <a href="./arenas.html">Subjects</a> · <a href="./progress.html">Progress</a> · <a href="./customquiz.html">Quiz Maker</a></span>
     </footer>
   </div>
   <script src="./js/qz-data.js" data-qz-core></script>
+  <script src="./js/qz-web-gen.js" data-qz-core></script>
+  <script src="./js/qz-daily-web.js" data-qz-core></script>
+  <script src="./js/qz-internet.js" data-qz-core></script>
   <script src="./js/qz-core.js" data-qz-core></script>
   <script src="./js/qz-engine.js" data-qz-core></script>
   <script src="./js/qz-custom-play.js" data-qz-core></script>
