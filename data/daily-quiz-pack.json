@@ -1,925 +1,941 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T15:50:23.094Z",
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T05:44:12.892Z",
   "worker": "qz-daily-internet-worker",
   "sources": [
-    "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+    "Open Trivia DB",
+    "Wikipedia Live",
+    "REST Countries (24+ nations)",
+    "Open Library",
+    "Wikipedia On This Day"
   ],
   "mixed": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "topic": "mixed",
-    "generatedAt": "2026-12-24T15:50:23.075Z",
-    "mode": "curated-vault",
+    "generatedAt": "2026-12-25T05:44:08.603Z",
+    "mode": "live-web",
+    "offlineNotice": "",
     "sources": [
-      "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+      "Open Trivia DB",
+      "Wikipedia Live",
+      "REST Countries (24+ nations)",
+      "Open Library",
+      "Wikipedia On This Day"
     ],
     "questions": [
       {
-        "id": "web-tec-07-2026-12-",
-        "q": "What was the name of the first artificial satellite launched into Earth orbit by the Soviet Union in 1957?",
+        "id": "ctry-cap-cabrx2",
+        "q": "What is the capital city of Mexico 🇲🇽?",
         "a": [
-          "Apollo 1",
-          "Voyager 1",
-          "Explorer 1",
-          "Sputnik 1"
-        ],
-        "correct": 3,
-        "why": "Launched on October 4, 1957, Sputnik 1 was a 58 cm polished metal sphere whose radio beeps ushered in the Space Age.",
-        "hint": "Its name means \"fellow traveller\" in Russian.",
-        "subject": "tech",
-        "topic": "tech",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia",
-          "title": "Sputnik 1",
-          "url": "https://en.wikipedia.org/wiki/Sputnik_1"
-        }
-      },
-      {
-        "id": "web-sci-05-2026-12-",
-        "q": "What scale measures how hot a star’s surface is based on its color and spectrum?",
-        "a": [
-          "Spectral classification (O, B, A, F, G, K, M)",
-          "The Richter scale",
-          "The Beaufort scale",
-          "The pH scale"
+          "Mexico City",
+          "Addis Ababa",
+          "Kigali",
+          "Dodoma"
         ],
         "correct": 0,
-        "why": "Astronomers classify stars by temperature from hottest blue O-type stars to coolest red M-type stars; our Sun is a G-type star.",
-        "hint": "Remember \"Oh Be A Fine Girl/Guy, Kiss Me\".",
-        "subject": "physics",
-        "topic": "science",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia",
-          "title": "Stellar classification",
-          "url": "https://en.wikipedia.org/wiki/Stellar_classification"
-        }
-      },
-      {
-        "id": "web-tec-04-2026-12-",
-        "q": "What does the \"S\" in \"HTTPS\" stand for?",
-        "a": [
-          "Standard",
-          "Secure",
-          "System",
-          "Server"
-        ],
-        "correct": 1,
-        "why": "HTTPS stands for Hypertext Transfer Protocol Secure, encrypting data between your browser and the server using TLS.",
-        "hint": "Look for the padlock icon in your browser bar.",
-        "subject": "tech",
-        "topic": "tech",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia",
-          "title": "HTTPS",
-          "url": "https://en.wikipedia.org/wiki/HTTPS"
-        }
-      },
-      {
-        "id": "web-his-03-2026-12-",
-        "q": "Which ancient wonder of the world is the only one still largely standing today?",
-        "a": [
-          "The Colossus of Rhodes",
-          "The Great Pyramid of Giza",
-          "The Hanging Gardens of Babylon",
-          "The Lighthouse of Alexandria"
-        ],
-        "correct": 1,
-        "why": "Built around 2560 BCE for Pharaoh Khufu, the Great Pyramid of Giza is the sole surviving monument of the Seven Ancient Wonders.",
-        "hint": "It stands outside Cairo, Egypt.",
+        "why": "Mexico City is the capital of Mexico (North America).",
+        "hint": "Region: Americas",
         "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
+        "topic": "geography",
+        "difficulty": "easy",
         "source": {
-          "label": "Wikipedia",
-          "title": "Seven Wonders of the Ancient World",
-          "url": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World"
+          "label": "World Countries / Wikipedia",
+          "title": "Mexico",
+          "url": "https://en.wikipedia.org/wiki/Mexico"
         }
       },
       {
-        "id": "web-nat-06-2026-12-",
-        "q": "Which tall coastal trees in California are among the largest and longest-lived organisms on Earth?",
+        "id": "wiki-otd-1225-1914-g1cz6",
+        "q": "On December 25, in which year did this happen: \"World War I: A series of unofficial truces occur across the Western Front to celebrate Christmas.\"?",
         "a": [
-          "Japanese cherry trees",
-          "European oaks",
-          "African baobabs",
-          "Coast redwoods (Sequoia sempervirens)"
+          "1932",
+          "1868",
+          "1963",
+          "1914"
         ],
         "correct": 3,
-        "why": "Coast redwoods can exceed 115 metres in height and live over 2,000 years, storing massive amounts of carbon.",
-        "hint": "Tallest trees on Earth, found in California.",
-        "subject": "biology",
-        "topic": "nature",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia",
-          "title": "Sequoia sempervirens",
-          "url": "https://en.wikipedia.org/wiki/Sequoia_sempervirens"
-        }
-      },
-      {
-        "id": "web-his-01-2026-12-",
-        "q": "In which year did humans first land on the Moon during NASA’s Apollo 11 mission?",
-        "a": [
-          "1965",
-          "1969",
-          "1972",
-          "1981"
-        ],
-        "correct": 1,
-        "why": "On July 20, 1969, Neil Armstrong and Buzz Aldrin became the first humans to walk on the Moon while Michael Collins orbited above.",
-        "hint": "President Kennedy aimed for the end of the 1960s.",
+        "why": "World War I: A series of unofficial truces occur across the Western Front to celebrate Christmas. (1914).",
+        "hint": "This real historical event happened on December 25.",
         "subject": "general",
         "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia",
-          "title": "Apollo 11",
-          "url": "https://en.wikipedia.org/wiki/Apollo_11"
+          "label": "Wikipedia · On This Day",
+          "title": "World War I",
+          "url": "https://en.wikipedia.org/wiki/World_War_I"
         }
       },
       {
-        "id": "web-geo-03-2026-12-",
-        "q": "Which strait separates Europe (Spain) from Africa (Morocco)?",
+        "id": "wiki-disc-mixed-1fx07io",
+        "q": "Which topic matches this real Wikipedia summary: \"Animashree (Anima) Anandkumar is the Bren Professor of Computing at California Institute of Technology.\"?",
         "a": [
-          "Bering Strait",
-          "Strait of Malacca",
-          "Strait of Gibraltar",
-          "Bosporus Strait"
+          "Heather Blush",
+          "Anima Anandkumar",
+          "Hasilpur",
+          "Agnes Brewster"
+        ],
+        "correct": 1,
+        "why": "Animashree (Anima) Anandkumar is the Bren Professor of Computing at California Institute of Technology. She is also the co-founder of Accelerated Understanding. Previously, she was a senior director of Machine Learning research at NVIDIA and a principal scient",
+        "hint": "Pay attention to the key details in the sentence.",
+        "subject": "general",
+        "topic": "world",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia Live",
+          "title": "Anima Anandkumar",
+          "url": "https://en.wikipedia.org/wiki/Anima_Anandkumar"
+        }
+      },
+      {
+        "id": "wiki-br-1225-10z8ap9",
+        "q": "Born on December 25 — in what year was Tony Martin (American singer) born? (Tony Martin, American singer (died 2012))",
+        "a": [
+          "1913",
+          "1876",
+          "1933",
+          "1941"
+        ],
+        "correct": 0,
+        "why": "Tony Martin (American singer) was born in 1913. Tony Martin, American singer (died 2012)",
+        "hint": "Featured on Wikipedia Born On This Day (December 25).",
+        "subject": "general",
+        "topic": "history",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia · Born On This Day",
+          "title": "Tony Martin (American singer)",
+          "url": "https://en.wikipedia.org/wiki/Tony_Martin_(American_singer)"
+        }
+      },
+      {
+        "id": "otdb-o0mwxh",
+        "q": "What was the major distinction between the English and French Gothic styles of architecture?",
+        "a": [
+          "Pinnacles",
+          "Hemispherical Domes",
+          "Gargoyles",
+          "Fan vaulting"
+        ],
+        "correct": 3,
+        "why": "Verified answer: Fan vaulting. Added to your Art learning notes!",
+        "hint": "Category: Art · Difficulty: hard",
+        "subject": "general",
+        "topic": "art",
+        "difficulty": "hard",
+        "source": {
+          "label": "Open Trivia DB · Art",
+          "title": "Read more about Fan vaulting",
+          "url": "https://en.wikipedia.org/wiki/Special:Search?search=Fan%20vaulting"
+        }
+      },
+      {
+        "id": "wiki-otd-1225-1793-zcj34t",
+        "q": "On December 25, in which year did this happen: \"Northwest Indian War: General \"Mad Anthony\" Wayne and a 300 man detachment identify the site of St. Clair's 1791 defeat by…\"?",
+        "a": [
+          "1758",
+          "1724",
+          "1793",
+          "1831"
         ],
         "correct": 2,
-        "why": "The narrow Strait of Gibraltar connects the Atlantic Ocean to the Mediterranean Sea and separates Europe from Africa by just ~14 km.",
-        "hint": "Named after the Rock of Gibraltar.",
+        "why": "Northwest Indian War: General \"Mad Anthony\" Wayne and a 300 man detachment identify the site of St. Clair's 1791 defeat by the large number of unburied human remains at modern Fort Recovery, Ohio. (1793).",
+        "hint": "This real historical event happened on December 25.",
         "subject": "general",
-        "topic": "geography",
+        "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia",
-          "title": "Strait of Gibraltar",
-          "url": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar"
+          "label": "Wikipedia · On This Day",
+          "title": "Northwest Indian War",
+          "url": "https://en.wikipedia.org/wiki/Northwest_Indian_War"
         }
       },
       {
-        "id": "web-sci-03-2026-12-",
-        "q": "What is the most abundant gas in Earth’s atmosphere?",
+        "id": "bk-a-14xjs57",
+        "q": "Who wrote the book \"The Giant Dark\" (2021)?",
         "a": [
-          "Nitrogen (~78%)",
-          "Argon (~0.9%)",
-          "Carbon dioxide (~0.04%)",
-          "Oxygen (~21%)"
+          "Murray Pura",
+          "Melissa Lucashenko",
+          "Sarvat Hasin",
+          "Timothy Findley"
         ],
-        "correct": 0,
-        "why": "Earth’s dry atmosphere is roughly 78% nitrogen, 21% oxygen, 0.93% argon, and 0.04% carbon dioxide.",
-        "hint": "It makes up more than three-quarters of every breath.",
-        "subject": "physics",
-        "topic": "science",
+        "correct": 2,
+        "why": "\"The Giant Dark\" was written by Sarvat Hasin (published 2021).",
+        "hint": "Explore more titles by this author on Open Library.",
+        "subject": "general",
+        "topic": "culture",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia",
-          "title": "Atmosphere of Earth",
-          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
+          "label": "Open Library",
+          "title": "The Giant Dark",
+          "url": "https://openlibrary.org/works/OL24810014W"
         }
       },
       {
-        "id": "web-geo-06-2026-12-",
-        "q": "What is the capital city of Canada?",
+        "id": "wiki-disc-mixed-1gosgam",
+        "q": "Which topic matches this real Wikipedia summary: \"Sarah Agnes Angus Brewster or Agnes Angus Brewster (29 April 1874 – 29 December 1957) was an Australian headmistress and naturalist.\"?",
         "a": [
-          "Vancouver",
-          "Ottawa",
-          "Montreal",
-          "Toronto"
+          "Disneyland Monorail",
+          "Agnes Brewster",
+          "Heather Blush",
+          "Hasilpur"
         ],
         "correct": 1,
-        "why": "Ottawa, located in Ontario along the Ottawa River, is Canada’s national capital; Toronto is its largest city.",
-        "hint": "Not Toronto or Vancouver!",
+        "why": "Sarah Agnes Angus Brewster or Agnes Angus Brewster (29 April 1874 – 29 December 1957) was an Australian headmistress and naturalist. She was the founding head of Sydney's Hornsby Girls' High School.",
+        "hint": "Pay attention to the key details in the sentence.",
         "subject": "general",
-        "topic": "geography",
+        "topic": "world",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia",
-          "title": "Ottawa",
-          "url": "https://en.wikipedia.org/wiki/Ottawa"
+          "label": "Wikipedia Live",
+          "title": "Agnes Brewster",
+          "url": "https://en.wikipedia.org/wiki/Agnes_Brewster"
         }
       },
       {
-        "id": "web-geo-05-2026-12-",
-        "q": "Which continent contains no native land snakes at all (apart from occasional sea snakes)?",
+        "id": "wiki-disc-mixed-184w5n7",
+        "q": "Which topic matches this real Wikipedia summary: \"White Hall is a city in Greene County, Illinois, United States.\"?",
         "a": [
-          "South America",
-          "Africa",
-          "Europe",
-          "Antarctica"
+          "Heather Blush",
+          "Agnes Brewster",
+          "White Hall, Illinois",
+          "Hasilpur"
         ],
-        "correct": 3,
-        "why": "Antarctica is the only continent with no native snakes due to its freezing climate; Iceland, Ireland, and New Zealand are famous snake-free islands.",
-        "hint": "It is covered in ice at the South Pole.",
+        "correct": 2,
+        "why": "White Hall is a city in Greene County, Illinois, United States. The population was 2,295 at the 2020 census.",
+        "hint": "Pay attention to the key details in the sentence.",
         "subject": "general",
-        "topic": "geography",
+        "topic": "world",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia",
-          "title": "Antarctica",
-          "url": "https://en.wikipedia.org/wiki/Antarctica"
+          "label": "Wikipedia Live",
+          "title": "White Hall, Illinois",
+          "url": "https://en.wikipedia.org/wiki/White_Hall,_Illinois"
+        }
+      },
+      {
+        "id": "wiki-cloze-mixed-66587s",
+        "q": "Complete this live Wikipedia fact: \"_____ (Punjabi and Urdu: حاصل پور), is a city in _____ Tehsil of Bahawalpur District in Punjab, Pakistan.\"",
+        "a": [
+          "Hasilpur",
+          "Disneyland Monorail",
+          "Heather Blush",
+          "Agnes Brewster"
+        ],
+        "correct": 0,
+        "why": "Hasilpur (Punjabi and Urdu: حاصل پور), is a city in Hasilpur Tehsil of Bahawalpur District in Punjab, Pakistan. The city is located between the Satluj River and the Indian border and lies 96 km (60 mi) east of Bahawalpur.",
+        "hint": "Look closely at the subject described in the sentence.",
+        "subject": "general",
+        "topic": "world",
+        "difficulty": "easy",
+        "source": {
+          "label": "Wikipedia Live",
+          "title": "Hasilpur",
+          "url": "https://en.wikipedia.org/wiki/Hasilpur"
         }
       }
     ]
   },
   "topics": {
     "science": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "science",
-      "generatedAt": "2026-12-24T15:50:23.082Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.606Z",
+      "mode": "live-web",
+      "offlineNotice": "",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Open Trivia DB"
       ],
       "questions": [
         {
-          "id": "web-sci-05-2026-12-",
-          "q": "What scale measures how hot a star’s surface is based on its color and spectrum?",
+          "id": "otdb-1ldm6ar",
+          "q": "On which computer hardware device is the BIOS chip located?",
           "a": [
-            "Spectral classification (O, B, A, F, G, K, M)",
-            "The Richter scale",
-            "The Beaufort scale",
-            "The pH scale"
+            "Graphics Processing Unit",
+            "Motherboard",
+            "Hard Disk Drive",
+            "Central Processing Unit"
           ],
-          "correct": 0,
-          "why": "Astronomers classify stars by temperature from hottest blue O-type stars to coolest red M-type stars; our Sun is a G-type star.",
-          "hint": "Remember \"Oh Be A Fine Girl/Guy, Kiss Me\".",
-          "subject": "physics",
+          "correct": 1,
+          "why": "Verified answer: Motherboard. Added to your Science: Computers learning notes!",
+          "hint": "Category: Science: Computers · Difficulty: medium",
+          "subject": "tech",
           "topic": "science",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Stellar classification",
-            "url": "https://en.wikipedia.org/wiki/Stellar_classification"
+            "label": "Open Trivia DB · Science: Computers",
+            "title": "Read more about Motherboard",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Motherboard"
           }
         },
         {
-          "id": "web-sci-03-2026-12-",
-          "q": "What is the most abundant gas in Earth’s atmosphere?",
+          "id": "otdb-bweaoc",
+          "q": "What vulnerability ranked #1 on the OWASP Top 10 in 2013?",
           "a": [
-            "Nitrogen (~78%)",
-            "Argon (~0.9%)",
-            "Carbon dioxide (~0.04%)",
-            "Oxygen (~21%)"
-          ],
-          "correct": 0,
-          "why": "Earth’s dry atmosphere is roughly 78% nitrogen, 21% oxygen, 0.93% argon, and 0.04% carbon dioxide.",
-          "hint": "It makes up more than three-quarters of every breath.",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Atmosphere of Earth",
-            "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
-          }
-        },
-        {
-          "id": "web-sci-07-2026-12-",
-          "q": "What phenomenon causes the ocean tides on Earth?",
-          "a": [
-            "Rotating ocean currents alone",
-            "Solar wind pressure",
-            "Gravitational pull of the Moon and Sun",
-            "Underwater volcanic heat"
+            "Cross-Site Scripting",
+            "Insecure Direct Object References",
+            "Injection",
+            "Broken Authentication"
           ],
           "correct": 2,
-          "why": "Tides are primarily caused by the Moon’s gravitational pull on Earth’s oceans, with a secondary contribution from the Sun.",
-          "hint": "Look up at the night sky for the main driver.",
-          "subject": "physics",
+          "why": "Verified answer: Injection. Added to your Science: Computers learning notes!",
+          "hint": "Category: Science: Computers · Difficulty: hard",
+          "subject": "tech",
           "topic": "science",
-          "difficulty": "medium",
+          "difficulty": "hard",
           "source": {
-            "label": "Wikipedia",
-            "title": "Tide",
-            "url": "https://en.wikipedia.org/wiki/Tide"
+            "label": "Open Trivia DB · Science: Computers",
+            "title": "Read more about Injection",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Injection"
           }
         },
         {
-          "id": "web-sci-09-2026-12-",
-          "q": "Which mineral is the hardest naturally occurring substance on the Mohs hardness scale (rating 10)?",
+          "id": "otdb-sqs2v7",
+          "q": "Which of these names was an actual codename for a cancelled Microsoft project?",
           "a": [
-            "Topaz",
-            "Corundum",
-            "Diamond",
-            "Quartz"
+            "Enceladus",
+            "Pollux",
+            "Neptune",
+            "Saturn"
           ],
           "correct": 2,
-          "why": "Diamond scores a perfect 10 on the Mohs scale because of its rigid three-dimensional lattice of strong carbon–carbon covalent bonds.",
-          "hint": "Made of pure carbon arranged in a crystal.",
+          "why": "Verified answer: Neptune. Added to your Science: Computers learning notes!",
+          "hint": "Category: Science: Computers · Difficulty: hard",
+          "subject": "tech",
+          "topic": "science",
+          "difficulty": "hard",
+          "source": {
+            "label": "Open Trivia DB · Science: Computers",
+            "title": "Read more about Neptune",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Neptune"
+          }
+        },
+        {
+          "id": "otdb-1g5wf0m",
+          "q": "The Axiom of Preventive Medicine states that people with ___ risk for a disease should be screened and we should treat ___ of those people.",
+          "a": [
+            "low, some",
+            "low, all",
+            "high, some",
+            "high, all"
+          ],
+          "correct": 1,
+          "why": "Verified answer: low, all. Added to your Science & Nature learning notes!",
+          "hint": "Category: Science & Nature · Difficulty: medium",
           "subject": "physics",
           "topic": "science",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Diamond",
-            "url": "https://en.wikipedia.org/wiki/Diamond"
+            "label": "Open Trivia DB · Science & Nature",
+            "title": "Read more about low, all",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=low%2C%20all"
           }
         },
         {
-          "id": "web-sci-02-2026-12-",
-          "q": "Which planet in our solar system rotates on its side with an axial tilt of about 98 degrees?",
+          "id": "otdb-1qa6ago",
+          "q": "Which of these Cherry MX mechanical keyboard switches is both tactile and clicky?",
           "a": [
-            "Mercury",
-            "Venus",
-            "Mars",
-            "Uranus"
+            "Cherry MX Black",
+            "Cherry MX Brown",
+            "Cherry MX Red",
+            "Cherry MX Blue"
           ],
           "correct": 3,
-          "why": "Uranus has an extreme axial tilt of 97.77°, making it appear to roll around the Sun on its side.",
-          "hint": "It is the seventh planet from the Sun.",
-          "subject": "physics",
+          "why": "Verified answer: Cherry MX Blue. Added to your Science: Computers learning notes!",
+          "hint": "Category: Science: Computers · Difficulty: hard",
+          "subject": "tech",
           "topic": "science",
-          "difficulty": "medium",
+          "difficulty": "hard",
           "source": {
-            "label": "Wikipedia",
-            "title": "Uranus",
-            "url": "https://en.wikipedia.org/wiki/Uranus"
+            "label": "Open Trivia DB · Science: Computers",
+            "title": "Read more about Cherry MX Blue",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Cherry%20MX%20Blue"
           }
         }
       ]
     },
     "history": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "history",
-      "generatedAt": "2026-12-24T15:50:23.093Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.889Z",
+      "mode": "live-web",
+      "offlineNotice": "",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Wikipedia On This Day",
+        "Wikipedia Live"
       ],
       "questions": [
         {
-          "id": "web-his-06-2026-12-",
-          "q": "In which year was the United Nations (UN) officially founded after World War II?",
+          "id": "wiki-otd-1225-1941-w3ww1p",
+          "q": "On December 25, in which year did this happen: \"World War II: Battle of Hong Kong ends, beginning the Japanese occupation of Hong Kong.\"?",
           "a": [
-            "1945",
-            "1957",
-            "1939",
-            "1918"
+            "2007",
+            "1914",
+            "1932",
+            "1941"
+          ],
+          "correct": 3,
+          "why": "World War II: Battle of Hong Kong ends, beginning the Japanese occupation of Hong Kong. (1941).",
+          "hint": "This real historical event happened on December 25.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia · On This Day",
+            "title": "World War II",
+            "url": "https://en.wikipedia.org/wiki/World_War_II"
+          }
+        },
+        {
+          "id": "wiki-cloze-history-1ksl7y4",
+          "q": "Complete this live Wikipedia fact: \"_____, also called the Office of Treaty Settlements and Takutai Moana, is a public service departmental agency in New Zealand.\"",
+          "a": [
+            "Binod Chandra Nayak",
+            "Treaty of Khujand",
+            "Tony Inglis",
+            "Te Tari Whakatau"
+          ],
+          "correct": 3,
+          "why": "Te Tari Whakatau, also called the Office of Treaty Settlements and Takutai Moana, is a public service departmental agency in New Zealand. Its focus is resolving historical Treaty of Waitangi settlements and supporting Takutai Moana determinations. Previously t",
+          "hint": "Look closely at the subject described in the sentence.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "easy",
+          "source": {
+            "label": "Wikipedia Live",
+            "title": "Te Tari Whakatau",
+            "url": "https://en.wikipedia.org/wiki/Te_Tari_Whakatau"
+          }
+        },
+        {
+          "id": "wiki-br-1225-16hvj7z",
+          "q": "Born on December 25 — in what year was Ram Narayan born? (Ram Narayan, Indian sarangi player (died 2024))",
+          "a": [
+            "1927",
+            "1965",
+            "1950",
+            "1919"
           ],
           "correct": 0,
-          "why": "The United Nations Charter came into force on October 24, 1945, signed initially by 51 countries to promote peace and international cooperation.",
-          "hint": "Right at the end of World War II.",
+          "why": "Ram Narayan was born in 1927. Ram Narayan, Indian sarangi player (died 2024)",
+          "hint": "Featured on Wikipedia Born On This Day (December 25).",
           "subject": "general",
           "topic": "history",
           "difficulty": "medium",
           "source": {
-            "label": "United Nations / Wikipedia",
-            "title": "United Nations",
-            "url": "https://en.wikipedia.org/wiki/United_Nations"
+            "label": "Wikipedia · Born On This Day",
+            "title": "Ram Narayan",
+            "url": "https://en.wikipedia.org/wiki/Ram_Narayan"
           }
         },
         {
-          "id": "web-his-04-2026-12-",
-          "q": "Who is traditionally credited with inventing the movable-type printing press in Europe around 1440?",
+          "id": "wiki-br-1225-1tasp92",
+          "q": "Born on December 25 — in what year was Ravish Malhotra born? (Ravish Malhotra, Indian pilot and military officer)",
           "a": [
-            "Isaac Newton",
-            "Galileo Galilei",
-            "Johannes Gutenberg",
-            "Leonardo da Vinci"
+            "1987",
+            "1906",
+            "1954",
+            "1943"
           ],
-          "correct": 2,
-          "why": "Gutenberg’s movable-type press in Mainz, Germany dramatically lowered the cost of books and accelerated the Renaissance and Scientific Revolution.",
-          "hint": "A famous 42-line Bible bears his name.",
+          "correct": 3,
+          "why": "Ravish Malhotra was born in 1943. Ravish Malhotra, Indian pilot and military officer",
+          "hint": "Featured on Wikipedia Born On This Day (December 25).",
           "subject": "general",
           "topic": "history",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Printing press",
-            "url": "https://en.wikipedia.org/wiki/Printing_press"
+            "label": "Wikipedia · Born On This Day",
+            "title": "Ravish Malhotra",
+            "url": "https://en.wikipedia.org/wiki/Ravish_Malhotra"
           }
         },
         {
-          "id": "web-his-01-2026-12-",
-          "q": "In which year did humans first land on the Moon during NASA’s Apollo 11 mission?",
+          "id": "wiki-otd-ent-1225-6cm2s4",
+          "q": "On this day in 1971, which historical topic is linked to: \"A fire at the Daeyeonggak Hotel in Seoul, South Korea kills 164 people.\"?",
           "a": [
-            "1965",
-            "1969",
-            "1972",
-            "1981"
+            "Iraqi Airways Flight 163",
+            "Daeyeonggak Hotel fire",
+            "UTA Flight 141",
+            "Mikhail Gorbachev"
           ],
           "correct": 1,
-          "why": "On July 20, 1969, Neil Armstrong and Buzz Aldrin became the first humans to walk on the Moon while Michael Collins orbited above.",
-          "hint": "President Kennedy aimed for the end of the 1960s.",
+          "why": "A fire at the Daeyeonggak Hotel in Seoul, South Korea kills 164 people.",
+          "hint": "Focus on the main person, place, or event described.",
           "subject": "general",
           "topic": "history",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Apollo 11",
-            "url": "https://en.wikipedia.org/wiki/Apollo_11"
-          }
-        },
-        {
-          "id": "web-his-08-2026-12-",
-          "q": "Which ancient city was buried by Mount Vesuvius in 79 AD and later preserved under volcanic ash?",
-          "a": [
-            "Pompeii",
-            "Alexandria",
-            "Athens",
-            "Carthage"
-          ],
-          "correct": 0,
-          "why": "The eruption of Mount Vesuvius in 79 AD buried the Roman city of Pompeii under ash, preserving streets, frescoes, and daily life in remarkable detail.",
-          "hint": "Located near modern-day Naples, Italy.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "UNESCO / Wikipedia",
-            "title": "Pompeii",
-            "url": "https://en.wikipedia.org/wiki/Pompeii"
-          }
-        },
-        {
-          "id": "web-his-07-2026-12-",
-          "q": "Which medieval West African emperor of Mali became famous across the Mediterranean for his 1324 pilgrimage to Mecca?",
-          "a": [
-            "Askia Muhammad",
-            "Sundiata Keita",
-            "Mansa Musa",
-            "Sunni Ali Ber"
-          ],
-          "correct": 2,
-          "why": "Mansa Musa ruled the Mali Empire and his 1324 hajj distributed so much gold that it influenced gold prices in Cairo for years.",
-          "hint": "Often cited as one of history’s wealthiest rulers.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Mansa Musa",
-            "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+            "label": "Wikipedia · On This Day",
+            "title": "Daeyeonggak Hotel fire",
+            "url": "https://en.wikipedia.org/wiki/Daeyeonggak_Hotel_fire"
           }
         }
       ]
     },
     "geography": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "geography",
-      "generatedAt": "2026-12-24T15:50:23.093Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.890Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Offline World & Library Reference"
       ],
       "questions": [
         {
-          "id": "web-geo-01-2026-12-",
-          "q": "Which is the largest hot desert in the world?",
+          "id": "ctry-cap-193rgu3",
+          "q": "What is the capital city of Japan 🇯🇵?",
           "a": [
-            "The Gobi Desert",
-            "The Sahara Desert",
-            "The Kalahari Desert",
-            "The Mojave Desert"
+            "Canberra",
+            "Tokyo",
+            "Ankara",
+            "Rabat"
           ],
           "correct": 1,
-          "why": "The Sahara covers about 9.2 million square kilometres across North Africa—roughly the size of the United States or China. (Antarctica is the largest cold desert.)",
-          "hint": "It stretches across northern Africa.",
+          "why": "Tokyo is the capital of Japan (Eastern Asia).",
+          "hint": "Region: Asia",
           "subject": "general",
           "topic": "geography",
-          "difficulty": "medium",
+          "difficulty": "easy",
           "source": {
-            "label": "Wikipedia",
-            "title": "Sahara",
-            "url": "https://en.wikipedia.org/wiki/Sahara"
+            "label": "World Countries / Wikipedia",
+            "title": "Japan",
+            "url": "https://en.wikipedia.org/wiki/Japan"
           }
         },
         {
-          "id": "web-geo-04-2026-12-",
-          "q": "Which river discharges more water into the ocean than any other river on Earth?",
+          "id": "ctry-rev-4cmxzy",
+          "q": "Which country has Addis Ababa as its capital in Eastern Africa?",
           "a": [
-            "The Amazon River",
-            "The Mississippi River",
-            "The Yangtze River",
-            "The Nile River"
-          ],
-          "correct": 0,
-          "why": "The Amazon in South America carries roughly 20% of all freshwater discharged into the world’s oceans.",
-          "hint": "It winds through South America’s largest rainforest.",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Amazon River",
-            "url": "https://en.wikipedia.org/wiki/Amazon_River"
-          }
-        },
-        {
-          "id": "web-geo-02-2026-12-",
-          "q": "Which country has the longest coastline in the world?",
-          "a": [
-            "Russia",
-            "Australia",
-            "Canada",
-            "Indonesia"
+            "India",
+            "Brazil",
+            "Ethiopia",
+            "Japan"
           ],
           "correct": 2,
-          "why": "Canada borders three oceans (Atlantic, Pacific, and Arctic) and has over 202,000 km of coastline—more than any other nation.",
-          "hint": "It is the world’s second-largest country by total area.",
+          "why": "Addis Ababa is the capital city of Ethiopia 🇪🇹.",
+          "hint": "Flag: 🇪🇹",
           "subject": "general",
           "topic": "geography",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Coastline of Canada",
-            "url": "https://en.wikipedia.org/wiki/Coastline_of_Canada"
+            "label": "World Countries / Wikipedia",
+            "title": "Ethiopia",
+            "url": "https://en.wikipedia.org/wiki/Addis_Ababa"
           }
         },
         {
-          "id": "web-geo-05-2026-12-",
-          "q": "Which continent contains no native land snakes at all (apart from occasional sea snakes)?",
+          "id": "bk-t-kb15s1",
+          "q": "Which of these books was written by Yuval Noah Harari?",
           "a": [
-            "South America",
-            "Africa",
-            "Europe",
-            "Antarctica"
-          ],
-          "correct": 3,
-          "why": "Antarctica is the only continent with no native snakes due to its freezing climate; Iceland, Ireland, and New Zealand are famous snake-free islands.",
-          "hint": "It is covered in ice at the South Pole.",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Antarctica",
-            "url": "https://en.wikipedia.org/wiki/Antarctica"
-          }
-        },
-        {
-          "id": "web-geo-06-2026-12-",
-          "q": "What is the capital city of Canada?",
-          "a": [
-            "Vancouver",
-            "Ottawa",
-            "Montreal",
-            "Toronto"
+            "The Alchemist",
+            "Sapiens: A Brief History of Humankind",
+            "Frankenstein",
+            "A Brief History of Time"
           ],
           "correct": 1,
-          "why": "Ottawa, located in Ontario along the Ottawa River, is Canada’s national capital; Toronto is its largest city.",
-          "hint": "Not Toronto or Vancouver!",
+          "why": "Yuval Noah Harari authored \"Sapiens: A Brief History of Humankind\".",
+          "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
-          "topic": "geography",
+          "topic": "culture",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Ottawa",
-            "url": "https://en.wikipedia.org/wiki/Ottawa"
+            "label": "Open Library",
+            "title": "Sapiens: A Brief History of Humankind",
+            "url": "https://openlibrary.org/search?q=Yuval%20Noah%20Harari"
+          }
+        },
+        {
+          "id": "bk-t-grx32h",
+          "q": "Which of these books was written by Gabriel García Márquez?",
+          "a": [
+            "One Hundred Years of Solitude",
+            "The Alchemist",
+            "A Brief History of Time",
+            "1984"
+          ],
+          "correct": 0,
+          "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "One Hundred Years of Solitude",
+            "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+          }
+        },
+        {
+          "id": "bk-a-j9o3cd",
+          "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+          "a": [
+            "Carl Sagan",
+            "Mary Shelley",
+            "Charles Darwin",
+            "Paulo Coelho"
+          ],
+          "correct": 2,
+          "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
           }
         }
       ]
     },
     "tech": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "tech",
-      "generatedAt": "2026-12-24T15:50:23.093Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.891Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Offline World & Library Reference"
       ],
       "questions": [
         {
-          "id": "web-tec-04-2026-12-",
-          "q": "What does the \"S\" in \"HTTPS\" stand for?",
+          "id": "ctry-cap-alybni",
+          "q": "What is the capital city of Germany 🇩🇪?",
           "a": [
-            "Standard",
-            "Secure",
-            "System",
-            "Server"
+            "Nairobi",
+            "Berlin",
+            "Oslo",
+            "Wellington"
           ],
           "correct": 1,
-          "why": "HTTPS stands for Hypertext Transfer Protocol Secure, encrypting data between your browser and the server using TLS.",
-          "hint": "Look for the padlock icon in your browser bar.",
-          "subject": "tech",
-          "topic": "tech",
-          "difficulty": "medium",
+          "why": "Berlin is the capital of Germany (Western Europe).",
+          "hint": "Region: Europe",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "easy",
           "source": {
-            "label": "Wikipedia",
-            "title": "HTTPS",
-            "url": "https://en.wikipedia.org/wiki/HTTPS"
+            "label": "World Countries / Wikipedia",
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Germany"
           }
         },
         {
-          "id": "web-tec-06-2026-12-",
-          "q": "Which technology allows devices to exchange data over short distances using 2.4 GHz radio waves, named after a Viking king?",
+          "id": "bk-t-oemq5c",
+          "q": "Which of these books was written by J. R. R. Tolkien?",
           "a": [
-            "NFC",
-            "Infrared",
-            "Bluetooth",
-            "Wi-Fi"
-          ],
-          "correct": 2,
-          "why": "Bluetooth was named after 10th-century Scandinavian King Harald \"Bluetooth\" Gormsson, who united Danish tribes—just as Bluetooth unites devices.",
-          "hint": "Named after Harald Bluetooth.",
-          "subject": "tech",
-          "topic": "tech",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Bluetooth",
-            "url": "https://en.wikipedia.org/wiki/Bluetooth"
-          }
-        },
-        {
-          "id": "web-tec-07-2026-12-",
-          "q": "What was the name of the first artificial satellite launched into Earth orbit by the Soviet Union in 1957?",
-          "a": [
-            "Apollo 1",
-            "Voyager 1",
-            "Explorer 1",
-            "Sputnik 1"
+            "One Hundred Years of Solitude",
+            "Frankenstein",
+            "Half of a Yellow Sun",
+            "The Hobbit"
           ],
           "correct": 3,
-          "why": "Launched on October 4, 1957, Sputnik 1 was a 58 cm polished metal sphere whose radio beeps ushered in the Space Age.",
-          "hint": "Its name means \"fellow traveller\" in Russian.",
-          "subject": "tech",
-          "topic": "tech",
+          "why": "J. R. R. Tolkien authored \"The Hobbit\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Sputnik 1",
-            "url": "https://en.wikipedia.org/wiki/Sputnik_1"
+            "label": "Open Library",
+            "title": "The Hobbit",
+            "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
           }
         },
         {
-          "id": "web-tec-03-2026-12-",
-          "q": "Which legendary mathematician and codebreaker laid foundational ideas for modern computing with the \"Turing machine\"?",
+          "id": "ctry-cap-cabrx2",
+          "q": "What is the capital city of Mexico 🇲🇽?",
           "a": [
-            "Ada Lovelace",
-            "Alan Turing",
-            "Grace Hopper",
-            "John von Neumann"
+            "Seoul",
+            "Mexico City",
+            "Abuja",
+            "Tokyo"
           ],
           "correct": 1,
-          "why": "Alan Turing formalized computation in 1936 with the Turing machine and helped break the Enigma cipher during WWII.",
-          "hint": "The highest prize in computer science is named after him.",
-          "subject": "tech",
-          "topic": "tech",
-          "difficulty": "medium",
+          "why": "Mexico City is the capital of Mexico (North America).",
+          "hint": "Region: Americas",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "easy",
           "source": {
-            "label": "Wikipedia",
-            "title": "Alan Turing",
-            "url": "https://en.wikipedia.org/wiki/Alan_Turing"
+            "label": "World Countries / Wikipedia",
+            "title": "Mexico",
+            "url": "https://en.wikipedia.org/wiki/Mexico"
           }
         },
         {
-          "id": "web-tec-02-2026-12-",
-          "q": "In computing, how many distinct values can a single byte represent?",
+          "id": "bk-a-gi8639",
+          "q": "Who wrote the book \"Cosmos\" (1980)?",
           "a": [
-            "64",
-            "128",
-            "256",
-            "512"
+            "Mary Shelley",
+            "Carl Sagan",
+            "Jane Austen",
+            "Chimamanda Ngozi Adichie"
           ],
-          "correct": 2,
-          "why": "One byte consists of 8 bits, and 2⁸ = 256 distinct combinations (from 0 to 255).",
-          "hint": "Compute 2 to the power of 8.",
-          "subject": "tech",
-          "topic": "tech",
+          "correct": 1,
+          "why": "\"Cosmos\" was written by Carl Sagan (published 1980).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Byte",
-            "url": "https://en.wikipedia.org/wiki/Byte"
+            "label": "Open Library",
+            "title": "Cosmos",
+            "url": "https://openlibrary.org/search?q=Cosmos"
+          }
+        },
+        {
+          "id": "ctry-rev-1axps57",
+          "q": "Which country has Ottawa as its capital in North America?",
+          "a": [
+            "Senegal",
+            "Canada",
+            "Kenya",
+            "Japan"
+          ],
+          "correct": 1,
+          "why": "Ottawa is the capital city of Canada 🇨🇦.",
+          "hint": "Flag: 🇨🇦",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Canada",
+            "url": "https://en.wikipedia.org/wiki/Ottawa"
           }
         }
       ]
     },
     "nature": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "nature",
-      "generatedAt": "2026-12-24T15:50:23.094Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.891Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Offline World & Library Reference"
       ],
       "questions": [
         {
-          "id": "web-nat-04-2026-12-",
-          "q": "Which organ in the human body uses about 20% of the body’s oxygen despite being ~2% of body weight?",
+          "id": "ctry-cur-1s00evs",
+          "q": "What currency is used in Kenya 🇰🇪?",
           "a": [
-            "The stomach",
-            "The skeleton",
-            "The brain",
-            "The skin"
+            "Kenyan shilling (KSh)",
+            "Norwegian krone (kr)",
+            "Moroccan dirham (MAD)",
+            "Indian rupee (₹)"
           ],
-          "correct": 2,
-          "why": "The adult human brain weighs about 1.4 kg yet consumes roughly 20% of the body’s oxygen and energy to power ~86 billion neurons.",
-          "hint": "It powers your thinking right now!",
-          "subject": "biology",
-          "topic": "nature",
+          "correct": 0,
+          "why": "Kenya uses the Kenyan shilling (KSh), and its capital is Nairobi.",
+          "hint": "Located in Africa.",
+          "subject": "general",
+          "topic": "geography",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Human brain",
-            "url": "https://en.wikipedia.org/wiki/Human_brain"
+            "label": "World Countries / Wikipedia",
+            "title": "Kenya",
+            "url": "https://en.wikipedia.org/wiki/Kenya"
           }
         },
         {
-          "id": "web-nat-02-2026-12-",
-          "q": "Which group of animals makes up over 80% of all known animal species on Earth?",
+          "id": "bk-a-15yxwz",
+          "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
           "a": [
-            "Mammals",
-            "Insects",
-            "Birds",
-            "Fish"
+            "Yuval Noah Harari",
+            "Gabriel García Márquez",
+            "Carl Sagan",
+            "Paulo Coelho"
           ],
           "correct": 1,
-          "why": "Over a million described species—and the vast majority of all known animals—belong to insects (beetles alone have ~400,000 species!).",
-          "hint": "Six-legged creatures like bees, ants, and beetles.",
-          "subject": "biology",
-          "topic": "nature",
+          "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Insect",
-            "url": "https://en.wikipedia.org/wiki/Insect"
+            "label": "Open Library",
+            "title": "One Hundred Years of Solitude",
+            "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
           }
         },
         {
-          "id": "web-nat-01-2026-12-",
-          "q": "Which animal has a three-chambered heart and blue blood using copper-based hemocyanin?",
+          "id": "ctry-rev-rvrvky",
+          "q": "Which country has Paris as its capital in Western Europe?",
           "a": [
-            "Dolphin",
-            "Elephant",
-            "Crocodile",
-            "Octopus"
-          ],
-          "correct": 3,
-          "why": "Octopuses (and other cephalopods) have three hearts and copper-rich hemocyanin, which turns their blood blue in oxygenated cold ocean water.",
-          "hint": "It has eight arms and lives in the ocean.",
-          "subject": "biology",
-          "topic": "nature",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Octopus",
-            "url": "https://en.wikipedia.org/wiki/Octopus"
-          }
-        },
-        {
-          "id": "web-nat-05-2026-12-",
-          "q": "What process allows migratory birds and sea turtles to sense Earth’s magnetic field for navigation?",
-          "a": [
-            "Phototropism",
-            "Magnetoreception",
-            "Bioluminescence",
-            "Osmosis"
+            "Argentina",
+            "France",
+            "Ghana",
+            "Ethiopia"
           ],
           "correct": 1,
-          "why": "Many migratory birds, sea turtles, and salmon use magnetite-based or light-sensitive proteins to detect Earth’s magnetic field.",
-          "hint": "Split the word: magnetic + reception.",
-          "subject": "biology",
-          "topic": "nature",
+          "why": "Paris is the capital city of France 🇫🇷.",
+          "hint": "Flag: 🇫🇷",
+          "subject": "general",
+          "topic": "geography",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Magnetoreception",
-            "url": "https://en.wikipedia.org/wiki/Magnetoreception"
+            "label": "World Countries / Wikipedia",
+            "title": "France",
+            "url": "https://en.wikipedia.org/wiki/Paris"
           }
         },
         {
-          "id": "web-nat-06-2026-12-",
-          "q": "Which tall coastal trees in California are among the largest and longest-lived organisms on Earth?",
+          "id": "ctry-cap-193rgu3",
+          "q": "What is the capital city of Japan 🇯🇵?",
           "a": [
-            "Japanese cherry trees",
-            "European oaks",
-            "African baobabs",
-            "Coast redwoods (Sequoia sempervirens)"
+            "Tokyo",
+            "Mexico City",
+            "Ankara",
+            "Kigali"
           ],
-          "correct": 3,
-          "why": "Coast redwoods can exceed 115 metres in height and live over 2,000 years, storing massive amounts of carbon.",
-          "hint": "Tallest trees on Earth, found in California.",
-          "subject": "biology",
-          "topic": "nature",
+          "correct": 0,
+          "why": "Tokyo is the capital of Japan (Eastern Asia).",
+          "hint": "Region: Asia",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "easy",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Japan",
+            "url": "https://en.wikipedia.org/wiki/Japan"
+          }
+        },
+        {
+          "id": "ctry-rev-1gucg5y",
+          "q": "Which country has Mexico City as its capital in North America?",
+          "a": [
+            "Mexico",
+            "Canada",
+            "Switzerland",
+            "Rwanda"
+          ],
+          "correct": 0,
+          "why": "Mexico City is the capital city of Mexico 🇲🇽.",
+          "hint": "Flag: 🇲🇽",
+          "subject": "general",
+          "topic": "geography",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Sequoia sempervirens",
-            "url": "https://en.wikipedia.org/wiki/Sequoia_sempervirens"
+            "label": "World Countries / Wikipedia",
+            "title": "Mexico",
+            "url": "https://en.wikipedia.org/wiki/Mexico_City"
           }
         }
       ]
     },
     "africa": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "topic": "africa",
-      "generatedAt": "2026-12-24T15:50:23.094Z",
-      "mode": "curated-vault",
+      "generatedAt": "2026-12-25T05:44:12.892Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
-        "QZ Verified Knowledge Vault (Wikipedia / NASA / UNESCO cited)"
+        "Offline World & Library Reference"
       ],
       "questions": [
         {
-          "id": "web-afr-06-2026-12-",
-          "q": "Which major West African empire, centered in present-day southern Nigeria and Benin Republic, was famed for its walls and bronze plaques?",
+          "id": "ctry-cur-wf5bw5",
+          "q": "What currency is used in Rwanda 🇷🇼?",
           "a": [
-            "Mali Empire",
-            "Ghana Empire",
-            "Benin Empire",
-            "Songhai Empire"
+            "Moroccan dirham (MAD)",
+            "Kenyan shilling (KSh)",
+            "West African CFA franc",
+            "Rwandan franc (RF)"
           ],
-          "correct": 2,
-          "why": "The Kingdom of Benin (not modern Republic of Benin) flourished from the 13th to 19th centuries in Edo State, Nigeria, renowned for its vast earthworks and bronze court art.",
-          "hint": "Centered in Benin City, Nigeria.",
+          "correct": 3,
+          "why": "Rwanda uses the Rwandan franc (RF), and its capital is Kigali.",
+          "hint": "Located in Africa.",
           "subject": "general",
           "topic": "africa",
           "difficulty": "medium",
           "source": {
-            "label": "UNESCO / Wikipedia",
-            "title": "Benin Empire",
-            "url": "https://en.wikipedia.org/wiki/Benin_Empire"
+            "label": "World Countries / Wikipedia",
+            "title": "Rwanda",
+            "url": "https://en.wikipedia.org/wiki/Rwanda"
           }
         },
         {
-          "id": "web-afr-02-2026-12-",
-          "q": "Which ancient city in present-day Nigeria was famous for its historic bronze and terracotta sculptures dating back over 2,000 years?",
+          "id": "ctry-cap-omu94z",
+          "q": "What is the capital city of Kenya 🇰🇪?",
           "a": [
-            "Carthage and Memphis",
-            "Ife and Benin City",
-            "Great Zimbabwe and Mapungubwe",
-            "Timbuktu and Gao"
+            "Dodoma",
+            "Nairobi",
+            "Rabat",
+            "Pretoria"
           ],
           "correct": 1,
-          "why": "The Ife heads (12th–14th century) and Benin Bronzes display extraordinary lost-wax casting artistry from what is now southwestern Nigeria.",
-          "hint": "In present-day Osun and Edo States.",
+          "why": "Nairobi is the capital of Kenya (Eastern Africa).",
+          "hint": "Region: Africa",
           "subject": "general",
           "topic": "africa",
-          "difficulty": "medium",
+          "difficulty": "easy",
           "source": {
-            "label": "UNESCO / Wikipedia",
-            "title": "Art of Ife",
-            "url": "https://en.wikipedia.org/wiki/Art_of_Ife"
+            "label": "World Countries / Wikipedia",
+            "title": "Kenya",
+            "url": "https://en.wikipedia.org/wiki/Kenya"
           }
         },
         {
-          "id": "web-afr-05-2026-12-",
-          "q": "Which African nation was never formally colonized by a European power and defeated Italy at the Battle of Adwa in 1896?",
+          "id": "bk-t-19uhrtc",
+          "q": "Which of these books was written by Charles Darwin?",
           "a": [
-            "Senegal",
-            "Ghana",
+            "The Hobbit",
+            "Sapiens: A Brief History of Humankind",
+            "The Origin of Species",
+            "Pride and Prejudice"
+          ],
+          "correct": 2,
+          "why": "Charles Darwin authored \"The Origin of Species\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+          }
+        },
+        {
+          "id": "bk-a-jz56cu",
+          "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+          "a": [
+            "Charles Darwin",
+            "J. R. R. Tolkien",
+            "Stephen Hawking",
+            "Carl Sagan"
+          ],
+          "correct": 2,
+          "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "A Brief History of Time",
+            "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+          }
+        },
+        {
+          "id": "ctry-rev-4cmxzy",
+          "q": "Which country has Addis Ababa as its capital in Eastern Africa?",
+          "a": [
             "Ethiopia",
-            "Kenya"
+            "Rwanda",
+            "Tanzania",
+            "South Africa"
           ],
-          "correct": 2,
-          "why": "Ethiopia maintained its sovereignty across most of African history and Emperor Menelik II’s victory at Adwa in 1896 became a global symbol of African independence.",
-          "hint": "Its capital is Addis Ababa.",
+          "correct": 0,
+          "why": "Addis Ababa is the capital city of Ethiopia 🇪🇹.",
+          "hint": "Flag: 🇪🇹",
           "subject": "general",
           "topic": "africa",
           "difficulty": "medium",
           "source": {
-            "label": "Wikipedia",
-            "title": "Battle of Adwa",
-            "url": "https://en.wikipedia.org/wiki/Battle_of_Adwa"
-          }
-        },
-        {
-          "id": "web-afr-01-2026-12-",
-          "q": "Which Nigerian author became the first African writer to win the Nobel Prize in Literature (1986)?",
-          "a": [
-            "Ben Okri",
-            "Wole Soyinka",
-            "Chinua Achebe",
-            "Chimamanda Ngozi Adichie"
-          ],
-          "correct": 1,
-          "why": "Playwright, poet, and essayist Wole Soyinka won the 1986 Nobel Prize in Literature for his work in the theatre of existence.",
-          "hint": "Born in Abeokuta, Ogun State.",
-          "subject": "general",
-          "topic": "africa",
-          "difficulty": "medium",
-          "source": {
-            "label": "Nobel / Wikipedia",
-            "title": "Wole Soyinka",
-            "url": "https://en.wikipedia.org/wiki/Wole_Soyinka"
-          }
-        },
-        {
-          "id": "web-afr-04-2026-12-",
-          "q": "What is the name of the massive dam in Niger State that generates a major share of Nigeria’s hydroelectric power?",
-          "a": [
-            "Akosombo Dam",
-            "Kainji Dam",
-            "Kariba Dam",
-            "Aswan High Dam"
-          ],
-          "correct": 1,
-          "why": "Kainji Dam, completed in 1968 on the Niger River in Niger State, created Kainji Lake and anchors Nigeria’s hydro grid alongside Jebba and Shiroro.",
-          "hint": "It sits on the Niger River in Niger State.",
-          "subject": "general",
-          "topic": "africa",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia",
-            "title": "Kainji Dam",
-            "url": "https://en.wikipedia.org/wiki/Kainji_Dam"
+            "label": "World Countries / Wikipedia",
+            "title": "Ethiopia",
+            "url": "https://en.wikipedia.org/wiki/Addis_Ababa"
           }
         }
       ]

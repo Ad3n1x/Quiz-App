@@ -1,7 +1,951 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T15:50:23.096Z",
+  "updatedAt": "2026-12-25T05:44:12.893Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2026-12-25",
+      "generatedAt": "2026-12-25T05:44:12.892Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "Open Trivia DB",
+        "Wikipedia Live",
+        "REST Countries (24+ nations)",
+        "Open Library",
+        "Wikipedia On This Day"
+      ],
+      "mixed": {
+        "date": "2026-12-25",
+        "topic": "mixed",
+        "generatedAt": "2026-12-25T05:44:08.603Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "Open Trivia DB",
+          "Wikipedia Live",
+          "REST Countries (24+ nations)",
+          "Open Library",
+          "Wikipedia On This Day"
+        ],
+        "questions": [
+          {
+            "id": "ctry-cap-cabrx2",
+            "q": "What is the capital city of Mexico 🇲🇽?",
+            "a": [
+              "Mexico City",
+              "Addis Ababa",
+              "Kigali",
+              "Dodoma"
+            ],
+            "correct": 0,
+            "why": "Mexico City is the capital of Mexico (North America).",
+            "hint": "Region: Americas",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "Mexico",
+              "url": "https://en.wikipedia.org/wiki/Mexico"
+            }
+          },
+          {
+            "id": "wiki-otd-1225-1914-g1cz6",
+            "q": "On December 25, in which year did this happen: \"World War I: A series of unofficial truces occur across the Western Front to celebrate Christmas.\"?",
+            "a": [
+              "1932",
+              "1868",
+              "1963",
+              "1914"
+            ],
+            "correct": 3,
+            "why": "World War I: A series of unofficial truces occur across the Western Front to celebrate Christmas. (1914).",
+            "hint": "This real historical event happened on December 25.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "World War I",
+              "url": "https://en.wikipedia.org/wiki/World_War_I"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-1fx07io",
+            "q": "Which topic matches this real Wikipedia summary: \"Animashree (Anima) Anandkumar is the Bren Professor of Computing at California Institute of Technology.\"?",
+            "a": [
+              "Heather Blush",
+              "Anima Anandkumar",
+              "Hasilpur",
+              "Agnes Brewster"
+            ],
+            "correct": 1,
+            "why": "Animashree (Anima) Anandkumar is the Bren Professor of Computing at California Institute of Technology. She is also the co-founder of Accelerated Understanding. Previously, she was a senior director of Machine Learning research at NVIDIA and a principal scient",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Anima Anandkumar",
+              "url": "https://en.wikipedia.org/wiki/Anima_Anandkumar"
+            }
+          },
+          {
+            "id": "wiki-br-1225-10z8ap9",
+            "q": "Born on December 25 — in what year was Tony Martin (American singer) born? (Tony Martin, American singer (died 2012))",
+            "a": [
+              "1913",
+              "1876",
+              "1933",
+              "1941"
+            ],
+            "correct": 0,
+            "why": "Tony Martin (American singer) was born in 1913. Tony Martin, American singer (died 2012)",
+            "hint": "Featured on Wikipedia Born On This Day (December 25).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Tony Martin (American singer)",
+              "url": "https://en.wikipedia.org/wiki/Tony_Martin_(American_singer)"
+            }
+          },
+          {
+            "id": "otdb-o0mwxh",
+            "q": "What was the major distinction between the English and French Gothic styles of architecture?",
+            "a": [
+              "Pinnacles",
+              "Hemispherical Domes",
+              "Gargoyles",
+              "Fan vaulting"
+            ],
+            "correct": 3,
+            "why": "Verified answer: Fan vaulting. Added to your Art learning notes!",
+            "hint": "Category: Art · Difficulty: hard",
+            "subject": "general",
+            "topic": "art",
+            "difficulty": "hard",
+            "source": {
+              "label": "Open Trivia DB · Art",
+              "title": "Read more about Fan vaulting",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Fan%20vaulting"
+            }
+          },
+          {
+            "id": "wiki-otd-1225-1793-zcj34t",
+            "q": "On December 25, in which year did this happen: \"Northwest Indian War: General \"Mad Anthony\" Wayne and a 300 man detachment identify the site of St. Clair's 1791 defeat by…\"?",
+            "a": [
+              "1758",
+              "1724",
+              "1793",
+              "1831"
+            ],
+            "correct": 2,
+            "why": "Northwest Indian War: General \"Mad Anthony\" Wayne and a 300 man detachment identify the site of St. Clair's 1791 defeat by the large number of unburied human remains at modern Fort Recovery, Ohio. (1793).",
+            "hint": "This real historical event happened on December 25.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Northwest Indian War",
+              "url": "https://en.wikipedia.org/wiki/Northwest_Indian_War"
+            }
+          },
+          {
+            "id": "bk-a-14xjs57",
+            "q": "Who wrote the book \"The Giant Dark\" (2021)?",
+            "a": [
+              "Murray Pura",
+              "Melissa Lucashenko",
+              "Sarvat Hasin",
+              "Timothy Findley"
+            ],
+            "correct": 2,
+            "why": "\"The Giant Dark\" was written by Sarvat Hasin (published 2021).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "The Giant Dark",
+              "url": "https://openlibrary.org/works/OL24810014W"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-1gosgam",
+            "q": "Which topic matches this real Wikipedia summary: \"Sarah Agnes Angus Brewster or Agnes Angus Brewster (29 April 1874 – 29 December 1957) was an Australian headmistress and naturalist.\"?",
+            "a": [
+              "Disneyland Monorail",
+              "Agnes Brewster",
+              "Heather Blush",
+              "Hasilpur"
+            ],
+            "correct": 1,
+            "why": "Sarah Agnes Angus Brewster or Agnes Angus Brewster (29 April 1874 – 29 December 1957) was an Australian headmistress and naturalist. She was the founding head of Sydney's Hornsby Girls' High School.",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Agnes Brewster",
+              "url": "https://en.wikipedia.org/wiki/Agnes_Brewster"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-184w5n7",
+            "q": "Which topic matches this real Wikipedia summary: \"White Hall is a city in Greene County, Illinois, United States.\"?",
+            "a": [
+              "Heather Blush",
+              "Agnes Brewster",
+              "White Hall, Illinois",
+              "Hasilpur"
+            ],
+            "correct": 2,
+            "why": "White Hall is a city in Greene County, Illinois, United States. The population was 2,295 at the 2020 census.",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "White Hall, Illinois",
+              "url": "https://en.wikipedia.org/wiki/White_Hall,_Illinois"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-66587s",
+            "q": "Complete this live Wikipedia fact: \"_____ (Punjabi and Urdu: حاصل پور), is a city in _____ Tehsil of Bahawalpur District in Punjab, Pakistan.\"",
+            "a": [
+              "Hasilpur",
+              "Disneyland Monorail",
+              "Heather Blush",
+              "Agnes Brewster"
+            ],
+            "correct": 0,
+            "why": "Hasilpur (Punjabi and Urdu: حاصل پور), is a city in Hasilpur Tehsil of Bahawalpur District in Punjab, Pakistan. The city is located between the Satluj River and the Indian border and lies 96 km (60 mi) east of Bahawalpur.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Hasilpur",
+              "url": "https://en.wikipedia.org/wiki/Hasilpur"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2026-12-25",
+          "topic": "science",
+          "generatedAt": "2026-12-25T05:44:12.606Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Open Trivia DB"
+          ],
+          "questions": [
+            {
+              "id": "otdb-1ldm6ar",
+              "q": "On which computer hardware device is the BIOS chip located?",
+              "a": [
+                "Graphics Processing Unit",
+                "Motherboard",
+                "Hard Disk Drive",
+                "Central Processing Unit"
+              ],
+              "correct": 1,
+              "why": "Verified answer: Motherboard. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about Motherboard",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Motherboard"
+              }
+            },
+            {
+              "id": "otdb-bweaoc",
+              "q": "What vulnerability ranked #1 on the OWASP Top 10 in 2013?",
+              "a": [
+                "Cross-Site Scripting",
+                "Insecure Direct Object References",
+                "Injection",
+                "Broken Authentication"
+              ],
+              "correct": 2,
+              "why": "Verified answer: Injection. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: hard",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about Injection",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Injection"
+              }
+            },
+            {
+              "id": "otdb-sqs2v7",
+              "q": "Which of these names was an actual codename for a cancelled Microsoft project?",
+              "a": [
+                "Enceladus",
+                "Pollux",
+                "Neptune",
+                "Saturn"
+              ],
+              "correct": 2,
+              "why": "Verified answer: Neptune. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: hard",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about Neptune",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Neptune"
+              }
+            },
+            {
+              "id": "otdb-1g5wf0m",
+              "q": "The Axiom of Preventive Medicine states that people with ___ risk for a disease should be screened and we should treat ___ of those people.",
+              "a": [
+                "low, some",
+                "low, all",
+                "high, some",
+                "high, all"
+              ],
+              "correct": 1,
+              "why": "Verified answer: low, all. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: medium",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about low, all",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=low%2C%20all"
+              }
+            },
+            {
+              "id": "otdb-1qa6ago",
+              "q": "Which of these Cherry MX mechanical keyboard switches is both tactile and clicky?",
+              "a": [
+                "Cherry MX Black",
+                "Cherry MX Brown",
+                "Cherry MX Red",
+                "Cherry MX Blue"
+              ],
+              "correct": 3,
+              "why": "Verified answer: Cherry MX Blue. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: hard",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about Cherry MX Blue",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Cherry%20MX%20Blue"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2026-12-25",
+          "topic": "history",
+          "generatedAt": "2026-12-25T05:44:12.889Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia On This Day",
+            "Wikipedia Live"
+          ],
+          "questions": [
+            {
+              "id": "wiki-otd-1225-1941-w3ww1p",
+              "q": "On December 25, in which year did this happen: \"World War II: Battle of Hong Kong ends, beginning the Japanese occupation of Hong Kong.\"?",
+              "a": [
+                "2007",
+                "1914",
+                "1932",
+                "1941"
+              ],
+              "correct": 3,
+              "why": "World War II: Battle of Hong Kong ends, beginning the Japanese occupation of Hong Kong. (1941).",
+              "hint": "This real historical event happened on December 25.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "World War II",
+                "url": "https://en.wikipedia.org/wiki/World_War_II"
+              }
+            },
+            {
+              "id": "wiki-cloze-history-1ksl7y4",
+              "q": "Complete this live Wikipedia fact: \"_____, also called the Office of Treaty Settlements and Takutai Moana, is a public service departmental agency in New Zealand.\"",
+              "a": [
+                "Binod Chandra Nayak",
+                "Treaty of Khujand",
+                "Tony Inglis",
+                "Te Tari Whakatau"
+              ],
+              "correct": 3,
+              "why": "Te Tari Whakatau, also called the Office of Treaty Settlements and Takutai Moana, is a public service departmental agency in New Zealand. Its focus is resolving historical Treaty of Waitangi settlements and supporting Takutai Moana determinations. Previously t",
+              "hint": "Look closely at the subject described in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "easy",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Te Tari Whakatau",
+                "url": "https://en.wikipedia.org/wiki/Te_Tari_Whakatau"
+              }
+            },
+            {
+              "id": "wiki-br-1225-16hvj7z",
+              "q": "Born on December 25 — in what year was Ram Narayan born? (Ram Narayan, Indian sarangi player (died 2024))",
+              "a": [
+                "1927",
+                "1965",
+                "1950",
+                "1919"
+              ],
+              "correct": 0,
+              "why": "Ram Narayan was born in 1927. Ram Narayan, Indian sarangi player (died 2024)",
+              "hint": "Featured on Wikipedia Born On This Day (December 25).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Ram Narayan",
+                "url": "https://en.wikipedia.org/wiki/Ram_Narayan"
+              }
+            },
+            {
+              "id": "wiki-br-1225-1tasp92",
+              "q": "Born on December 25 — in what year was Ravish Malhotra born? (Ravish Malhotra, Indian pilot and military officer)",
+              "a": [
+                "1987",
+                "1906",
+                "1954",
+                "1943"
+              ],
+              "correct": 3,
+              "why": "Ravish Malhotra was born in 1943. Ravish Malhotra, Indian pilot and military officer",
+              "hint": "Featured on Wikipedia Born On This Day (December 25).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Ravish Malhotra",
+                "url": "https://en.wikipedia.org/wiki/Ravish_Malhotra"
+              }
+            },
+            {
+              "id": "wiki-otd-ent-1225-6cm2s4",
+              "q": "On this day in 1971, which historical topic is linked to: \"A fire at the Daeyeonggak Hotel in Seoul, South Korea kills 164 people.\"?",
+              "a": [
+                "Iraqi Airways Flight 163",
+                "Daeyeonggak Hotel fire",
+                "UTA Flight 141",
+                "Mikhail Gorbachev"
+              ],
+              "correct": 1,
+              "why": "A fire at the Daeyeonggak Hotel in Seoul, South Korea kills 164 people.",
+              "hint": "Focus on the main person, place, or event described.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Daeyeonggak Hotel fire",
+                "url": "https://en.wikipedia.org/wiki/Daeyeonggak_Hotel_fire"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2026-12-25",
+          "topic": "geography",
+          "generatedAt": "2026-12-25T05:44:12.890Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cap-193rgu3",
+              "q": "What is the capital city of Japan 🇯🇵?",
+              "a": [
+                "Canberra",
+                "Tokyo",
+                "Ankara",
+                "Rabat"
+              ],
+              "correct": 1,
+              "why": "Tokyo is the capital of Japan (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Japan",
+                "url": "https://en.wikipedia.org/wiki/Japan"
+              }
+            },
+            {
+              "id": "ctry-rev-4cmxzy",
+              "q": "Which country has Addis Ababa as its capital in Eastern Africa?",
+              "a": [
+                "India",
+                "Brazil",
+                "Ethiopia",
+                "Japan"
+              ],
+              "correct": 2,
+              "why": "Addis Ababa is the capital city of Ethiopia 🇪🇹.",
+              "hint": "Flag: 🇪🇹",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ethiopia",
+                "url": "https://en.wikipedia.org/wiki/Addis_Ababa"
+              }
+            },
+            {
+              "id": "bk-t-kb15s1",
+              "q": "Which of these books was written by Yuval Noah Harari?",
+              "a": [
+                "The Alchemist",
+                "Sapiens: A Brief History of Humankind",
+                "Frankenstein",
+                "A Brief History of Time"
+              ],
+              "correct": 1,
+              "why": "Yuval Noah Harari authored \"Sapiens: A Brief History of Humankind\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Yuval%20Noah%20Harari"
+              }
+            },
+            {
+              "id": "bk-t-grx32h",
+              "q": "Which of these books was written by Gabriel García Márquez?",
+              "a": [
+                "One Hundred Years of Solitude",
+                "The Alchemist",
+                "A Brief History of Time",
+                "1984"
+              ],
+              "correct": 0,
+              "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+              }
+            },
+            {
+              "id": "bk-a-j9o3cd",
+              "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+              "a": [
+                "Carl Sagan",
+                "Mary Shelley",
+                "Charles Darwin",
+                "Paulo Coelho"
+              ],
+              "correct": 2,
+              "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2026-12-25",
+          "topic": "tech",
+          "generatedAt": "2026-12-25T05:44:12.891Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cap-alybni",
+              "q": "What is the capital city of Germany 🇩🇪?",
+              "a": [
+                "Nairobi",
+                "Berlin",
+                "Oslo",
+                "Wellington"
+              ],
+              "correct": 1,
+              "why": "Berlin is the capital of Germany (Western Europe).",
+              "hint": "Region: Europe",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Germany",
+                "url": "https://en.wikipedia.org/wiki/Germany"
+              }
+            },
+            {
+              "id": "bk-t-oemq5c",
+              "q": "Which of these books was written by J. R. R. Tolkien?",
+              "a": [
+                "One Hundred Years of Solitude",
+                "Frankenstein",
+                "Half of a Yellow Sun",
+                "The Hobbit"
+              ],
+              "correct": 3,
+              "why": "J. R. R. Tolkien authored \"The Hobbit\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Hobbit",
+                "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
+              }
+            },
+            {
+              "id": "ctry-cap-cabrx2",
+              "q": "What is the capital city of Mexico 🇲🇽?",
+              "a": [
+                "Seoul",
+                "Mexico City",
+                "Abuja",
+                "Tokyo"
+              ],
+              "correct": 1,
+              "why": "Mexico City is the capital of Mexico (North America).",
+              "hint": "Region: Americas",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Mexico",
+                "url": "https://en.wikipedia.org/wiki/Mexico"
+              }
+            },
+            {
+              "id": "bk-a-gi8639",
+              "q": "Who wrote the book \"Cosmos\" (1980)?",
+              "a": [
+                "Mary Shelley",
+                "Carl Sagan",
+                "Jane Austen",
+                "Chimamanda Ngozi Adichie"
+              ],
+              "correct": 1,
+              "why": "\"Cosmos\" was written by Carl Sagan (published 1980).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Cosmos",
+                "url": "https://openlibrary.org/search?q=Cosmos"
+              }
+            },
+            {
+              "id": "ctry-rev-1axps57",
+              "q": "Which country has Ottawa as its capital in North America?",
+              "a": [
+                "Senegal",
+                "Canada",
+                "Kenya",
+                "Japan"
+              ],
+              "correct": 1,
+              "why": "Ottawa is the capital city of Canada 🇨🇦.",
+              "hint": "Flag: 🇨🇦",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Canada",
+                "url": "https://en.wikipedia.org/wiki/Ottawa"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2026-12-25",
+          "topic": "nature",
+          "generatedAt": "2026-12-25T05:44:12.891Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-1s00evs",
+              "q": "What currency is used in Kenya 🇰🇪?",
+              "a": [
+                "Kenyan shilling (KSh)",
+                "Norwegian krone (kr)",
+                "Moroccan dirham (MAD)",
+                "Indian rupee (₹)"
+              ],
+              "correct": 0,
+              "why": "Kenya uses the Kenyan shilling (KSh), and its capital is Nairobi.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Kenya",
+                "url": "https://en.wikipedia.org/wiki/Kenya"
+              }
+            },
+            {
+              "id": "bk-a-15yxwz",
+              "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
+              "a": [
+                "Yuval Noah Harari",
+                "Gabriel García Márquez",
+                "Carl Sagan",
+                "Paulo Coelho"
+              ],
+              "correct": 1,
+              "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
+              }
+            },
+            {
+              "id": "ctry-rev-rvrvky",
+              "q": "Which country has Paris as its capital in Western Europe?",
+              "a": [
+                "Argentina",
+                "France",
+                "Ghana",
+                "Ethiopia"
+              ],
+              "correct": 1,
+              "why": "Paris is the capital city of France 🇫🇷.",
+              "hint": "Flag: 🇫🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "France",
+                "url": "https://en.wikipedia.org/wiki/Paris"
+              }
+            },
+            {
+              "id": "ctry-cap-193rgu3",
+              "q": "What is the capital city of Japan 🇯🇵?",
+              "a": [
+                "Tokyo",
+                "Mexico City",
+                "Ankara",
+                "Kigali"
+              ],
+              "correct": 0,
+              "why": "Tokyo is the capital of Japan (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Japan",
+                "url": "https://en.wikipedia.org/wiki/Japan"
+              }
+            },
+            {
+              "id": "ctry-rev-1gucg5y",
+              "q": "Which country has Mexico City as its capital in North America?",
+              "a": [
+                "Mexico",
+                "Canada",
+                "Switzerland",
+                "Rwanda"
+              ],
+              "correct": 0,
+              "why": "Mexico City is the capital city of Mexico 🇲🇽.",
+              "hint": "Flag: 🇲🇽",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Mexico",
+                "url": "https://en.wikipedia.org/wiki/Mexico_City"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2026-12-25",
+          "topic": "africa",
+          "generatedAt": "2026-12-25T05:44:12.892Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-wf5bw5",
+              "q": "What currency is used in Rwanda 🇷🇼?",
+              "a": [
+                "Moroccan dirham (MAD)",
+                "Kenyan shilling (KSh)",
+                "West African CFA franc",
+                "Rwandan franc (RF)"
+              ],
+              "correct": 3,
+              "why": "Rwanda uses the Rwandan franc (RF), and its capital is Kigali.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Rwanda",
+                "url": "https://en.wikipedia.org/wiki/Rwanda"
+              }
+            },
+            {
+              "id": "ctry-cap-omu94z",
+              "q": "What is the capital city of Kenya 🇰🇪?",
+              "a": [
+                "Dodoma",
+                "Nairobi",
+                "Rabat",
+                "Pretoria"
+              ],
+              "correct": 1,
+              "why": "Nairobi is the capital of Kenya (Eastern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Kenya",
+                "url": "https://en.wikipedia.org/wiki/Kenya"
+              }
+            },
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "The Hobbit",
+                "Sapiens: A Brief History of Humankind",
+                "The Origin of Species",
+                "Pride and Prejudice"
+              ],
+              "correct": 2,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            },
+            {
+              "id": "bk-a-jz56cu",
+              "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+              "a": [
+                "Charles Darwin",
+                "J. R. R. Tolkien",
+                "Stephen Hawking",
+                "Carl Sagan"
+              ],
+              "correct": 2,
+              "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+              }
+            },
+            {
+              "id": "ctry-rev-4cmxzy",
+              "q": "Which country has Addis Ababa as its capital in Eastern Africa?",
+              "a": [
+                "Ethiopia",
+                "Rwanda",
+                "Tanzania",
+                "South Africa"
+              ],
+              "correct": 0,
+              "why": "Addis Ababa is the capital city of Ethiopia 🇪🇹.",
+              "hint": "Flag: 🇪🇹",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ethiopia",
+                "url": "https://en.wikipedia.org/wiki/Addis_Ababa"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2026-12-24",
