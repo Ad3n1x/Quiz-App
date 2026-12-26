@@ -9,6 +9,9 @@ on:
       - "*.css"
       - "*.js"
       - "js/**"
+      - "lib/**"
+      - "api/**"
+      - "docs/**"
       - "data/**"
       - "scripts/**"
       - "assets/**"
@@ -21,6 +24,9 @@ on:
       - "*.css"
       - "*.js"
       - "js/**"
+      - "lib/**"
+      - "api/**"
+      - "docs/**"
       - "data/**"
       - "scripts/**"
       - "assets/**"
@@ -49,6 +55,11 @@ jobs:
 
       - name: Check whitespace errors
         run: git diff --check
+
+      - name: Verify AI quiz core (no network, no keys)
+        run: |
+          node scripts/test-ai-quiz-core.mjs
+          node --check api/quiz-ai.mjs
 
       - name: Verify solo quiz entry points
         run: |

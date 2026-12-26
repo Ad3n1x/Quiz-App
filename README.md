@@ -43,6 +43,14 @@ Every question includes an explanatory `why` answer rationale, optional `hint`, 
 - **Offline Party Pass-and-Play**: 2–8 friends sharing one device with zero server required
 - **Solo Live Arcade**: Kahoot-style rapid-fire timed speed run with streak multipliers and 2× Clutch Round finale
 
+### 6. AI Quiz Studio (optional, server-side)
+- **AI generator** inside Quiz Studio (`customquiz.html`): topic + count + difficulty + language → four-choice questions with explanations and hints, dropped straight into the editor for human review before publishing
+- **✨ Explain simpler** in Answer Review: re-explains any question at three levels (plain language → exam wording → deeper mechanism)
+- **Strict server-side validation** (`lib/ai-quiz-core.mjs`): the model must return the answer *text*, QZ computes the index itself; questions that fail the four-distinct-options check are dropped, not patched
+- **Zero dependencies, key-safe, crash-safe**: providers are auto-detected from env (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`), per-IP rate limited, and the whole app keeps working untouched when no key is present
+- **Demo mode** with real sample questions so the feature can be reviewed with no credentials at all
+- Full guide: [`docs/ai-quiz-studio.md`](./docs/ai-quiz-studio.md)
+
 ## Run locally
 
 The main QZ Hub is a zero-build static web app. Serve the repository root with any static HTTP server:
@@ -54,6 +62,14 @@ python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
 Then open `http://localhost:3000/` (and `http://localhost:3000/qz-live/` for QZ Live).
+
+To try the AI Quiz Studio locally (this also mounts the `/api/quiz-ai` serverless function):
+
+```bash
+node scripts/ai-dev-server.mjs                    # demo mode, no API key needed
+GEMINI_API_KEY=your_key node scripts/ai-dev-server.mjs   # real generation
+node scripts/test-ai-quiz-core.mjs                # validator tests, no network
+```
 
 To develop the `qz-live` React/Vite frontend or API backend:
 

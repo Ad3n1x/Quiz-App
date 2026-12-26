@@ -749,16 +749,23 @@
           const correctText = a.options[a.correctIndex] || '';
           const yourText = a.timedOut ? 'No answer (time ran out)' : (a.options[a.chosenIndex] || '—');
           const bm = QZ.isBookmarked(a.questionObj.id);
+          const realIdx = summary.answers.indexOf(a);
           return (
             '<article class="qz-review-item ' + (a.isCorrect ? 'ok' : 'miss') + '">' +
               '<div class="qz-review-item-top">' +
                 '<span class="qz-review-badge">' + (a.isCorrect ? '✓ Correct' : (a.timedOut ? '⏱ Timed out' : '✗ Missed')) + '</span>' +
-                '<button type="button" class="qz-icon-btn sm' + (bm ? ' active' : '') + '" data-bm-idx="' + summary.answers.indexOf(a) + '" aria-label="Toggle bookmark">' + (bm ? '★' : '☆') + '</button>' +
+                '<button type="button" class="qz-icon-btn sm' + (bm ? ' active' : '') + '" data-bm-idx="' + realIdx + '" aria-label="Toggle bookmark">' + (bm ? '★' : '☆') + '</button>' +
               '</div>' +
               '<h4>' + (idx + 1) + '. ' + esc(a.question) + '</h4>' +
               (!a.isCorrect ? '<p class="qz-rev-yours">Your answer: <span>' + esc(yourText) + '</span></p>' : '') +
               '<p class="qz-rev-correct">Correct answer: <strong>' + esc(correctText) + '</strong></p>' +
               (a.questionObj.why ? '<p class="qz-rev-why">' + esc(a.questionObj.why) + '</p>' : '') +
+              (global.QZAI
+                ? '<div class="qz-rev-ai">' +
+                    '<button type="button" class="qz-btn secondary sm" data-ai-idx="' + realIdx + '" data-ai-step="0">✨ Explain simpler</button>' +
+                    '<p class="qz-rev-ai-out" hidden aria-live="polite"></p>' +
+                  '</div>'
+                : '') +
               (a.questionObj.source && a.questionObj.source.url
                 ? '<a class="qz-source-link sm" href="' + esc(a.questionObj.source.url) + '" target="_blank" rel="noopener noreferrer">📚 ' + esc(a.questionObj.source.label || 'Read source') + ' · ' + esc(a.questionObj.source.title || 'Full article') + ' ↗</a>'
                 : '') +
@@ -775,6 +782,51 @@
             const bmTab = container.querySelector('[data-filter="bookmarked"]');
             if (bmTab) bmTab.textContent = 'Saved (' + QZ.getProfile().bookmarks.length + ')';
             QZ.toast(added ? 'Saved to bookmarks' : 'Removed from bookmarks');
+          });
+        });
+
+        // Progressive enhancement: AI re-explains a reviewed answer on demand.
+        const AI_STEPS = [
+          { key: 'eli5', label: '✨ Explain simpler' },
+          { key: 'exam', label: '🎓 Exam wording' },
+          { key: 'deep', label: '🔬 Go deeper' }
+        ];
+        listEl.querySelectorAll('[data-ai-idx]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            if (!global.QZAI) return;
+            const rec = summary.answers[Number(btn.getAttribute('data-ai-idx'))];
+            if (!rec) return;
+            const out = btn.parentElement.querySelector('.qz-rev-ai-out');
+            const step = Number(btn.getAttribute('data-ai-step')) || 0;
+            const level = AI_STEPS[step % AI_STEPS.length];
+            const previousLabel = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Thinking…';
+            if (out) {
+              out.hidden = false;
+              out.textContent = 'Asking the QZ tutor…';
+            }
+            const result = await global.QZAI.explain({
+              question: rec.question,
+              options: rec.options,
+              correctIndex: rec.correctIndex,
+              why: rec.questionObj.why,
+              level: level.key
+            });
+            btn.disabled = false;
+            if (!result.ok) {
+              btn.textContent = previousLabel;
+              if (out) { out.textContent = ''; out.hidden = true; }
+              QZ.toast(result.error.message, 'warn');
+              return;
+            }
+            if (out) {
+              out.hidden = false;
+              out.textContent = result.explanation;
+            }
+            const next = AI_STEPS[(step + 1) % AI_STEPS.length];
+            btn.textContent = next.label;
+            btn.setAttribute('data-ai-step', String(step + 1));
           });
         });
       }
