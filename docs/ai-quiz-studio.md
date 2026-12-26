@@ -112,7 +112,8 @@ Optional tuning:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `QZ_AI_PROVIDER` | auto-detect | Force `groq` / `openrouter` / `github` / `huggingface` / `gemini` / `ollama` / `openai` / `anthropic` / `custom` |
+| `QZ_AI_PROVIDER` | auto-detect | Force **only** this provider — disables fallback entirely |
+| `QZ_AI_ORDER` | built-in order | Preferred order *with* fallback, e.g. `groq,gemini` |
 | `QZ_AI_MODEL` | provider default | Override the first model in the chain |
 | `QZ_AI_MODELS` | built-in chain | Full comma-separated chain, e.g. `llama-3.3-70b-versatile,openai/gpt-oss-120b` |
 | `QZ_AI_FREE_ONLY` | `1` | `0` lets paid providers be auto-selected |
@@ -127,7 +128,32 @@ Optional tuning:
 
 Detection order is Groq → OpenRouter → GitHub → Hugging Face → Gemini → Ollama (opt-in only) → OpenAI → Anthropic → custom. The first is preferred; the next one is a rescue path if the first runs dry.
 
-**Have two free keys?** Add both. QZ prefers the first provider in that order, and when every one of its models is rate limited or retired it silently retries with the next provider — so a 20-requests/day Gemini key plus a Groq key behaves like one bigger free allowance. The status line in Studio shows it: `✓ Free AI · Groq · llama-3.3-70b-versatile (+3 fallbacks) · then Google AI Studio (Gemini)`.
+### Groq is the main provider
+
+If `GROQ_API_KEY` is set, **Groq is used for every request** — no extra configuration. Gemini, when its key is also present, only answers when Groq's whole model chain is rate limited or retired. That is the intended split: Groq's free tier carries the traffic, Gemini's ~20/day is the emergency reserve.
+
+The exact production env:
+
+```bash
+GROQ_API_KEY=gsk_...            # main
+GEMINI_API_KEY=AIza...          # optional rescue
+QZ_AI_RATE_LIMIT=10             # per IP per hour
+```
+
+Two ways to get this wrong:
+
+- **`QZ_AI_PROVIDER=groq`** does *not* do what it looks like. It means "use only this provider and disable all fallback", so Gemini stops rescuing you. Use it only when you genuinely want a single provider.
+- **`QZ_AI_PROVIDER=gemini`** (which an earlier version of this document used as an example) pins Gemini as the primary *and* kills the fallback — the opposite of what you want if Groq is your main. Remove it.
+
+To express preference *with* fallback intact, use `QZ_AI_ORDER`:
+
+```bash
+QZ_AI_ORDER=groq,gemini   # Groq first, Gemini second, everything else after
+```
+
+Unknown names in `QZ_AI_ORDER` are ignored, and the rest of the default order is appended, so you can name one provider and keep the reserve.
+
+**Have two free keys?** Add both. QZ prefers the first provider in that order, and when every one of its models is rate limited or retired it silently retries with the next provider — so a 20-requests/day Gemini key plus a Groq key behaves like one bigger free allowance. The status line in Studio shows it: `✓ Free AI · Groq · llama-3.3-70b-versatile (+3 fallbacks) · rescue: Google AI Studio (Gemini)`.
 
 ### If your free quota is very small (Gemini Flash, ~20/day)
 
@@ -178,8 +204,8 @@ Demo mode exists so the feature can be reviewed, and previewed, with **zero cred
 # no key needed — starts in demo mode automatically
 node scripts/ai-dev-server.mjs
 
-# free generation
-GROQ_API_KEY=... node scripts/ai-dev-server.mjs
+# free generation (Groq main, Gemini reserve)
+GROQ_API_KEY=... GEMINI_API_KEY=... node scripts/ai-dev-server.mjs
 
 # local, unlimited, offline
 QZ_AI_PROVIDER=ollama node scripts/ai-dev-server.mjs
@@ -281,11 +307,13 @@ If you ever switch to a paid key, a 10-question pack on a small model costs roug
 ## 8. Tests
 
 ```bash
-node scripts/test-ai-quiz-core.mjs    # 80 assertions, no network, no keys
+node scripts/test-ai-quiz-core.mjs    # 87 assertions, no network, no keys
 node scripts/test-ai-client.mjs      # 14 assertions, browser client in a vm
 ```
 
 The core suite covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism.
+
+It also covers **provider preference**: Groq chosen as main whenever its key exists, `QZ_AI_ORDER` promoting a provider without losing the rescue path, unknown names ignored, and `QZ_AI_PROVIDER` still meaning "only this one".
 
 It also covers **provider-level** fallback: a dry Groq quota rescued by a Gemini key, a bad key on the first provider not blocking the second, `QZ_AI_MAX_PROVIDERS` capping how many keys one request may burn, and the error naming every provider tried.
 

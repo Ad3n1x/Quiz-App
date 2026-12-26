@@ -820,6 +820,50 @@ test('describeAiSetup lists the whole provider chain for the UI', () => {
   assert.equal(setup.providers.every((p) => p.free !== false), true);
 });
 
+/* ---------------- provider preference ---------------- */
+
+test('Groq is the main provider by default whenever its key exists', () => {
+  const env = { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', OPENROUTER_API_KEY: 'o' };
+  const providers = resolveProviders(env);
+  assert.equal(providers[0].name, 'groq');
+  assert.equal(providers[0].free, true);
+});
+
+test('QZ_AI_ORDER promotes a provider without losing the rescue path', () => {
+  const env = { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' };
+  const providers = resolveProviders({ ...env, QZ_AI_ORDER: 'gemini' });
+  assert.deepEqual(providers.map((p) => p.name), ['gemini', 'groq'], 'the rest stay behind as fallback');
+});
+
+test('QZ_AI_ORDER can name a full preference sequence', () => {
+  const env = { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', OPENROUTER_API_KEY: 'o' };
+  const providers = resolveProviders({ ...env, QZ_AI_ORDER: 'openrouter,gemini' });
+  assert.deepEqual(providers.slice(0, 3).map((p) => p.name), ['openrouter', 'gemini', 'groq']);
+});
+
+test('QZ_AI_ORDER ignores unknown names instead of breaking', () => {
+  const env = { GROQ_API_KEY: 'q', GEMINI_API_KEY: 'g' };
+  assert.deepEqual(resolveProviders({ ...env, QZ_AI_ORDER: 'nope,,definitely-not-real' }).map((p) => p.name), ['groq', 'gemini']);
+});
+
+test('QZ_AI_PROVIDER still means "only this one, no fallback"', () => {
+  const env = { GROQ_API_KEY: 'q', GEMINI_API_KEY: 'g' };
+  assert.deepEqual(resolveProviders({ ...env, QZ_AI_PROVIDER: 'gemini' }).map((p) => p.name), ['gemini']);
+});
+
+test('describeAiSetup names the main provider and the rescue chain', () => {
+  const setup = describeAiSetup({ GROQ_API_KEY: 'q', GEMINI_API_KEY: 'g' });
+  assert.equal(setup.primary, 'groq');
+  assert.deepEqual(setup.rescue, ['gemini']);
+});
+
+test('a Groq-only deployment has no rescue provider but still works', async () => {
+  const fake = async () => JSON.stringify({ questions: [q(7)] });
+  const out = await generateQuiz({ topic: 'Groq only', count: 1 }, { env: { GROQ_API_KEY: 'q' }, callModel: fake });
+  assert.equal(out.ok, true);
+  assert.equal(out.provider, 'groq');
+});
+
 /* ---------------- rate limiting ---------------- */
 
 test('rate limiter allows up to the cap then blocks', () => {

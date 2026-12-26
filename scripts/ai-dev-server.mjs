@@ -13,7 +13,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveProvider, isMockMode } from '../lib/ai-quiz-core.mjs';
+import { resolveProvider, resolveProviders, isMockMode } from '../lib/ai-quiz-core.mjs';
 import handler from '../api/quiz-ai.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -130,8 +130,10 @@ server.listen(PORT, HOST, () => {
     console.log('  Generation mode : DEMO (no key needed)');
     console.log('  Tip             : add a free key — GEMINI_API_KEY (aistudio.google.com) or GROQ_API_KEY (console.groq.com)');
   } else if (provider) {
-    console.log('  Generation mode : ' + provider.label + ' · ' + provider.model + (provider.free ? ' (free tier)' : ' (PAID)'));
+    console.log('  Main provider   : ' + provider.label + ' · ' + provider.model + (provider.free ? ' (free tier)' : ' (PAID)'));
     console.log('  Model fallbacks : ' + (provider.models.length > 1 ? provider.models.slice(1).join(', ') : 'none'));
+    const rescue = resolveProviders(process.env).slice(1);
+    console.log('  Rescue providers: ' + (rescue.length ? rescue.map((p) => p.label).join(' → ') : 'none'));
   } else {
     console.log('  Generation mode : unconfigured');
   }

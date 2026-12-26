@@ -502,7 +502,7 @@
             : [];
           el.textContent = '✓ ' + free + ' AI · ' + String(status.providerLabel || status.provider || 'provider') + ' · ' +
             String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '') +
-            (others.length ? ' · then ' + others.join(', ') : '');
+            (others.length ? ' · rescue: ' + others.join(', ') : '');
           el.className = 'qz-ai-mode is-live';
         } else {
           // Tell the operator exactly what to fix instead of a generic "unavailable".
