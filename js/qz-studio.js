@@ -497,8 +497,12 @@
         } else if (status && status.configured) {
           const free = status.free !== false ? 'Free' : 'Paid';
           const fallbacks = Number(status.fallbackCount) || 0;
+          const others = Array.isArray(status.providers)
+            ? status.providers.slice(1, 3).map(function (p) { return p.label || p.name; })
+            : [];
           el.textContent = '✓ ' + free + ' AI · ' + String(status.providerLabel || status.provider || 'provider') + ' · ' +
-            String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '');
+            String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '') +
+            (others.length ? ' · then ' + others.join(', ') : '');
           el.className = 'qz-ai-mode is-live';
         } else {
           // Tell the operator exactly what to fix instead of a generic "unavailable".

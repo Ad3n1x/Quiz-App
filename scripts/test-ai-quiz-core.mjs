@@ -19,6 +19,7 @@ import {
   resolveProvider,
   isMockMode,
   describeAiSetup,
+  resolveProviders,
   clearQuizCache,
   getQuizCacheSize
 } from '../lib/ai-quiz-core.mjs';
@@ -719,6 +720,104 @@ test('a non-2xx provider reply never echoes the key back to the client', async (
       assert.equal(JSON.stringify(out).includes('AIza-leaky-key'), false);
     }
   );
+});
+
+/* ---------------- provider fallback (two free keys) ---------------- */
+
+test('a dry Groq quota is rescued by the Gemini key', async () => {
+  const tried = [];
+  const fake = async (provider) => {
+    tried.push(provider.name);
+    if (provider.name === 'groq') {
+      const error = new Error('Provider HTTP 429: quota exceeded');
+      error.status = 429;
+      throw error;
+    }
+    return JSON.stringify({ questions: [q(4)] });
+  };
+  const out = await generateQuiz(
+    { topic: 'Two keys', count: 1 },
+    { env: { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', QZ_AI_MAX_CALLS: '2' }, callModel: fake }
+  );
+  assert.equal(out.ok, true);
+  assert.equal(out.provider, 'gemini', 'the second free key must rescue the request');
+  assert.deepEqual(tried.slice(0, 1), ['groq'], 'the preferred provider is tried first');
+  assert.deepEqual(tried.slice(-1), ['gemini']);
+});
+
+test('Groq is preferred over Gemini, and Gemini still backs it up', () => {
+  const providers = resolveProviders({ GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' });
+  assert.deepEqual(providers.map((p) => p.name), ['groq', 'gemini']);
+});
+
+test('QZ_AI_MAX_PROVIDERS caps how many keys a request may burn', async () => {
+  const tried = [];
+  const fake = async (provider) => {
+    tried.push(provider.name);
+    const error = new Error('Provider HTTP 429: quota');
+    error.status = 429;
+    throw error;
+  };
+  const env = { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', QZ_AI_MAX_CALLS: '1', QZ_AI_MAX_PROVIDERS: '1' };
+  const out = await generateQuiz({ topic: 'One provider only', count: 1 }, { env, callModel: fake });
+  assert.equal(out.ok, false);
+  assert.equal(new Set(tried).size, 1, 'only one provider may be contacted');
+});
+
+test('when every provider is exhausted the error names what was tried', async () => {
+  const fake = async () => {
+    const error = new Error('Provider HTTP 429: quota');
+    error.status = 429;
+    throw error;
+  };
+  const env = { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', QZ_AI_MAX_CALLS: '1' };
+  const out = await generateQuiz({ topic: 'Everything dry', count: 1 }, { env, callModel: fake });
+  assert.equal(out.ok, false);
+  assert.equal(out.status, 429);
+  assert.equal(out.error.code, 'provider_rate_limited');
+  assert.deepEqual(out.error.providersTried, ['groq', 'gemini']);
+  assert.match(out.error.message, /tried groq → gemini/);
+});
+
+test('a bad key on the first provider does not block the second', async () => {
+  const fake = async (provider) => {
+    if (provider.name === 'groq') {
+      const error = new Error('Provider HTTP 401: invalid api key');
+      error.status = 401;
+      throw error;
+    }
+    return JSON.stringify({ questions: [q(5)] });
+  };
+  const out = await generateQuiz(
+    { topic: 'Bad key rescue', count: 1 },
+    { env: { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q' }, callModel: fake }
+  );
+  assert.equal(out.ok, true);
+  assert.equal(out.provider, 'gemini');
+});
+
+test('explain walks to the second provider too', async () => {
+  const fake = async (provider) => {
+    if (provider.name === 'groq') {
+      const error = new Error('Provider HTTP 429: quota');
+      error.status = 429;
+      throw error;
+    }
+    return '{"explanation":"Because the second key answered."}';
+  };
+  const out = await explainAnswer(
+    { question: 'Why does this work?', options: ['A', 'B', 'C', 'D'] },
+    { env: { GEMINI_API_KEY: 'g', GROQ_API_KEY: 'q', QZ_AI_MAX_CALLS: '1' }, callModel: fake }
+  );
+  assert.equal(out.ok, true);
+  assert.equal(out.provider, 'gemini');
+});
+
+test('describeAiSetup lists the whole provider chain for the UI', () => {
+  const setup = describeAiSetup({ GROQ_API_KEY: 'q', GEMINI_API_KEY: 'g' });
+  assert.equal(setup.providerCount, 2);
+  assert.deepEqual(setup.providers.map((p) => p.name), ['groq', 'gemini']);
+  assert.equal(setup.providers.every((p) => p.free !== false), true);
 });
 
 /* ---------------- rate limiting ---------------- */

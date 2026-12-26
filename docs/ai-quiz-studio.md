@@ -38,7 +38,8 @@ Free tiers are small and shared. QZ assumes that from the start:
 
 | Free-tier reality | What QZ does about it |
 | --- | --- |
-| Free models get rate limited (HTTP 429) constantly | Walks a **chain of models** per provider and moves on automatically instead of failing |
+| Free models get rate limited (HTTP 429) constantly | Walks a **chain of models** per provider, then moves to your **next free provider** (e.g. Groq's quota is dry → Gemini answers) |
+| One provider's daily quota is just too small | A second free key is a rescue path, not a redundancy: `QZ_AI_MAX_PROVIDERS` (default 2) caps how many keys one request may try |
 | Free model IDs get renamed or retired | A 404 or "model not found" also falls through to the next model in the chain — the feature keeps working without a redeploy |
 | Daily quotas are tiny (Gemini Flash free is now around **20 requests/day**) | Provider calls per request are **capped** (`QZ_AI_MAX_CALLS`, default 3); the walk never spends more than that |
 | Classes ask the same question repeatedly | Identical requests are served from a **10-minute response cache** — a cache hit costs zero quota |
@@ -115,7 +116,8 @@ Optional tuning:
 | `QZ_AI_MODEL` | provider default | Override the first model in the chain |
 | `QZ_AI_MODELS` | built-in chain | Full comma-separated chain, e.g. `llama-3.3-70b-versatile,openai/gpt-oss-120b` |
 | `QZ_AI_FREE_ONLY` | `1` | `0` lets paid providers be auto-selected |
-| `QZ_AI_MAX_CALLS` | `3` | Max provider calls per request (quota guard) |
+| `QZ_AI_MAX_CALLS` | `3` | Max provider calls per request, per provider (quota guard) |
+| `QZ_AI_MAX_PROVIDERS` | `2` | Max providers one request may try — a second free key rescues a dry quota |
 | `QZ_AI_CACHE_MS` | `600000` | Response cache TTL; `0` disables |
 | `QZ_AI_BUDGET_MS` | `45000` | Wall-clock budget per request |
 | `QZ_AI_RATE_LIMIT` | `25` | Requests per IP per hour |
@@ -123,7 +125,9 @@ Optional tuning:
 | `QZ_AI_ENABLE_OLLAMA` | off | `1` enables keyless local Ollama |
 | `QZ_AI_MOCK` | off | `1` forces demo mode (no provider calls) |
 
-Detection order is Groq → OpenRouter → GitHub → Hugging Face → Gemini → Ollama (opt-in only) → OpenAI → Anthropic → custom.
+Detection order is Groq → OpenRouter → GitHub → Hugging Face → Gemini → Ollama (opt-in only) → OpenAI → Anthropic → custom. The first is preferred; the next one is a rescue path if the first runs dry.
+
+**Have two free keys?** Add both. QZ prefers the first provider in that order, and when every one of its models is rate limited or retired it silently retries with the next provider — so a 20-requests/day Gemini key plus a Groq key behaves like one bigger free allowance. The status line in Studio shows it: `✓ Free AI · Groq · llama-3.3-70b-versatile (+3 fallbacks) · then Google AI Studio (Gemini)`.
 
 ### If your free quota is very small (Gemini Flash, ~20/day)
 
@@ -158,7 +162,7 @@ Open `https://YOUR-SITE/api/quiz-ai` in a browser. The JSON tells you exactly wh
 | 404 / HTML | The function is not deployed | Merge the AI PR (or check `api/quiz-ai.mjs` exists at the repo root) and redeploy |
 | `"mode": "offline"` with `not_configured` | Function is live, but no key reached it | Add `GEMINI_API_KEY` **for the Production environment**, then **redeploy** — Vercel does not apply new env vars to an existing deployment |
 | `"mode": "live"` but generation fails with `provider_error` | The key works, the model name does not | Copy the `hint` from the error, then set `QZ_AI_MODELS` to a model your key can actually call |
-| `provider_rate_limited` | Your free daily/minute quota is used up | Wait, add another free provider, or lower `QZ_AI_RATE_LIMIT` |
+| `provider_rate_limited` | Every free model on every configured provider is used up — the error lists `providersTried` | Wait, add another free key, or lower `QZ_AI_RATE_LIMIT` |
 | `rate_limited` | QZ's own per-IP limit hit | That is QZ working as intended |
 | `"mode": "demo"` | `QZ_AI_MOCK=1` is set | Remove it to use the real key |
 
@@ -277,11 +281,13 @@ If you ever switch to a paid key, a 10-question pack on a small model costs roug
 ## 8. Tests
 
 ```bash
-node scripts/test-ai-quiz-core.mjs    # 73 assertions, no network, no keys
+node scripts/test-ai-quiz-core.mjs    # 80 assertions, no network, no keys
 node scripts/test-ai-client.mjs      # 14 assertions, browser client in a vm
 ```
 
 The core suite covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism.
+
+It also covers **provider-level** fallback: a dry Groq quota rescued by a Gemini key, a bad key on the first provider not blocking the second, `QZ_AI_MAX_PROVIDERS` capping how many keys one request may burn, and the error naming every provider tried.
 
 It also exercises every provider **adapter** against a stubbed `fetch`, asserting the real request each one builds: Gemini's `generateContent` URL and `thinkingConfig` budget, OpenAI-compatible Bearer auth and `json_object` mode (including the retry for providers that reject `response_format`), Anthropic's `x-api-key`/`anthropic-version` headers, and keyless Ollama sending no `Authorization` header at all.
 
