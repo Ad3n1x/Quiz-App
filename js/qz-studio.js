@@ -112,6 +112,7 @@
                 '<strong style="font-size:.95rem">' + (q.question.trim() ? esc(q.question.slice(0, 58)) + (q.question.length > 58 ? '…' : '') : 'New question') + '</strong>' +
               '</div>' +
               '<div class="qz-q-builder-tools">' +
+                '<button type="button" class="qz-icon-btn sm qz-ai-q-btn" data-ai-q="' + idx + '" title="Explain this answer with AI" aria-label="Explain this answer with AI">✨</button>' +
                 '<button type="button" class="qz-icon-btn sm" data-move-up="' + idx + '" ' + (idx === 0 ? 'disabled' : '') + ' title="Move up" aria-label="Move question up">↑</button>' +
                 '<button type="button" class="qz-icon-btn sm" data-move-down="' + idx + '" ' + (idx === state.questions.length - 1 ? 'disabled' : '') + ' title="Move down" aria-label="Move question down">↓</button>' +
                 '<button type="button" class="qz-icon-btn sm" data-dup-q="' + idx + '" title="Duplicate" aria-label="Duplicate question">⧉</button>' +
@@ -238,6 +239,50 @@
                 '<div style="font-size:2rem;font-weight:950;letter-spacing:-.05em;margin:6px 0 4px">' + completeCount + ' / ' + state.questions.length + ' <small style="font-size:.9rem;color:var(--muted);font-weight:600">ready</small></div>' +
                 '<div class="qz-bar-track lg"><span style="width:' + progressPct + '%"></span></div>' +
                 '<p class="qz-muted-note" style="margin-top:10px;font-size:.8rem">Draft auto-saves on this device as you type.</p>' +
+              '</div>' +
+              '<div class="qz-card qz-panel-pad qz-ai-card" id="qzAiCard">' +
+                '<span class="qz-eyebrow"><span class="qz-dot"></span> ✨ AI QUIZ GENERATOR</span>' +
+                '<h3 style="margin:6px 0 8px;font-size:1.08rem">Describe it. Get a quiz.</h3>' +
+                '<p class="qz-muted" style="margin:0 0 12px;font-size:.84rem">Give the AI a topic — it writes four-choice questions with explanations and hints, then you edit anything you like before publishing.</p>' +
+                '<div class="qz-ai-form">' +
+                  '<label class="qz-field" style="margin:0">' +
+                    '<span>Topic</span>' +
+                    '<input id="stAiTopic" class="qz-input" maxlength="200" placeholder="e.g. Photosynthesis for SS2 biology">' +
+                  '</label>' +
+                  '<div class="qz-ai-controls">' +
+                    '<label class="qz-field" style="margin:0"><span>Questions</span><select id="stAiCount" class="qz-select">' +
+                      '<option value="5" selected>5</option>' +
+                      '<option value="8">8</option>' +
+                      '<option value="10">10</option>' +
+                      '<option value="15">15</option>' +
+                    '</select></label>' +
+                    '<label class="qz-field" style="margin:0"><span>Difficulty</span><select id="stAiDiff" class="qz-select">' +
+                      '<option value="easy">Easy</option>' +
+                      '<option value="standard" selected>Standard</option>' +
+                      '<option value="hard">Hard</option>' +
+                      '<option value="mixed">Mixed</option>' +
+                    '</select></label>' +
+                  '</div>' +
+                  '<label class="qz-field" style="margin:0"><span>Language</span><select id="stAiLang" class="qz-select">' +
+                    '<option value="en" selected>English</option>' +
+                    '<option value="en-NG-exam">English · Nigerian exam style</option>' +
+                    '<option value="fr">French</option>' +
+                    '<option value="yo">Yorùbá</option>' +
+                    '<option value="ha">Hausa</option>' +
+                    '<option value="ig">Igbo</option>' +
+                    '<option value="pcm">Nigerian Pidgin</option>' +
+                  '</select></label>' +
+                  '<input id="stAiAudience" class="qz-input" maxlength="80" placeholder="Level or syllabus (optional) — e.g. JAMB, SS3, beginner">' +
+                  '<button type="button" class="qz-btn primary sm wide" id="stAiGenBtn">✨ Generate quiz with AI</button>' +
+                  '<div class="qz-ai-ideas" aria-label="Topic ideas">' +
+                    '<button type="button" class="qz-web-topic-btn" data-ai-idea="Nigerian history 1960–1999">🇳🇬 Nigerian history</button>' +
+                    '<button type="button" class="qz-web-topic-btn" data-ai-idea="Photosynthesis and plant transport">🌱 Photosynthesis</button>' +
+                    '<button type="button" class="qz-web-topic-btn" data-ai-idea="Newtonian mechanics — forces and motion">⚙️ Forces &amp; motion</button>' +
+                    '<button type="button" class="qz-web-topic-btn" data-ai-idea="Python programming basics for beginners">💻 Python basics</button>' +
+                  '</div>' +
+                  '<div id="stAiMode" class="qz-ai-mode">Checking AI availability…</div>' +
+                  '<div id="stAiStatus" class="qz-ai-status" role="status" aria-live="polite"></div>' +
+                '</div>' +
               '</div>' +
               '<div class="qz-card qz-panel-pad" style="border-color:var(--accent)">' +
                 '<span class="qz-eyebrow"><span class="qz-dot"></span> LIVE INTERNET IMPORT</span>' +
@@ -421,6 +466,209 @@
             saveDraft(state);
             render();
           }
+        });
+      });
+
+      /* ---------------- AI Quiz Generator (progressive enhancement) ---------------- */
+      // The AI is optional by design: if the endpoint is missing or unconfigured,
+      // every other Studio feature keeps working exactly as before.
+      const QZAI = global.QZAI;
+      const AI_LANG_TOAST = 'AI is not available on this deployment yet. The free web importer below still works.';
+
+      function setAiStatus(text, kind) {
+        const el = mainEl.querySelector('#stAiStatus');
+        if (!el) return;
+        el.textContent = text || '';
+        el.className = 'qz-ai-status' + (kind ? ' is-' + kind : '');
+      }
+
+      async function refreshAiMode() {
+        const el = mainEl.querySelector('#stAiMode');
+        if (!el) return;
+        if (!QZAI) {
+          el.textContent = 'AI client not loaded on this page — the web importer below still works.';
+          return;
+        }
+        const status = await QZAI.status();
+        if (!mainEl.contains(el)) return; // re-rendered meanwhile
+        if (status && status.mode === 'demo') {
+          el.textContent = '🎬 Demo mode · sample questions until a free AI key is added.';
+          el.className = 'qz-ai-mode is-demo';
+        } else if (status && status.configured) {
+          const free = status.free !== false ? 'Free' : 'Paid';
+          const fallbacks = Number(status.fallbackCount) || 0;
+          const others = Array.isArray(status.providers)
+            ? status.providers.slice(1, 3).map(function (p) { return p.label || p.name; })
+            : [];
+          el.textContent = '✓ ' + free + ' AI · ' + String(status.providerLabel || status.provider || 'provider') + ' · ' +
+            String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '') +
+            (others.length ? ' · rescue: ' + others.join(', ') : '');
+          el.className = 'qz-ai-mode is-live';
+        } else {
+          // Tell the operator exactly what to fix instead of a generic "unavailable".
+          const reason = status && status.reason;
+          let message;
+          if (reason === 'no_endpoint') {
+            message = 'No AI endpoint on this deployment — the api/quiz-ai function is not live yet. The free web importer below still works.';
+          } else if (reason === 'not_configured') {
+            message = 'AI endpoint is live but no key reached it — add GEMINI_API_KEY (or another free key) in your host settings, then redeploy.';
+          } else if (reason === 'unreachable') {
+            message = 'Could not reach the AI endpoint — check your connection. The free web importer below still works.';
+          } else {
+            message = 'AI is unavailable here — the free web importer below still works.';
+          }
+          el.textContent = message;
+          el.className = 'qz-ai-mode is-offline';
+        }
+      }
+
+      async function generateWithAI(topicHint) {
+        if (!QZAI) {
+          QZ.toast(AI_LANG_TOAST, 'warn');
+          return;
+        }
+        syncInputsToState();
+        const topicInput = mainEl.querySelector('#stAiTopic');
+        const topic = String(topicHint || (topicInput && topicInput.value) || '').trim();
+        if (!topic) {
+          QZ.toast('Type a topic first — e.g. “Cell biology”.', 'warn');
+          if (topicInput) topicInput.focus();
+          return;
+        }
+        if (topicInput) topicInput.value = topic;
+
+        const btn = mainEl.querySelector('#stAiGenBtn');
+        const countEl = mainEl.querySelector('#stAiCount');
+        const diffEl = mainEl.querySelector('#stAiDiff');
+        const langEl = mainEl.querySelector('#stAiLang');
+        const audienceEl = mainEl.querySelector('#stAiAudience');
+
+        const label = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = '✨ Writing your questions…'; }
+        const startedAt = Date.now();
+        setAiStatus('✨ Asking the QZ quiz architect… 0s', 'busy');
+        const ticker = setInterval(function () {
+          const secs = Math.round((Date.now() - startedAt) / 1000);
+          setAiStatus('✨ Asking the QZ quiz architect… ' + secs + 's', 'busy');
+        }, 500);
+
+        const result = await QZAI.generate({
+          topic: topic,
+          count: Number(countEl && countEl.value) || 5,
+          difficulty: (diffEl && diffEl.value) || 'standard',
+          language: (langEl && langEl.value) || 'en',
+          audience: ((audienceEl && audienceEl.value) || '').trim(),
+          avoid: QZAI.avoidFrom(state.questions)
+        });
+
+        clearInterval(ticker);
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+
+        if (!result.ok) {
+          setAiStatus(result.error.message, 'error');
+          QZ.toast(result.error.message, 'warn');
+          if (result.error.hint) console.warn('[QZ AI]', result.error.hint);
+          return;
+        }
+
+        const incoming = (result.questions || []).map(function (q) {
+          return {
+            question: q.q,
+            options: q.a.slice(0, 4),
+            correctIndex: q.correct,
+            explanation: q.why || ''
+          };
+        });
+        if (!incoming.length) {
+          setAiStatus('The AI returned no usable questions. Try a more specific topic.', 'error');
+          return;
+        }
+
+        // Drop the empty starter rows, keep everything the user already wrote.
+        const kept = state.questions.filter(function (q) {
+          return q.question.trim() || q.options.some(function (o) { return o.trim(); });
+        });
+        state.questions = kept.concat(incoming);
+        if (!state.title.trim()) {
+          state.title = (result.title || (topic + ' Quiz')).replace(/^\[DEMO\]\s*/, '').slice(0, 100);
+        }
+        saveDraft(state);
+        render();
+
+        const droppedCount = (result.dropped || []).length;
+        const notes = [];
+        if (result.demo) notes.push('demo questions — add a free provider key for real generation');
+        if (droppedCount) notes.push(droppedCount + ' AI question(s) failed QZ checks and were dropped');
+        setAiStatus('✅ Added ' + incoming.length + ' AI question' + (incoming.length === 1 ? '' : 's') + (notes.length ? ' (' + notes.join('; ') + ')' : '') + '. Edit anything below.', 'success');
+        QZ.toast('✨ Added ' + incoming.length + ' AI-generated question' + (incoming.length === 1 ? '' : 's') + '!', 'success');
+        QZ.sound.play('finish');
+
+        const firstCard = mainEl.querySelector('.qz-q-builder-card');
+        if (firstCard && typeof firstCard.scrollIntoView === 'function') {
+          firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      const aiGenBtn = mainEl.querySelector('#stAiGenBtn');
+      if (aiGenBtn) aiGenBtn.addEventListener('click', function () { generateWithAI(); });
+      const aiTopic = mainEl.querySelector('#stAiTopic');
+      if (aiTopic) aiTopic.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') { event.preventDefault(); generateWithAI(); }
+      });
+      mainEl.querySelectorAll('[data-ai-idea]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          generateWithAI(chip.getAttribute('data-ai-idea'));
+        });
+      });
+
+      // ✨ per-question explanation writer — cycles ELI5 → exam wording → deeper
+      mainEl.querySelectorAll('[data-ai-q]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          if (!QZAI) { QZ.toast(AI_LANG_TOAST, 'warn'); return; }
+          syncInputsToState();
+          const idx = Number(btn.getAttribute('data-ai-q'));
+          const question = state.questions[idx];
+          if (!question || !question.question.trim()) {
+            QZ.toast('Write the question prompt first.', 'warn');
+            return;
+          }
+          if (question.options.some(function (o) { return !o.trim(); })) {
+            QZ.toast('Fill in all four answer choices first.', 'warn');
+            return;
+          }
+          const steps = [
+            { key: 'eli5', label: '✨ Explain simpler' },
+            { key: 'exam', label: '🎓 Exam wording' },
+            { key: 'deep', label: '🔬 Go deeper' }
+          ];
+          const step = (Number(btn.getAttribute('data-ai-step')) || 0) % steps.length;
+          const previous = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = '…';
+          const result = await QZAI.explain({
+            question: question.question,
+            options: question.options,
+            correctIndex: question.correctIndex,
+            why: question.explanation,
+            level: steps[step].key
+          });
+          btn.disabled = false;
+          if (!result.ok) {
+            btn.textContent = previous;
+            QZ.toast(result.error.message, 'warn');
+            return;
+          }
+          question.explanation = String(result.explanation || '').slice(0, 300);
+          saveDraft(state);
+          const input = mainEl.querySelector('[data-q-exp="' + idx + '"]');
+          if (input) {
+            input.value = question.explanation;
+            input.classList.add('qz-ai-flash');
+            setTimeout(function () { input.classList.remove('qz-ai-flash'); }, 1400);
+          }
+          btn.textContent = steps[(step + 1) % steps.length].label;
+          btn.setAttribute('data-ai-step', String(step + 1));
+          QZ.toast(result.demo ? '⚠ Demo explanation added' : '✨ Explanation rewritten — edit it freely', 'success');
         });
       });
 
@@ -692,6 +940,9 @@
           }
         });
       });
+
+      // Ask the endpoint (once) whether AI is live, demo or absent.
+      refreshAiMode();
     }
 
     render();
