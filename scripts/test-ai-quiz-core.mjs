@@ -25,24 +25,14 @@ import {
 
 let passed = 0;
 const failures = [];
-const pending = [];
+const queue = [];
 
+/**
+ * Register a test. Tests run strictly one at a time, in order: some of them stub
+ * global fetch, so concurrency here would cause flaky cross-talk.
+ */
 function test(name, fn) {
-  let result;
-  try {
-    result = fn();
-  } catch (error) {
-    failures.push({ name, error });
-    return;
-  }
-  if (result && typeof result.then === 'function') {
-    pending.push(result.then(
-      () => { passed++; },
-      (error) => { failures.push({ name, error }); }
-    ));
-    return;
-  }
-  passed++;
+  queue.push({ name, fn });
 }
 
 function validQuestion(overrides = {}) {
@@ -581,6 +571,156 @@ test('different topics are not served from cache', async () => {
   assert.equal(calls, 2);
 });
 
+/* ---------------- provider adapters (stubbed fetch, no network) ---------------- */
+
+const QUIZ_JSON = JSON.stringify({ questions: [validQuestion()] });
+
+async function withFetchStub(stub, fn) {
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const record = { url: String(url), init: init || {}, headers: (init && init.headers) || {}, body: null };
+    try { record.body = init && init.body ? JSON.parse(init.body) : null; } catch (e) { record.body = init && init.body; }
+    calls.push(record);
+    return stub(record, calls.length);
+  };
+  try {
+    return await fn(calls);
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+function jsonResponse(payload, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => JSON.stringify(payload)
+  };
+}
+
+test('Gemini adapter builds a valid generateContent request and parses the reply', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ candidates: [{ content: { parts: [{ text: QUIZ_JSON }] } }] }),
+    async (calls) => {
+      const out = await generateQuiz({ topic: 'Gemini adapter', count: 1 }, { env: { GEMINI_API_KEY: 'AIza-test-key' } });
+      assert.equal(out.ok, true);
+      assert.equal(out.provider, 'gemini');
+      assert.equal(out.questions.length, 1);
+
+      const call = calls[0];
+      assert.match(call.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-flash-latest:generateContent/);
+      assert.match(call.url, /key=AIza-test-key/);
+      assert.equal(call.headers['content-type'], 'application/json');
+      assert.equal(typeof call.body.systemInstruction.parts[0].text, 'string');
+      assert.equal(call.body.contents[0].role, 'user');
+      assert.equal(call.body.generationConfig.responseMimeType, 'application/json');
+      assert.equal(call.body.generationConfig.temperature != null, true);
+    }
+  );
+});
+
+test('Gemini 2.5 requests disable thinking so the token budget goes to questions', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ candidates: [{ content: { parts: [{ text: QUIZ_JSON }] } }] }),
+    async (calls) => {
+      await generateQuiz({ topic: 'Thinking off', count: 1 }, { env: { GEMINI_API_KEY: 'k', QZ_AI_MODEL: 'gemini-2.5-flash' } });
+      assert.deepEqual(calls[0].body.generationConfig.thinkingConfig, { thinkingBudget: 0 });
+    }
+  );
+});
+
+test('a Gemini safety block surfaces as a provider error, not a crash', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ candidates: [], promptFeedback: { blockReason: 'SAFETY' } }),
+    async () => {
+      const out = await generateQuiz({ topic: 'Blocked topic', count: 1 }, { env: { GEMINI_API_KEY: 'k', QZ_AI_MAX_CALLS: '1' } });
+      assert.equal(out.ok, false);
+      assert.equal(out.error.code, 'provider_error');
+      assert.match(out.error.hint, /SAFETY/);
+    }
+  );
+});
+
+test('OpenAI-compatible adapter sends Bearer auth and json_object mode', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ choices: [{ message: { content: QUIZ_JSON } }] }),
+    async (calls) => {
+      const out = await generateQuiz({ topic: 'Groq adapter', count: 1 }, { env: { GROQ_API_KEY: 'gsk_test' } });
+      assert.equal(out.ok, true);
+      assert.match(calls[0].url, /api\.groq\.com\/openai\/v1\/chat\/completions$/);
+      assert.equal(calls[0].headers.authorization, 'Bearer gsk_test');
+      assert.deepEqual(calls[0].body.response_format, { type: 'json_object' });
+      assert.equal(calls[0].body.messages[0].role, 'system');
+    }
+  );
+});
+
+test('a provider that rejects response_format is retried without it', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    (call, n) => (n === 1
+      ? jsonResponse({ error: { message: 'response_format is not supported for this model' } }, 400)
+      : jsonResponse({ choices: [{ message: { content: QUIZ_JSON } }] })),
+    async (calls) => {
+      const out = await generateQuiz({ topic: 'Compat retry', count: 1 }, { env: { OPENROUTER_API_KEY: 'k', QZ_AI_MAX_CALLS: '2' } });
+      assert.equal(out.ok, true, 'second attempt should succeed');
+      assert.equal(calls.length, 2);
+      assert.equal('response_format' in calls[1].body, false);
+    }
+  );
+});
+
+test('Anthropic adapter uses x-api-key, a version header and a system field', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ content: [{ type: 'text', text: QUIZ_JSON }] }),
+    async (calls) => {
+      const out = await generateQuiz(
+        { topic: 'Anthropic adapter', count: 1 },
+        { env: { QZ_AI_FREE_ONLY: '0', QZ_AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'sk-ant' } }
+      );
+      assert.equal(out.ok, true);
+      assert.match(calls[0].url, /api\.anthropic\.com\/v1\/messages$/);
+      assert.equal(calls[0].headers['x-api-key'], 'sk-ant');
+      assert.equal(Boolean(calls[0].headers['anthropic-version']), true);
+      assert.equal(typeof calls[0].body.system, 'string');
+    }
+  );
+});
+
+test('keyless Ollama sends no Authorization header', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ choices: [{ message: { content: QUIZ_JSON } }] }),
+    async (calls) => {
+      const out = await generateQuiz({ topic: 'Local model', count: 1 }, { env: { QZ_AI_PROVIDER: 'ollama' } });
+      assert.equal(out.ok, true);
+      assert.match(calls[0].url, /127\.0\.0\.1:11434\/v1\/chat\/completions$/);
+      assert.equal('authorization' in calls[0].headers, false);
+    }
+  );
+});
+
+test('a non-2xx provider reply never echoes the key back to the client', async () => {
+  clearQuizCache();
+  await withFetchStub(
+    () => jsonResponse({ error: { message: 'API key not valid. Please pass a valid API key (AIza-leaky-key).' } }, 400),
+    async () => {
+      const out = await generateQuiz(
+        { topic: 'Leak check', count: 1 },
+        { env: { GEMINI_API_KEY: 'AIza-leaky-key', QZ_AI_MAX_CALLS: '1' } }
+      );
+      assert.equal(out.ok, false);
+      assert.equal(JSON.stringify(out).includes('AIza-leaky-key'), false);
+    }
+  );
+});
+
 /* ---------------- rate limiting ---------------- */
 
 test('rate limiter allows up to the cap then blocks', () => {
@@ -603,7 +743,16 @@ test('rate limiter forgets old hits', async () => {
 
 /* ---------------- report ---------------- */
 
-await Promise.all(pending);
+for (const { name, fn } of queue) {
+  try {
+    clearQuizCache(); // isolate tests: the response cache is global by design
+    const result = fn();
+    if (result && typeof result.then === 'function') await result;
+    passed++;
+  } catch (error) {
+    failures.push({ name, error });
+  }
+}
 
 if (failures.length) {
   console.error('✖ ' + failures.length + ' AI core test(s) failed:\n');

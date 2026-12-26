@@ -501,7 +501,19 @@
             String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '');
           el.className = 'qz-ai-mode is-live';
         } else {
-          el.textContent = 'AI endpoint unavailable here — the free web importer below still works.';
+          // Tell the operator exactly what to fix instead of a generic "unavailable".
+          const reason = status && status.reason;
+          let message;
+          if (reason === 'no_endpoint') {
+            message = 'No AI endpoint on this deployment — the api/quiz-ai function is not live yet. The free web importer below still works.';
+          } else if (reason === 'not_configured') {
+            message = 'AI endpoint is live but no key reached it — add GEMINI_API_KEY (or another free key) in your host settings, then redeploy.';
+          } else if (reason === 'unreachable') {
+            message = 'Could not reach the AI endpoint — check your connection. The free web importer below still works.';
+          } else {
+            message = 'AI is unavailable here — the free web importer below still works.';
+          }
+          el.textContent = message;
           el.className = 'qz-ai-mode is-offline';
         }
       }

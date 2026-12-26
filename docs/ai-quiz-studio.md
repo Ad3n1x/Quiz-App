@@ -149,6 +149,23 @@ Add the key under **Project → Settings → Environment Variables**, redeploy, 
 
 No key configured? It reads *"AI endpoint unavailable here"* and the free Wikipedia / NASA / Open Trivia importer right below keeps working.
 
+### Troubleshooting a deployment ("I added the key and nothing happened")
+
+Open `https://YOUR-SITE/api/quiz-ai` in a browser. The JSON tells you exactly which layer is wrong:
+
+| What you see | What it means | Fix |
+| --- | --- | --- |
+| 404 / HTML | The function is not deployed | Merge the AI PR (or check `api/quiz-ai.mjs` exists at the repo root) and redeploy |
+| `"mode": "offline"` with `not_configured` | Function is live, but no key reached it | Add `GEMINI_API_KEY` **for the Production environment**, then **redeploy** — Vercel does not apply new env vars to an existing deployment |
+| `"mode": "live"` but generation fails with `provider_error` | The key works, the model name does not | Copy the `hint` from the error, then set `QZ_AI_MODELS` to a model your key can actually call |
+| `provider_rate_limited` | Your free daily/minute quota is used up | Wait, add another free provider, or lower `QZ_AI_RATE_LIMIT` |
+| `rate_limited` | QZ's own per-IP limit hit | That is QZ working as intended |
+| `"mode": "demo"` | `QZ_AI_MOCK=1` is set | Remove it to use the real key |
+
+Quiz Studio shows the same diagnosis under the generator, in plain words, instead of a generic failure.
+
+One more Vercel trap: a key added only to the **Preview** environment is not visible to production, and a key added after a deploy needs that deploy rebuilt.
+
 ### Demo mode
 
 Demo mode exists so the feature can be reviewed, and previewed, with **zero credentials**. It serves a small set of real, verifiable trivia (preferring questions that match the topic) and is labelled `DEMO` in the UI and in generated titles. It never calls a provider and never touches your quota.
@@ -260,10 +277,15 @@ If you ever switch to a paid key, a 10-question pack on a small model costs roug
 ## 8. Tests
 
 ```bash
-node scripts/test-ai-quiz-core.mjs   # 63 assertions, no network, no keys
+node scripts/test-ai-quiz-core.mjs    # 73 assertions, no network, no keys
+node scripts/test-ai-client.mjs      # 14 assertions, browser client in a vm
 ```
 
-Covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism. CI runs it on every push.
+The core suite covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism.
+
+It also exercises every provider **adapter** against a stubbed `fetch`, asserting the real request each one builds: Gemini's `generateContent` URL and `thinkingConfig` budget, OpenAI-compatible Bearer auth and `json_object` mode (including the retry for providers that reject `response_format`), Anthropic's `x-api-key`/`anthropic-version` headers, and keyless Ollama sending no `Authorization` header at all.
+
+The client suite covers capability-probe classification (missing endpoint vs missing key vs unreachable), the generate payload, and every friendly error path. CI runs both on every push.
 
 ---
 

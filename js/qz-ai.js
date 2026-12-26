@@ -82,18 +82,35 @@
       if (typeof global.fetch !== 'function') {
         return { configured: false, mode: 'offline', error: 'This browser cannot call the AI service.' };
       }
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 8000);
       try {
-        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = setTimeout(function () { if (controller) controller.abort(); }, 8000);
         var res = await fetch(endpoint(), { method: 'GET', signal: controller ? controller.signal : undefined });
-        clearTimeout(timer);
-        if (!res.ok) return { configured: false, mode: 'offline', httpStatus: res.status };
-        var data = await res.json();
-        if (!data) return { configured: false, mode: 'offline' };
+
+        var data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+
+        // Distinguish "no function deployed" from "function deployed, no key":
+        // they need completely different fixes from whoever is setting this up.
+        if (!res.ok) {
+          var code = data && data.error && data.error.code;
+          return {
+            configured: false,
+            mode: 'offline',
+            httpStatus: res.status,
+            reason: code || (res.status === 404 || res.status === 405 ? 'no_endpoint' : 'server_error'),
+            error: data && data.error
+          };
+        }
+        if (!data) return { configured: false, mode: 'offline', reason: 'bad_response' };
         data.fallbackCount = Array.isArray(data.models) ? Math.max(0, data.models.length - 1) : 0;
+        if (!data.configured) data.reason = data.reason || 'not_configured';
         return data;
       } catch (e) {
-        return { configured: false, mode: 'offline', error: 'unreachable' };
+        return { configured: false, mode: 'offline', reason: 'unreachable' };
+      } finally {
+        // Always release the probe timer, including on network failure.
+        clearTimeout(timer);
       }
     })();
     return statusCache;

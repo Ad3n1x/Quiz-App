@@ -56,9 +56,10 @@ jobs:
       - name: Check whitespace errors
         run: git diff --check
 
-      - name: Verify AI quiz core (no network, no keys)
+      - name: Verify AI quiz core and client (no network, no keys)
         run: |
           node scripts/test-ai-quiz-core.mjs
+          node scripts/test-ai-client.mjs
           node --check api/quiz-ai.mjs
 
       - name: Verify solo quiz entry points
