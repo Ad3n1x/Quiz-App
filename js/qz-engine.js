@@ -711,10 +711,14 @@
               (missedAnswers.length > 0
                 ? '<button type="button" class="qz-btn gold" id="qzRetryMissed">⚡ Retry ' + missedAnswers.length + ' Missed Question' + (missedAnswers.length === 1 ? '' : 's') + '</button>'
                 : '') +
+              (missedAnswers.length > 0 && global.QZAI
+                ? '<button type="button" class="qz-btn secondary" id="qzAiPlan">🧠 AI study plan for my mistakes</button>'
+                : '') +
               '<button type="button" class="qz-btn primary" id="qzPlayAgain">↻ Play Again</button>' +
               '<button type="button" class="qz-btn secondary" id="qzShareScore">Share Score ↗</button>' +
               '<a class="qz-btn secondary" href="' + esc(opts.backHref) + '">' + esc(opts.backLabel) + '</a>' +
             '</div>' +
+            '<div class="qz-ai-plan" id="qzAiPlanOut" hidden aria-live="polite"></div>' +
             '<p class="qz-share-notice" id="qzShareNotice" aria-live="polite"></p>' +
             '<div class="qz-review-section">' +
               '<div class="qz-review-head">' +
@@ -840,6 +844,46 @@
           renderReviewItems();
         });
       });
+
+      // One extra AI call, only if the learner asks: a study plan for the misses.
+      const aiPlanBtn = container.querySelector('#qzAiPlan');
+      if (aiPlanBtn && global.QZAI) {
+        aiPlanBtn.addEventListener('click', async function () {
+          const out = container.querySelector('#qzAiPlanOut');
+          const label = aiPlanBtn.textContent;
+          aiPlanBtn.disabled = true;
+          aiPlanBtn.textContent = 'Reading your answers…';
+          const misses = missedAnswers.slice(0, 5).map(function (a) {
+            return {
+              question: a.question,
+              correct: a.options[a.correctIndex] || '',
+              chosen: a.timedOut ? '' : (a.options[a.chosenIndex] || ''),
+              why: a.questionObj.why || ''
+            };
+          });
+          const result = await global.QZAI.review({
+            misses: misses,
+            score: summary.score,
+            total: summary.total
+          });
+          aiPlanBtn.disabled = false;
+          aiPlanBtn.textContent = result.ok ? '🔄 Refresh study plan' : label;
+          if (!result.ok) {
+            if (out) { out.hidden = false; out.textContent = result.error.message; }
+            return;
+          }
+          if (!out) return;
+          const focus = (result.focus || []).map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+          out.innerHTML =
+            '<div class="qz-ai-plan-head">' +
+              '<span>🧠 Study plan</span>' +
+              '<span class="qz-muted">' + (result.demo ? 'Demo' : esc('AI · ' + (result.providerLabel || result.provider || 'free model'))) + '</span>' +
+            '</div>' +
+            '<p>' + esc(result.summary) + '</p>' +
+            (focus ? '<ul>' + focus + '</ul>' : '');
+          out.hidden = false;
+        });
+      }
 
       const retryMissedBtn = container.querySelector('#qzRetryMissed');
       if (retryMissedBtn) {
