@@ -9,6 +9,7 @@
 import {
   generateQuiz,
   explainAnswer,
+  reviewMistakes,
   resolveProvider,
   isMockMode,
   describeAiSetup,
@@ -20,7 +21,13 @@ import {
 } from '../lib/ai-quiz-core.mjs';
 
 const MAX_BODY_BYTES = 32 * 1024;
-const limiter = createRateLimiter({ windowMs: 60 * 60 * 1000, max: Number(process.env.QZ_AI_RATE_LIMIT) || 25 });
+const limiter = createRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  max: Number(process.env.QZ_AI_RATE_LIMIT) || 25,
+  // Optional global cap per instance per UTC day: free tiers are small, and this
+  // stops a distributed (many-IP) abuse wave from draining them.
+  dailyMax: Number(process.env.QZ_AI_DAILY_CAP) || 0
+});
 
 function allowedOrigins() {
   return String(process.env.QZ_AI_ALLOWED_ORIGINS || '')
@@ -29,18 +36,48 @@ function allowedOrigins() {
     .filter(Boolean);
 }
 
+function sameHost(origin, host) {
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).host.toLowerCase() === String(host).split(',')[0].trim().toLowerCase();
+  } catch (e) {
+    return false;
+  }
+}
+
+/**
+ * Who may call this endpoint?
+ *  - same-origin (the QZ site itself) — always
+ *  - an origin listed in QZ_AI_ALLOWED_ORIGINS (e.g. the GitHub Pages build)
+ *  - anything, if the list contains "*"
+ * Anything else with a browser Origin header is refused, so other websites
+ * cannot quietly spend your free-tier quota.
+ */
+function originAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true; // non-browser caller: still rate limited
+  const list = allowedOrigins();
+  if (list.includes('*') || list.includes(origin)) return true;
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  return sameHost(origin, host);
+}
+
 function applyCors(req, res) {
   const origin = req.headers.origin;
   if (!origin) return;
-  const list = allowedOrigins();
-  // Same-origin requests need no CORS; only echo origins we explicitly trust.
-  if (list.includes(origin) || list.includes('*')) {
+  if (originAllowed(req)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'content-type');
-    res.setHeader('Access-Control-Max-Age', '86400');
+    res.setHeader('Access-Control-Max-Age', '600');
   }
+}
+
+function applySecurityHeaders(res) {
+  res.setHeader('x-content-type-options', 'nosniff');
+  res.setHeader('referrer-policy', 'no-referrer');
+  res.setHeader('x-frame-options', 'DENY');
 }
 
 function send(res, status, payload) {
@@ -79,10 +116,16 @@ export default async function handler(req, res) {
   // Optional hard lock: when QZ_AI_ALLOWED_ORIGINS is set, only those origins may
   // spend your quota. Left unset, browsers are still blocked cross-site by CORS,
   // and every caller is rate limited per IP.
-  const originList = allowedOrigins();
-  const origin = req.headers.origin;
-  if (originList.length && origin && !originList.includes('*') && !originList.includes(origin)) {
-    send(res, 403, { ok: false, error: { code: 'origin_not_allowed', message: 'This origin is not allowed to use the QZ AI endpoint.' } });
+  applySecurityHeaders(res);
+  if (!originAllowed(req)) {
+    send(res, 403, {
+      ok: false,
+      error: {
+        code: 'origin_not_allowed',
+        message: 'This origin is not allowed to use the QZ AI endpoint.',
+        hint: 'Add the origin to QZ_AI_ALLOWED_ORIGINS on the deployment if it is genuinely yours.'
+      }
+    });
     return;
   }
 
@@ -120,14 +163,23 @@ export default async function handler(req, res) {
   const rate = limiter.check(clientIp(req));
   if (!rate.allowed) {
     res.setHeader('retry-after', String(rate.retryAfterSec));
+    const daily = rate.reason === 'daily_cap';
     send(res, 429, {
       ok: false,
       error: {
-        code: 'rate_limited',
-        message: 'That is a lot of AI quizzes in one hour. Try again in ' + Math.ceil(rate.retryAfterSec / 60) + ' minute(s).',
+        code: daily ? 'daily_cap_reached' : 'rate_limited',
+        message: daily
+          ? 'QZ has hit its AI quota for today. Everything else still works — try again after midnight UTC.'
+          : 'That is a lot of AI quizzes in one hour. Try again in ' + Math.ceil(rate.retryAfterSec / 60) + ' minute(s).',
         retryAfterSec: rate.retryAfterSec
       }
     });
+    return;
+  }
+
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (contentType && !contentType.includes('application/json')) {
+    send(res, 415, { ok: false, error: { code: 'unsupported_media_type', message: 'Send JSON with content-type: application/json.' } });
     return;
   }
 
@@ -150,7 +202,14 @@ export default async function handler(req, res) {
 
   try {
     if (action === 'explain') {
-      const result = await explainAnswer(body, { env: process.env, provider });
+      // Deliberately NOT passing `provider`: that pins one provider and would
+      // disable cross-provider fallback. The core resolves the chain itself.
+      const result = await explainAnswer(body, { env: process.env });
+      send(res, result.ok ? 200 : result.status || 502, result);
+      return;
+    }
+    if (action === 'review') {
+      const result = await reviewMistakes(body, { env: process.env });
       send(res, result.ok ? 200 : result.status || 502, result);
       return;
     }
@@ -158,7 +217,7 @@ export default async function handler(req, res) {
       send(res, 400, { ok: false, error: { code: 'unknown_action', message: 'Unknown action: ' + action } });
       return;
     }
-    const result = await generateQuiz(body, { env: process.env, provider });
+    const result = await generateQuiz(body, { env: process.env });
     send(res, result.ok ? 200 : result.status || 502, result);
   } catch (error) {
     send(res, 500, {

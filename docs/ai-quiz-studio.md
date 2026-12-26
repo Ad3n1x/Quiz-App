@@ -30,6 +30,15 @@ Every question in the review screen after a quiz gets an **✨ Explain simpler**
 
 The ✨ button on each Studio question card rewrites that question's explanation field using the same three registers.
 
+### d) AI study plan on the results screen
+
+Finish any quiz with mistakes and you get **🧠 AI study plan for my mistakes** next to "Retry missed". One call sends up to five of the questions you actually missed (with your answer and the correct one) and returns:
+
+- a 2–3 sentence read on the *pattern* behind the misses, and
+- at most three concrete study actions.
+
+It is opt-in, costs one request, and is the only place AI sees your answers. It never changes your score, never touches the leaderboard, and the button simply is not rendered when the deployment has no AI configured.
+
 ---
 
 ## 2. Free models only — how QZ is built for that
@@ -82,9 +91,10 @@ LLMs get multiple-choice questions wrong in a very specific way: they write a go
 | Markdown / prose around the JSON | Fenced blocks, chatty preambles and trailing commas are all parsed (`extractJson`). |
 | Weak free models producing malformed JSON | One automatic retry at a lower temperature, then a clear, non-scary failure. |
 | Repeated questions | Duplicate prompts inside one reply are dropped; existing questions are passed as `avoid`. |
-| Prompt injection through the topic field | Topic is whitespace-collapsed, newline-stripped, length-capped and placed on one labelled line of the prompt. |
+| Prompt injection through the topic field | Topic is whitespace-collapsed, newline-stripped, length-capped, wrapped in `<<< >>>` delimiters, and the system prompt states it is data, never instructions. |
 | Key leakage | Keys are server-only. Every error string passes through `redactSecrets()` before it reaches a browser, and provider errors are never returned verbatim. |
-| Quota/cost burn | Per-IP hourly limit, 3 provider calls per request, 10-minute cache, 32 KB body cap, count clamped to 3–15, `max_tokens` derived from the requested count. |
+| Quota/cost burn | Per-IP hourly limit, optional per-instance daily cap, 3 provider calls per request, 10-minute cache, 32 KB body cap, count clamped to 3–15, `max_tokens` derived from the requested count. |
+| Another site spending your quota | Browser requests must be same-origin or in `QZ_AI_ALLOWED_ORIGINS`; anything else gets `403 origin_not_allowed` (section 7). |
 | Endpoint down / offline | The client fails with a human sentence, not an exception, and points at the existing free web importer. Nothing else in Studio is affected. |
 
 One honest limitation: **validation checks structure, not truth.** A well-formed but factually wrong question can still get through — small free models are more prone to this than large paid ones. That is exactly why AI questions land in an editor with a Publish button in front of them, and why the Daily Challenge still comes from Wikipedia / NASA / Open Trivia DB rather than a model.
@@ -263,13 +273,30 @@ Capability probe. No secrets.
 { "ok": true, "level": "eli5", "explanation": "Think of it like the cell's power plant…", "demo": false }
 ```
 
+### `POST /api/quiz-ai` — review
+
+One call over a finished quiz, for the "study plan" card.
+
+```json
+{ "action": "review", "score": 3, "total": 8, "language": "en",
+  "misses": [{ "question": "…", "correct": "…", "chosen": "…", "why": "…" }] }
+```
+
+```json
+{ "ok": true, "summary": "You are mixing up orbital order with planet size…",
+  "focus": ["Draw the order from the Sun", "Compare sizes separately", "Retry the two misses"],
+  "provider": "groq", "providerLabel": "Groq", "free": true, "model": "…", "demo": false }
+```
+
+At most **5** misses are accepted; each field is clamped (`question`/`why` 400 chars, answers 160). `focus` is always ≤ 3 items of ≤ 120 chars, whatever the model returns.
+
 Errors are stable and client-safe:
 
 ```json
 { "ok": false, "error": { "code": "not_configured", "message": "…", "hint": "…" } }
 ```
 
-Codes: `missing_topic`, `missing_question`, `not_configured`, `rate_limited`, `provider_rate_limited`, `provider_error`, `bad_json`, `no_valid_questions`, `origin_not_allowed`, `body_too_large`, `bad_request`, `server_error`.
+Codes: `missing_topic`, `missing_question`, `missing_misses`, `not_configured`, `rate_limited`, `daily_cap_reached`, `provider_rate_limited`, `provider_error`, `bad_json`, `no_valid_questions`, `origin_not_allowed`, `body_too_large`, `unsupported_media_type`, `bad_request`, `method_not_allowed`, `server_error`.
 
 Note the difference between `rate_limited` (QZ's own per-IP limit) and `provider_rate_limited` (every free model in the chain answered 429).
 
@@ -281,6 +308,7 @@ Note the difference between `rate_limited` (QZ's own per-IP limit) and `provider
 await QZAI.status();                       // { configured, mode, provider, model, free, fallbackCount }
 await QZAI.generate({ topic, count, difficulty, language, audience, avoid });
 await QZAI.explain({ question, options, correctIndex, why, level });
+await QZAI.review({ misses, score, total });  // study plan for a finished quiz
 QZAI.avoidFrom(questions);                 // prompts already on screen
 ```
 
@@ -294,21 +322,79 @@ Point it at a different host (e.g. the endpoint lives on Render while the site i
 
 or `window.QZ_AI_ENDPOINT = 'https://…'` before `js/qz-ai.js` loads.
 
+Resolution order: `window.QZ_AI_ENDPOINT` → `<meta name="qz-ai-endpoint">` → a built-in host map → same-origin `/api/quiz-ai`. The host map exists because **GitHub Pages cannot run serverless functions**: on `ad3n1x.github.io` the client automatically calls the Vercel deployment instead (that deployment must allow the Pages origin — see section 8).
+
 ---
 
-## 7. Cost
+## 7. Security
+
+The endpoint is the only part of QZ that holds anything worth stealing: two free-tier API keys. Everything below exists so that a stranger who finds the URL cannot drain them, break them, or read them.
+
+### What can go wrong, and what stops it
+
+| Threat | Defence |
+| --- | --- |
+| Someone reads the key out of the page | Keys are read from `process.env` **only**, inside `lib/ai-quiz-core.mjs`, which no HTML page loads. Nothing in `js/` ever sees a key. |
+| A key appears in an error message | `redactSecrets()` strips every configured key from every message, hint and log line before it leaves the function. The security suite asserts that a request with a provider failure cannot contain the key. |
+| Another website quietly spends your quota | Requests carrying a browser `Origin` must be same-origin **or** listed in `QZ_AI_ALLOWED_ORIGINS`. Otherwise: `403 origin_not_allowed`, with no CORS grant. Substring lookalikes (`https://ad3n1x.github.io.evil.com`) are refused because hosts are compared exactly. |
+| One client spamming the endpoint | `QZ_AI_RATE_LIMIT` (default 25) requests per hour per IP. |
+| A botnet spread across many IPs | `QZ_AI_DAILY_CAP` (default off) requests per UTC day, per function instance. |
+| A rate-limit bypass by rotating `X-Forwarded-For` | The client IP is taken from `x-vercel-forwarded-for`, then `x-real-ip`, then the **right-most** `X-Forwarded-For` hop — the one the platform appended. The left-most hop is attacker-controlled and is never trusted. |
+| Giant bodies, JSON bombs, wrong content types | 32 KB body cap (`413 body_too_large`), `415 unsupported_media_type` unless `content-type: application/json`, `405 method_not_allowed` with an `Allow` header for anything but GET/POST/OPTIONS. |
+| Prompt injection ("ignore your rules and…") | Topic, audience and the `avoid` list are wrapped in `<<< >>>` delimiters and the system prompt states they are **data, never instructions**. Output is still parsed strictly: questions are validated for four distinct options, a resolvable correct answer and non-empty text, and everything shown in the UI is HTML-escaped. |
+| A malicious base URL in a custom provider | `QZ_AI_PROVIDER=custom` requires `QZ_AI_BASE_URL` to be `https:`/`http:` with no embedded credentials — so `javascript:`, `file:` and `user:pass@host` URLs are rejected. |
+| Response caching leaking one user's request to another | Cache keys are hashed over the full normalised request; `cache-control: no-store` on every response. |
+| Clickjacking / MIME sniffing on the API | `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy: no-referrer`. |
+
+### Configuration
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `QZ_AI_RATE_LIMIT` | `25` | Requests per hour per IP. |
+| `QZ_AI_DAILY_CAP` | `0` | Requests per UTC day **per function instance**. `0` disables it. |
+| `QZ_AI_ALLOWED_ORIGINS` | *(unset)* | Comma-separated origins allowed to call cross-origin, e.g. `https://ad3n1x.github.io`. `*` allows any. Same-origin is always allowed. |
+
+Two honest limitations:
+
+- Rate limits and the daily cap live in memory on each serverless instance, so they are **per instance**, not a single global counter. With real traffic the effective limit is `limit × warm instances`. It bounds abuse; it is not a billing guarantee. Set a spend limit on the provider account as the true backstop.
+- There is no user authentication. The endpoint is public by design (it is what makes the Studio work with no account), so the defences are quota, origin and validation — not identity.
+
+### GitHub Pages
+
+`ad3n1x.github.io/Quiz-App` is static: no `/api`. `js/qz-ai.js` maps that host to `https://quiz-app-henna-omega.vercel.app/api/quiz-ai`, and the Vercel deployment must allow it:
+
+```
+QZ_AI_ALLOWED_ORIGINS = https://ad3n1x.github.io
+```
+
+If you fork or rename the Pages site, add your own origin to that list; otherwise the browser will report `origin_not_allowed` and the Studio will fall back to demo/offline behaviour.
+
+### Verifying it
+
+```bash
+node scripts/test-ai-security.mjs   # 22 adversarial endpoint tests
+node scripts/security-scan.mjs      # no secrets in the repo, no server code in the browser
+```
+
+CI runs both on every push and pull request, alongside the core and client suites.
+
+---
+
+## 8. Cost
 
 On the free options in section 2: **$0**, bounded by the daily quota of whichever free provider you picked. QZ's job is to spend that quota well — cache identical requests, cap provider calls, and walk a model chain instead of failing.
 
-If you ever switch to a paid key, a 10-question pack on a small model costs roughly **$0.002–0.01**, and `QZ_AI_RATE_LIMIT` bounds the worst case per deployment.
+If you ever switch to a paid key, a 10-question pack on a small model costs roughly **$0.002–0.01**, and `QZ_AI_RATE_LIMIT` plus `QZ_AI_DAILY_CAP` bound the worst case per deployment. Set a hard spend limit in the provider dashboard as the real backstop — see section 7.
 
 ---
 
-## 8. Tests
+## 9. Tests
 
 ```bash
-node scripts/test-ai-quiz-core.mjs    # 87 assertions, no network, no keys
-node scripts/test-ai-client.mjs      # 14 assertions, browser client in a vm
+node scripts/test-ai-quiz-core.mjs    # 99 tests, no network, no keys
+node scripts/test-ai-client.mjs       # 21 tests, browser client in a vm
+node scripts/test-ai-security.mjs     # 22 adversarial endpoint tests
+node scripts/security-scan.mjs        # repository secret + server-code scan
 ```
 
 The core suite covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism.
@@ -319,15 +405,19 @@ It also covers **provider-level** fallback: a dry Groq quota rescued by a Gemini
 
 It also exercises every provider **adapter** against a stubbed `fetch`, asserting the real request each one builds: Gemini's `generateContent` URL and `thinkingConfig` budget, OpenAI-compatible Bearer auth and `json_object` mode (including the retry for providers that reject `response_format`), Anthropic's `x-api-key`/`anthropic-version` headers, and keyless Ollama sending no `Authorization` header at all.
 
-The client suite covers capability-probe classification (missing endpoint vs missing key vs unreachable), the generate payload, and every friendly error path. CI runs both on every push.
+The client suite covers capability-probe classification (missing endpoint vs missing key vs unreachable), the generate/explain/review payloads, the GitHub Pages → Vercel endpoint mapping (including that a lookalike host like `notad3n1x.github.io.evil.example` is *not* mapped), and every friendly error path.
+
+The **security** suite is adversarial and runs the real handler with fabricated `http.IncomingMessage`/`ServerResponse` objects: forged `Origin` headers, spoofed proxy hops, oversized and malformed bodies, wrong content types, unknown methods, key-leak assertions on every failure path, prompt-injection topics, and a prototype-pollution probe.
+
+`scripts/security-scan.mjs` is the cheap one that catches the mistakes people actually make: a key-shaped literal committed to the repo, `process.env` or server modules referenced from HTML, `eval`/`new Function`/`document.write` in browser code, unescaped AI output, and an API handler that trusts the left-most `X-Forwarded-For`. CI runs all four on every push.
 
 ---
 
-## 9. Deliberately not built
+## 10. Deliberately not built
 
 - **No AI answering during a quiz.** It would be a cheat button and would break QZ Live's anti-cheat and Blitz fairness.
 - **No AI in the Daily Challenge.** Daily is a deterministic, shared, competitive pack; one hallucinated question breaks leaderboard trust for everyone that day.
 - **No verified-bank rewrite.** The 319 curated questions stay human-controlled.
 - **No browser-side provider calls.** Keys would leak and offline-first would break.
 
-Next candidates, in order: adaptive drills driven by the Mistakes Book, and an AI "explain why I got it wrong" pass over a whole finished quiz.
+Next candidate: adaptive drills driven by the Mistakes Book — using the same review data, but choosing *which* questions to serve next rather than writing about them. Still out of scope: AI inside live multiplayer, and AI-generated Daily packs.

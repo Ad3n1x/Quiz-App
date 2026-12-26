@@ -174,6 +174,86 @@ test('a custom endpoint override is honoured', async () => {
   assert.equal(QZAI.endpoint(), 'https://api.example.com/api/quiz-ai');
 });
 
+/* ---------------- GitHub Pages endpoint mapping ---------------- */
+
+test('a GitHub Pages host is pointed at the Vercel deployment', () => {
+  const QZAI = loadClient(async () => response(200, {}), {
+    location: { hostname: 'ad3n1x.github.io' }
+  });
+  assert.equal(QZAI.endpoint(), 'https://quiz-app-henna-omega.vercel.app/api/quiz-ai');
+});
+
+test('a normal host keeps the same-origin endpoint', () => {
+  const QZAI = loadClient(async () => response(200, {}), {
+    location: { hostname: 'quiz-app-henna-omega.vercel.app' }
+  });
+  assert.equal(QZAI.endpoint(), '/api/quiz-ai');
+});
+
+test('the host map does not hijack lookalike domains', () => {
+  const QZAI = loadClient(async () => response(200, {}), {
+    location: { hostname: 'notad3n1x.github.io.evil.example' }
+  });
+  assert.equal(QZAI.endpoint(), '/api/quiz-ai');
+});
+
+test('the meta tag beats the host map', () => {
+  const QZAI = loadClient(async () => response(200, {}), {
+    location: { hostname: 'ad3n1x.github.io' },
+    document: {
+      querySelector: () => ({ content: 'https://meta.example.com/api/quiz-ai' })
+    }
+  });
+  assert.equal(QZAI.endpoint(), 'https://meta.example.com/api/quiz-ai');
+});
+
+/* ---------------- study plan ---------------- */
+
+test('review posts the misses and the score', async () => {
+  let sent = null;
+  const QZAI = loadClient(async (url, init) => {
+    sent = JSON.parse(init.body);
+    return response(200, { ok: true, summary: 'Pattern found.', focus: ['Revise X'], provider: 'groq' });
+  });
+  const out = await QZAI.review({
+    misses: [{ question: 'Q1?', correct: 'A', chosen: 'B', why: 'because' }],
+    score: 2,
+    total: 5
+  });
+  assert.equal(sent.action, 'review');
+  assert.equal(sent.misses.length, 1);
+  assert.equal(sent.score, 2);
+  assert.equal(sent.total, 5);
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.focus, ['Revise X']);
+});
+
+test('review trims oversized misses before they leave the browser', async () => {
+  let sent = null;
+  const QZAI = loadClient(async (url, init) => {
+    sent = JSON.parse(init.body);
+    return response(200, { ok: true, summary: 's', focus: [] });
+  });
+  await QZAI.review({
+    misses: Array.from({ length: 30 }, (_, i) => ({
+      question: 'Q' + i + ' ' + 'x'.repeat(5000),
+      correct: 'y'.repeat(500),
+      chosen: 'z'.repeat(500),
+      why: 'w'.repeat(5000)
+    }))
+  });
+  assert.equal(sent.misses.length, 5, 'at most 5 misses are sent');
+  assert.ok(sent.misses.every((m) => m.question.length <= 400 && m.why.length <= 400 && m.correct.length <= 160));
+});
+
+test('review surfaces the daily-cap message', async () => {
+  const QZAI = loadClient(async () => response(429, { ok: false, error: { code: 'daily_cap_reached' } }));
+  const out = await QZAI.review({ misses: [{ question: 'Q?', correct: 'A', chosen: 'B' }] });
+  assert.equal(out.ok, false);
+  assert.equal(out.error.code, 'daily_cap_reached');
+  assert.match(out.error.message, /daily budget/i);
+});
+
 /* ---------------- run ---------------- */
 
 for (const { name, fn } of queue) {

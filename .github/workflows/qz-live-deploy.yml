@@ -61,6 +61,15 @@ jobs:
           node scripts/test-ai-quiz-core.mjs
           node scripts/test-ai-client.mjs
           node --check api/quiz-ai.mjs
+          node --check lib/ai-quiz-core.mjs
+
+      - name: Verify AI endpoint security (adversarial, no network)
+        run: |
+          node scripts/test-ai-security.mjs
+
+      - name: Scan for committed secrets and server code in the browser bundle
+        run: |
+          node scripts/security-scan.mjs
 
       - name: Verify solo quiz entry points
         run: |
