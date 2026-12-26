@@ -126,5 +126,13 @@ server.listen(PORT, HOST, () => {
   const provider = resolveProvider(process.env);
   console.log('QZ AI dev server → http://localhost:' + PORT + '/');
   console.log('  AI endpoint     : /api/quiz-ai');
-  console.log('  Generation mode : ' + (isMockMode(process.env) ? 'DEMO (no key needed)' : (provider ? provider.name + ' / ' + provider.model : 'unconfigured')));
+  if (isMockMode(process.env)) {
+    console.log('  Generation mode : DEMO (no key needed)');
+    console.log('  Tip             : add a free key — GEMINI_API_KEY (aistudio.google.com) or GROQ_API_KEY (console.groq.com)');
+  } else if (provider) {
+    console.log('  Generation mode : ' + provider.label + ' · ' + provider.model + (provider.free ? ' (free tier)' : ' (PAID)'));
+    console.log('  Model fallbacks : ' + (provider.models.length > 1 ? provider.models.slice(1).join(', ') : 'none'));
+  } else {
+    console.log('  Generation mode : unconfigured');
+  }
 });

@@ -11,6 +11,7 @@ import {
   explainAnswer,
   resolveProvider,
   isMockMode,
+  describeAiSetup,
   createRateLimiter,
   clientIp,
   redactSecrets,
@@ -89,12 +90,10 @@ export default async function handler(req, res) {
   const mock = isMockMode(process.env);
 
   if (req.method === 'GET') {
+    const setup = describeAiSetup(process.env);
     send(res, 200, {
       ok: true,
-      configured: Boolean(provider) || mock,
-      mode: mock ? 'demo' : provider ? 'live' : 'offline',
-      provider: provider ? provider.name : null,
-      model: provider ? provider.model : null,
+      ...setup,
       limits: { minCount: MIN_COUNT, maxCount: MAX_COUNT, perHourPerIp: Number(process.env.QZ_AI_RATE_LIMIT) || 25 }
     });
     return;

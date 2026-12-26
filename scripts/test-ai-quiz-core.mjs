@@ -17,7 +17,10 @@ import {
   generateQuiz,
   explainAnswer,
   resolveProvider,
-  isMockMode
+  isMockMode,
+  describeAiSetup,
+  clearQuizCache,
+  getQuizCacheSize
 } from '../lib/ai-quiz-core.mjs';
 
 let passed = 0;
@@ -228,7 +231,7 @@ test('buildQuizUserPrompt never lets a topic inject new instructions', () => {
 
 /* ---------------- provider resolution ---------------- */
 
-test('resolveProvider picks the first available key', () => {
+test('resolveProvider picks the first available free key', () => {
   const provider = resolveProvider({ OPENAI_API_KEY: 'sk-test', GEMINI_API_KEY: 'g-test' });
   assert.equal(provider.name, 'gemini');
 });
@@ -243,9 +246,77 @@ test('resolveProvider returns null with no key', () => {
   assert.equal(resolveProvider({}), null);
 });
 
-test('custom provider needs a base URL', () => {
+test('free-only mode ignores paid providers by default', () => {
+  assert.equal(resolveProvider({ OPENAI_API_KEY: 'sk' }), null);
+  assert.equal(resolveProvider({ ANTHROPIC_API_KEY: 'sk' }), null);
+  assert.equal(resolveProvider({ QZ_AI_FREE_ONLY: '0', OPENAI_API_KEY: 'sk' }).name, 'openai');
+});
+
+test('free providers win over paid ones when both are configured', () => {
+  const provider = resolveProvider({ OPENAI_API_KEY: 'sk', GROQ_API_KEY: 'g' });
+  assert.equal(provider.name, 'groq');
+  assert.equal(provider.free, true);
+});
+
+test('explicit QZ_AI_PROVIDER overrides free-only mode', () => {
+  const provider = resolveProvider({ QZ_AI_FREE_ONLY: '1', QZ_AI_PROVIDER: 'openai', OPENAI_API_KEY: 'sk' });
+  assert.equal(provider.name, 'openai');
+  assert.equal(provider.free, false);
+});
+
+test('each free provider ships a fallback chain of models', () => {
+  for (const env of [{ GEMINI_API_KEY: 'k' }, { GROQ_API_KEY: 'k' }, { OPENROUTER_API_KEY: 'k' }, { GITHUB_MODELS_TOKEN: 'k' }, { HF_TOKEN: 'k' }]) {
+    const provider = resolveProvider(env);
+    assert.equal(provider.free, true);
+    assert.equal(provider.models.length >= 2, true, provider.name + ' needs fallbacks');
+    assert.equal(new Set(provider.models).size, provider.models.length, 'chain must be unique');
+  }
+});
+
+test('QZ_AI_MODELS replaces the chain outright', () => {
+  const provider = resolveProvider({ GROQ_API_KEY: 'k', QZ_AI_MODELS: 'llama-3.1-8b-instant, llama-3.3-70b-versatile' });
+  assert.deepEqual(provider.models, ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile']);
+});
+
+test('OpenRouter only ever gets :free models', () => {
+  const provider = resolveProvider({ OPENROUTER_API_KEY: 'k' });
+  for (const model of provider.models) assert.equal(model.endsWith(':free'), true, model + ' is not a :free model');
+});
+
+test('Ollama is keyless but must be opted into', () => {
+  assert.equal(resolveProvider({}), null);
+  assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'ollama' }).name, 'ollama');
+  assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'ollama' }).keyless, true);
+  assert.equal(resolveProvider({ QZ_AI_ENABLE_OLLAMA: '1' }).name, 'ollama');
+});
+
+test('describeAiSetup reports the free tier without exposing a key', () => {
+  const info = describeAiSetup({ GEMINI_API_KEY: 'AIzaSECRETSECRETSECRETSECRET' });
+  assert.equal(info.mode, 'live');
+  assert.equal(info.provider, 'gemini');
+  assert.equal(info.free, true);
+  assert.equal(JSON.stringify(info).includes('AIzaSECRET'), false);
+});
+
+test('custom provider needs a base URL and a model name', () => {
   assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'custom', QZ_AI_API_KEY: 'k' }), null);
-  assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'custom', QZ_AI_API_KEY: 'k', QZ_AI_BASE_URL: 'http://x/v1' }).name, 'custom');
+  assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'custom', QZ_AI_API_KEY: 'k', QZ_AI_BASE_URL: 'http://x/v1' }), null);
+  const provider = resolveProvider({ QZ_AI_PROVIDER: 'custom', QZ_AI_API_KEY: 'k', QZ_AI_BASE_URL: 'http://x/v1', QZ_AI_MODEL: 'local-model' });
+  assert.equal(provider.name, 'custom');
+  assert.deepEqual(provider.models, ['local-model']);
+});
+
+test('a keyless local model server works as a custom provider', () => {
+  const provider = resolveProvider({ QZ_AI_PROVIDER: 'custom', QZ_AI_BASE_URL: 'http://localhost:1234/v1', QZ_AI_MODEL: 'qwen2.5-7b' });
+  assert.equal(provider.name, 'custom');
+  assert.equal(provider.key, '');
+});
+
+test('GITHUB_TOKEN alone does not hijack detection', () => {
+  // Most CI environments export GITHUB_TOKEN for unrelated reasons.
+  assert.equal(resolveProvider({ GITHUB_TOKEN: 'ghs_ci' }), null);
+  assert.equal(resolveProvider({ QZ_AI_PROVIDER: 'github', GITHUB_TOKEN: 'ghs_ci' }).name, 'github');
+  assert.equal(resolveProvider({ GITHUB_MODELS_TOKEN: 'ghs_models' }).name, 'github');
 });
 
 test('isMockMode is explicit only', () => {
@@ -312,7 +383,7 @@ test('generateQuiz validates a good model reply', async () => {
   };
   const out = await generateQuiz(
     { topic: 'Planets', count: 2 },
-    { env: { OPENAI_API_KEY: 'k' }, callModel: fake }
+    { env: { GROQ_API_KEY: 'k' }, callModel: fake }
   );
   assert.equal(out.ok, true);
   assert.equal(out.title, 'Planets');
@@ -328,21 +399,21 @@ test('generateQuiz retries once when the model returns garbage', async () => {
     if (call === 1) return 'lol here you go: {"questions": [';
     return JSON.stringify({ questions: [validQuestion()] });
   };
-  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { OPENAI_API_KEY: 'k' }, callModel: fake });
+  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { GROQ_API_KEY: 'k' }, callModel: fake });
   assert.equal(out.ok, true);
   assert.equal(call, 2);
 });
 
 test('generateQuiz gives up after two unusable replies', async () => {
   const fake = async () => '{"questions": [{"q": "x"}]}';
-  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { OPENAI_API_KEY: 'k' }, callModel: fake });
+  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { GROQ_API_KEY: 'k' }, callModel: fake });
   assert.equal(out.ok, false);
   assert.equal(out.error.code, 'no_valid_questions');
 });
 
 test('generateQuiz surfaces provider failures without leaking the key', async () => {
   const fake = async () => { throw new Error('Provider HTTP 401: invalid key sk-live-SECRET'); };
-  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { OPENAI_API_KEY: 'sk-live-SECRET' }, callModel: fake });
+  const out = await generateQuiz({ topic: 'Planets', count: 1 }, { env: { GROQ_API_KEY: 'sk-live-SECRET' }, callModel: fake });
   assert.equal(out.ok, false);
   assert.equal(out.error.code, 'provider_error');
   assert.equal(String(out.error.hint).includes('SECRET'), false);
@@ -359,7 +430,7 @@ test('explainAnswer unwraps a JSON explanation', async () => {
   const fake = async () => '```json\n{"explanation": "Think of it like a tiny engine."}\n```';
   const out = await explainAnswer(
     { question: 'What does the mitochondrion do?', options: ['Makes ATP', 'Stores DNA', 'Digests food', 'Moves the cell'], correctIndex: 0, level: 'eli5' },
-    { env: { OPENAI_API_KEY: 'k' }, callModel: fake }
+    { env: { GROQ_API_KEY: 'k' }, callModel: fake }
   );
   assert.equal(out.ok, true);
   assert.equal(out.explanation, 'Think of it like a tiny engine.');
@@ -370,10 +441,144 @@ test('explainAnswer salvages plain prose', async () => {
   const fake = async () => 'It is basically the cell’s power plant.';
   const out = await explainAnswer(
     { question: 'What does the mitochondrion do?', options: ['Makes ATP', 'B', 'C', 'D'] },
-    { env: { OPENAI_API_KEY: 'k' }, callModel: fake }
+    { env: { GROQ_API_KEY: 'k' }, callModel: fake }
   );
   assert.equal(out.ok, true);
   assert.match(out.explanation, /power plant/);
+});
+
+/* ---------------- free-model fallback chain ---------------- */
+
+function q(suffix) {
+  return validQuestion({ q: 'Question about free models number ' + suffix + '?' });
+}
+
+test('a rate-limited model falls through to the next one in the chain', async () => {
+  const tried = [];
+  const fake = async (provider) => {
+    tried.push(provider.model);
+    if (provider.model === 'llama-3.3-70b-versatile') {
+      const error = new Error('Provider HTTP 429: rate limit exceeded');
+      error.status = 429;
+      throw error;
+    }
+    return JSON.stringify({ questions: [q(1)] });
+  };
+  const out = await generateQuiz({ topic: 'Free models', count: 1 }, { env: { GROQ_API_KEY: 'k' }, callModel: fake });
+  assert.equal(out.ok, true);
+  assert.equal(out.model, 'openai/gpt-oss-120b');
+  assert.deepEqual(tried, ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b']);
+});
+
+test('a retired model falls through to the next one in the chain', async () => {
+  const fake = async (provider) => {
+    if (provider.model === 'gemini-flash-latest') {
+      const error = new Error('Provider HTTP 404: model not found');
+      error.status = 404;
+      throw error;
+    }
+    return JSON.stringify({ questions: [q(2)] });
+  };
+  const out = await generateQuiz({ topic: 'Gemini', count: 1 }, { env: { GEMINI_API_KEY: 'k' }, callModel: fake });
+  assert.equal(out.ok, true);
+  assert.equal(out.model, 'gemini-3-flash');
+});
+
+test('when every free model is rate limited the user gets a clear 429', async () => {
+  let calls = 0;
+  const fake = async () => {
+    calls++;
+    const error = new Error('Provider HTTP 429: rate limit');
+    error.status = 429;
+    throw error;
+  };
+  const out = await generateQuiz({ topic: 'Free models', count: 1 }, { env: { GROQ_API_KEY: 'k', QZ_AI_MAX_CALLS: '4' }, callModel: fake });
+  assert.equal(out.ok, false);
+  assert.equal(out.status, 429);
+  assert.equal(out.error.code, 'provider_rate_limited');
+  assert.equal(calls, 4, 'must walk the whole Groq chain, then stop');
+});
+
+test('an auth failure stops immediately instead of burning the chain', async () => {
+  let calls = 0;
+  const fake = async () => {
+    calls++;
+    const error = new Error('Provider HTTP 401: invalid key sk-live-SECRET');
+    error.status = 401;
+    throw error;
+  };
+  const out = await generateQuiz({ topic: 'Free models', count: 1 }, { env: { GROQ_API_KEY: 'sk-live-SECRET' }, callModel: fake });
+  assert.equal(out.ok, false);
+  assert.equal(out.error.code, 'provider_error');
+  assert.equal(calls, 1, '401 is a key problem, not a model problem');
+  assert.equal(JSON.stringify(out).includes('sk-live-SECRET'), false);
+});
+
+test('explain also walks the model chain', async () => {
+  const tried = [];
+  const fake = async (provider) => {
+    tried.push(provider.model);
+    if (tried.length === 1) {
+      const error = new Error('Provider HTTP 503: overloaded');
+      error.status = 503;
+      throw error;
+    }
+    return '{"explanation":"It works like a pump."}';
+  };
+  const out = await explainAnswer(
+    { question: 'How does the heart move blood?', options: ['Pump', 'Filter', 'Store', 'Cool'] },
+    { env: { OPENROUTER_API_KEY: 'k' }, callModel: fake }
+  );
+  assert.equal(out.ok, true);
+  assert.equal(tried.length, 2);
+  assert.equal(out.explanation, 'It works like a pump.');
+});
+
+test('provider calls are capped so a 20/day free tier is not burned in one click', async () => {
+  let calls = 0;
+  const fake = async () => {
+    calls++;
+    const error = new Error('Provider HTTP 503: overloaded');
+    error.status = 503;
+    throw error;
+  };
+  const out = await generateQuiz(
+    { topic: 'Quota guard', count: 1 },
+    { env: { GROQ_API_KEY: 'k', QZ_AI_MAX_CALLS: '2' }, callModel: fake }
+  );
+  assert.equal(out.ok, false);
+  assert.equal(calls, 2, 'QZ_AI_MAX_CALLS must bound provider calls');
+});
+
+test('an identical request is served from cache without spending quota', async () => {
+  clearQuizCache();
+  let calls = 0;
+  const fake = async () => {
+    calls++;
+    return JSON.stringify({ title: 'Cached', questions: [q(9)] });
+  };
+  const env = { GROQ_API_KEY: 'k' };
+  const first = await generateQuiz({ topic: 'Cache me', count: 1, difficulty: 'easy' }, { env, callModel: fake });
+  const second = await generateQuiz({ topic: 'Cache me', count: 1, difficulty: 'easy' }, { env, callModel: fake });
+  assert.equal(first.ok, true);
+  assert.equal(first.cached, undefined);
+  assert.equal(second.ok, true);
+  assert.equal(second.cached, true);
+  assert.equal(calls, 1, 'second identical request must not hit the provider');
+  assert.equal(getQuizCacheSize() >= 1, true);
+});
+
+test('different topics are not served from cache', async () => {
+  clearQuizCache();
+  let calls = 0;
+  const fake = async () => {
+    calls++;
+    return JSON.stringify({ questions: [q(calls)] });
+  };
+  const env = { GROQ_API_KEY: 'k' };
+  await generateQuiz({ topic: 'Topic A', count: 1 }, { env, callModel: fake });
+  await generateQuiz({ topic: 'Topic B', count: 1 }, { env, callModel: fake });
+  assert.equal(calls, 2);
 });
 
 /* ---------------- rate limiting ---------------- */

@@ -25,6 +25,9 @@
       rate_limited: 'You have hit the hourly AI limit. Try again later, or use the web importer below.',
       missing_topic: 'Type a topic first.',
       provider_error: 'The AI provider could not be reached. Check your connection and try again.',
+      provider_rate_limited: 'Every free model is busy right now. Free pools are shared — wait a minute and retry.',
+      model_unavailable: 'That free model is no longer available. Set QZ_AI_MODELS to current free models, or try again later.',
+      origin_not_allowed: 'This site is not allowed to use the QZ AI endpoint.',
       bad_json: 'The AI returned an unreadable answer. Trying again usually fixes it.',
       no_valid_questions: 'The AI reply did not produce any question QZ could verify. Try a more specific topic.',
       network: 'Could not reach the QZ AI service. Check your connection.',
@@ -86,7 +89,9 @@
         clearTimeout(timer);
         if (!res.ok) return { configured: false, mode: 'offline', httpStatus: res.status };
         var data = await res.json();
-        return data || { configured: false, mode: 'offline' };
+        if (!data) return { configured: false, mode: 'offline' };
+        data.fallbackCount = Array.isArray(data.models) ? Math.max(0, data.models.length - 1) : 0;
+        return data;
       } catch (e) {
         return { configured: false, mode: 'offline', error: 'unreachable' };
       }

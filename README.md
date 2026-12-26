@@ -47,7 +47,8 @@ Every question includes an explanatory `why` answer rationale, optional `hint`, 
 - **AI generator** inside Quiz Studio (`customquiz.html`): topic + count + difficulty + language → four-choice questions with explanations and hints, dropped straight into the editor for human review before publishing
 - **✨ Explain simpler** in Answer Review: re-explains any question at three levels (plain language → exam wording → deeper mechanism)
 - **Strict server-side validation** (`lib/ai-quiz-core.mjs`): the model must return the answer *text*, QZ computes the index itself; questions that fail the four-distinct-options check are dropped, not patched
-- **Zero dependencies, key-safe, crash-safe**: providers are auto-detected from env (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`), per-IP rate limited, and the whole app keeps working untouched when no key is present
+- **Built for free models only**: free-only mode by default (paid providers are ignored unless you opt in), a free-tier chain per provider (`GROQ_API_KEY`, `OPENROUTER_API_KEY` `:free` models, `GITHUB_MODELS_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY`, or keyless local `Ollama`), automatic model fallback on 429/404, a cap on provider calls per request and a 10-minute response cache so a small daily quota is not burned
+- **Zero dependencies, key-safe, crash-safe**: per-IP rate limited, keys never leave the server, and the whole app keeps working untouched when no key is present
 - **Demo mode** with real sample questions so the feature can be reviewed with no credentials at all
 - Full guide: [`docs/ai-quiz-studio.md`](./docs/ai-quiz-studio.md)
 
@@ -66,9 +67,10 @@ Then open `http://localhost:3000/` (and `http://localhost:3000/qz-live/` for QZ 
 To try the AI Quiz Studio locally (this also mounts the `/api/quiz-ai` serverless function):
 
 ```bash
-node scripts/ai-dev-server.mjs                    # demo mode, no API key needed
-GEMINI_API_KEY=your_key node scripts/ai-dev-server.mjs   # real generation
-node scripts/test-ai-quiz-core.mjs                # validator tests, no network
+node scripts/ai-dev-server.mjs                          # demo mode, no API key needed
+GROQ_API_KEY=your_free_key node scripts/ai-dev-server.mjs  # real generation (free tier)
+QZ_AI_PROVIDER=ollama node scripts/ai-dev-server.mjs     # local Ollama, unlimited & offline
+node scripts/test-ai-quiz-core.mjs                       # validator tests, no network
 ```
 
 To develop the `qz-live` React/Vite frontend or API backend:

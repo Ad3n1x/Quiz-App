@@ -1,6 +1,6 @@
 # AI Quiz Studio
 
-QZ can write quiz questions for you. This document covers what was added, how it stays safe, and how to switch it on.
+QZ can write quiz questions for you. This document covers what was added, how it stays safe, and how to run it on **free models only**.
 
 The short version: **the AI writes questions only in Quiz Studio.** The 319 verified questions, the Daily Challenge, QZ Live multiplayer and Blitz remain 100% AI-free and work with no API key, no network, and no account.
 
@@ -26,15 +26,50 @@ Every question in the review screen after a quiz gets an **✨ Explain simpler**
 2. **🎓 Exam wording** — exam-board phrasing with the key term named
 3. **🔬 Go deeper** — the mechanism plus a memorable detail
 
-The result is cached nowhere and stored nowhere: it is a just-in-time explanation, replacing nothing.
-
 ### c) Per-question explanation writer in Studio
 
 The ✨ button on each Studio question card rewrites that question's explanation field using the same three registers.
 
 ---
 
-## 2. How it stays trustworthy
+## 2. Free models only — how QZ is built for that
+
+Free tiers are small and shared. QZ assumes that from the start:
+
+| Free-tier reality | What QZ does about it |
+| --- | --- |
+| Free models get rate limited (HTTP 429) constantly | Walks a **chain of models** per provider and moves on automatically instead of failing |
+| Free model IDs get renamed or retired | A 404 or "model not found" also falls through to the next model in the chain — the feature keeps working without a redeploy |
+| Daily quotas are tiny (Gemini Flash free is now around **20 requests/day**) | Provider calls per request are **capped** (`QZ_AI_MAX_CALLS`, default 3); the walk never spends more than that |
+| Classes ask the same question repeatedly | Identical requests are served from a **10-minute response cache** — a cache hit costs zero quota |
+| Free models are slower | The UI shows a live elapsed-seconds counter, and the server has a hard time budget so a slow model cannot hang the request |
+| You might not have any paid account at all | **Free-only mode is the default**: paid providers are ignored unless you explicitly opt in |
+
+Paid providers (OpenAI, Anthropic) are still supported, but they are never auto-selected unless you set `QZ_AI_FREE_ONLY=0` or force one with `QZ_AI_PROVIDER`.
+
+### Which free option should you pick?
+
+| Option | Free? | Best for | Watch out for |
+| --- | --- | --- | --- |
+| **Groq** (`GROQ_API_KEY`) | Yes | **The default recommendation** — fast, strong JSON output, workable daily limits | Rate limits reset per minute/day; chain handles spikes |
+| **OpenRouter** (`OPENROUTER_API_KEY`) | Yes, `:free` models | Widest model choice, one key | Shared free capacity → more 429s; QZ walks 5 free models for you |
+| **GitHub Models** (`GITHUB_MODELS_TOKEN`) | Yes, with any GitHub account | No new signup if you already have GitHub | Rate limit depends on your Copilot plan; token needs `models:read` |
+| **Hugging Face** (`HF_TOKEN`) | Free monthly credits | Experimenting with open models | Credit-based, so budget-aware |
+| **Ollama** (local, no key) | Unlimited | Offline / privacy / zero cost forever | Only reachable from a local dev server, not a hosted deployment |
+| **Google Gemini** (`GEMINI_API_KEY`) | Yes, but **tiny** now | A personal site, low volume | ~20 requests/day on Flash for a free project; good for demos, not for a busy public site |
+
+Where to get a key (all free):
+
+- Groq → `console.groq.com/keys`
+- OpenRouter → `openrouter.ai/keys` (pick models ending in `:free`)
+- GitHub Models → `github.com/settings/tokens`
+- Hugging Face → `huggingface.co/settings/tokens`
+- Google AI Studio → `aistudio.google.com/apikey`
+- Ollama → `ollama.com` (run `ollama pull llama3.2` locally)
+
+---
+
+## 3. How it stays trustworthy
 
 LLMs get multiple-choice questions wrong in a very specific way: they write a good question and four good options, then point at the wrong one. QZ does not let a model choose an answer index at all.
 
@@ -44,59 +79,89 @@ LLMs get multiple-choice questions wrong in a very specific way: they write a go
 | Duplicate or missing options | Options are trimmed, emptied entries dropped, case-insensitive duplicates removed. Anything that is not exactly four distinct options is **rejected**, not patched. |
 | Hallucinated question in a verified bank | AI output only ever lands in a **draft the human edits and publishes**. The verified subject banks and Daily Challenge are never touched by AI. |
 | Markdown / prose around the JSON | Fenced blocks, chatty preambles and trailing commas are all parsed (`extractJson`). |
+| Weak free models producing malformed JSON | One automatic retry at a lower temperature, then a clear, non-scary failure. |
 | Repeated questions | Duplicate prompts inside one reply are dropped; existing questions are passed as `avoid`. |
 | Prompt injection through the topic field | Topic is whitespace-collapsed, newline-stripped, length-capped and placed on one labelled line of the prompt. |
 | Key leakage | Keys are server-only. Every error string passes through `redactSecrets()` before it reaches a browser, and provider errors are never returned verbatim. |
-| Runaway cost / abuse | Per-IP hourly limit (default 25), 32 KB body cap, question count clamped to 3–15, `max_tokens` derived from the requested count. |
+| Quota/cost burn | Per-IP hourly limit, 3 provider calls per request, 10-minute cache, 32 KB body cap, count clamped to 3–15, `max_tokens` derived from the requested count. |
 | Endpoint down / offline | The client fails with a human sentence, not an exception, and points at the existing free web importer. Nothing else in Studio is affected. |
 
-One honest limitation: **validation checks structure, not truth.** A well-formed but factually wrong question can still get through. That is why AI questions land in an editor with a Publish button in front of them, and why the Daily Challenge still comes from Wikipedia / NASA / Open Trivia DB rather than a model.
+One honest limitation: **validation checks structure, not truth.** A well-formed but factually wrong question can still get through — small free models are more prone to this than large paid ones. That is exactly why AI questions land in an editor with a Publish button in front of them, and why the Daily Challenge still comes from Wikipedia / NASA / Open Trivia DB rather than a model.
 
 ---
 
-## 3. Switching it on
+## 4. Switching it on (free)
 
 The endpoint is `api/quiz-ai.mjs` (a Vercel Node function) backed by `lib/ai-quiz-core.mjs`. No dependencies, no build step.
 
-Set **one** of these in your host's environment variables and redeploy:
+Set **one** free key in your host's environment variables and redeploy:
 
 | Provider | Variable | Default model | Notes |
 | --- | --- | --- | --- |
-| Google Gemini | `GEMINI_API_KEY` | `gemini-2.5-flash` | Free tier available; this is what QZ defaults to |
-| OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini` | Cheapest sensible option |
-| Anthropic | `ANTHROPIC_API_KEY` | `claude-3-5-haiku-latest` | |
-| Groq | `GROQ_API_KEY` | `llama-3.3-70b-versatile` | Very fast |
-| OpenRouter | `OPENROUTER_API_KEY` | `google/gemini-2.0-flash-001` | One key, any model |
-| Anything OpenAI-compatible | `QZ_AI_API_KEY` + `QZ_AI_BASE_URL` | `QZ_AI_MODEL` (required) | Self-hosted models welcome |
+| Groq | `GROQ_API_KEY` | `llama-3.3-70b-versatile` | Recommended free default |
+| OpenRouter | `OPENROUTER_API_KEY` | `meta-llama/llama-3.3-70b-instruct:free` | Only `:free` models are ever used |
+| GitHub Models | `GITHUB_MODELS_TOKEN` (or `GITHUB_TOKEN`) | `openai/gpt-4o-mini` | Free with a GitHub account |
+| Hugging Face | `HF_TOKEN` | `meta-llama/Llama-3.1-8B-Instruct` | Free monthly credits |
+| Google Gemini | `GEMINI_API_KEY` | `gemini-flash-latest` | Free tier is now ~20 requests/day |
+| Ollama (local) | none — `QZ_AI_ENABLE_OLLAMA=1` | `llama3.2` | Keyless, offline, unlimited |
+| OpenAI / Anthropic | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | — | **Paid**; ignored unless `QZ_AI_FREE_ONLY=0` or forced |
+| Anything OpenAI-compatible | `QZ_AI_API_KEY` + `QZ_AI_BASE_URL` | `QZ_AI_MODEL` | Explicit opt-in; works with Cloudflare Workers AI, vLLM, LM Studio, etc. |
 
-Optional extras:
+Optional tuning:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `QZ_AI_PROVIDER` | auto-detect | Force `gemini` / `openai` / `anthropic` / `groq` / `openrouter` / `custom` |
-| `QZ_AI_MODEL` | provider default | Override the model name |
+| `QZ_AI_PROVIDER` | auto-detect | Force `groq` / `openrouter` / `github` / `huggingface` / `gemini` / `ollama` / `openai` / `anthropic` / `custom` |
+| `QZ_AI_MODEL` | provider default | Override the first model in the chain |
+| `QZ_AI_MODELS` | built-in chain | Full comma-separated chain, e.g. `llama-3.3-70b-versatile,openai/gpt-oss-120b` |
+| `QZ_AI_FREE_ONLY` | `1` | `0` lets paid providers be auto-selected |
+| `QZ_AI_MAX_CALLS` | `3` | Max provider calls per request (quota guard) |
+| `QZ_AI_CACHE_MS` | `600000` | Response cache TTL; `0` disables |
+| `QZ_AI_BUDGET_MS` | `45000` | Wall-clock budget per request |
 | `QZ_AI_RATE_LIMIT` | `25` | Requests per IP per hour |
-| `QZ_AI_ALLOWED_ORIGINS` | none | Comma-separated origins allowed to call the endpoint cross-site (`*` allows all) |
+| `QZ_AI_ALLOWED_ORIGINS` | none | Comma-separated allowed origins; when set, other origins get 403 |
+| `QZ_AI_ENABLE_OLLAMA` | off | `1` enables keyless local Ollama |
 | `QZ_AI_MOCK` | off | `1` forces demo mode (no provider calls) |
 
-Provider detection order is Gemini → OpenAI → Anthropic → Groq → OpenRouter → custom.
+Detection order is Groq → OpenRouter → GitHub → Hugging Face → Gemini → Ollama (opt-in only) → OpenAI → Anthropic → custom.
+
+### If your free quota is very small (Gemini Flash, ~20/day)
+
+Tighten the knobs so one visitor cannot drain a whole day:
+
+```bash
+GEMINI_API_KEY=...
+QZ_AI_RATE_LIMIT=3      # 3 generations per IP per hour
+QZ_AI_MAX_CALLS=1       # never retry/fall back — 1 API call per request
+```
+
+The 10-minute cache still makes repeat requests free, and the UI reports rate limits honestly ("Every free model is busy right now…").
 
 ### Deploying on Vercel
 
-The repository root is already a Vercel static project, so `api/quiz-ai.mjs` is picked up automatically as `/api/quiz-ai`. Add the key under **Project → Settings → Environment Variables**, redeploy, then open **Quiz Studio** — the status line under the generator reads `✓ Live AI · gemini · gemini-2.5-flash`.
+The repository root is already a Vercel static project, so `api/quiz-ai.mjs` is picked up automatically as `/api/quiz-ai`. `vercel.json` in the repo already sets `maxDuration: 60` for it, because slow free models need more than the default 10 seconds.
 
-No key configured? The status line reads *"AI endpoint unavailable here"* and the free Wikipedia/NASA/Open Trivia importer right below keeps working.
+Add the key under **Project → Settings → Environment Variables**, redeploy, then open **Quiz Studio**. The status line under the generator reads:
+
+```
+✓ Free AI · Groq · llama-3.3-70b-versatile (+3 fallbacks)
+```
+
+No key configured? It reads *"AI endpoint unavailable here"* and the free Wikipedia / NASA / Open Trivia importer right below keeps working.
 
 ### Demo mode
 
-Demo mode exists so the feature can be reviewed, and previewed, with **zero credentials**. It serves a small set of real, verifiable trivia (preferring questions that match the topic) and is labelled `DEMO` in the UI and in generated titles. It never calls a provider.
+Demo mode exists so the feature can be reviewed, and previewed, with **zero credentials**. It serves a small set of real, verifiable trivia (preferring questions that match the topic) and is labelled `DEMO` in the UI and in generated titles. It never calls a provider and never touches your quota.
 
 ```bash
 # no key needed — starts in demo mode automatically
 node scripts/ai-dev-server.mjs
 
-# real generation
-GEMINI_API_KEY=... node scripts/ai-dev-server.mjs
+# free generation
+GROQ_API_KEY=... node scripts/ai-dev-server.mjs
+
+# local, unlimited, offline
+QZ_AI_PROVIDER=ollama node scripts/ai-dev-server.mjs
 
 # fail loudly instead of falling back to demo
 node scripts/ai-dev-server.mjs --no-mock
@@ -106,15 +171,19 @@ The dev server serves the static site **and** mounts `api/quiz-ai.mjs` at `/api/
 
 ---
 
-## 4. API
+## 5. API
 
 ### `GET /api/quiz-ai`
 
 Capability probe. No secrets.
 
 ```json
-{ "ok": true, "configured": true, "mode": "live", "provider": "gemini",
-  "model": "gemini-2.5-flash", "limits": { "minCount": 3, "maxCount": 15, "perHourPerIp": 25 } }
+{ "ok": true, "configured": true, "mode": "live",
+  "provider": "groq", "providerLabel": "Groq",
+  "model": "llama-3.3-70b-versatile",
+  "models": ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant", "gemma2-9b-it"],
+  "free": true, "freeOnly": true, "freeNote": "Free tier with generous daily limits and very low latency.",
+  "limits": { "minCount": 3, "maxCount": 15, "perHourPerIp": 25 } }
 ```
 
 `mode` is `live`, `demo` or `offline`.
@@ -130,10 +199,11 @@ Capability probe. No secrets.
 { "ok": true, "title": "Cell Biology Essentials",
   "questions": [{ "q": "...", "a": ["...", "...", "...", "..."], "correct": 2, "why": "...", "hint": "..." }],
   "dropped": [{ "reason": "answer-not-among-options", "prompt": "..." }],
-  "provider": "gemini", "model": "gemini-2.5-flash", "demo": false }
+  "provider": "groq", "providerLabel": "Groq", "free": true,
+  "model": "openai/gpt-oss-120b", "demo": false }
 ```
 
-`dropped` is deliberately returned: it is how you can tell the model struggled instead of silently shipping fewer questions.
+`dropped` is deliberately returned: it is how you can tell the model struggled instead of silently shipping fewer questions. A repeat of the same request inside the cache window also returns `"cached": true`.
 
 ### `POST /api/quiz-ai` — explain
 
@@ -152,14 +222,16 @@ Errors are stable and client-safe:
 { "ok": false, "error": { "code": "not_configured", "message": "…", "hint": "…" } }
 ```
 
-Codes: `missing_topic`, `missing_question`, `not_configured`, `rate_limited`, `provider_error`, `bad_json`, `no_valid_questions`, `body_too_large`, `bad_request`, `server_error`.
+Codes: `missing_topic`, `missing_question`, `not_configured`, `rate_limited`, `provider_rate_limited`, `provider_error`, `bad_json`, `no_valid_questions`, `origin_not_allowed`, `body_too_large`, `bad_request`, `server_error`.
+
+Note the difference between `rate_limited` (QZ's own per-IP limit) and `provider_rate_limited` (every free model in the chain answered 429).
 
 ---
 
-## 5. Client API (`js/qz-ai.js`)
+## 6. Client API (`js/qz-ai.js`)
 
 ```js
-await QZAI.status();                       // { configured, mode, provider, model }
+await QZAI.status();                       // { configured, mode, provider, model, free, fallbackCount }
 await QZAI.generate({ topic, count, difficulty, language, audience, avoid });
 await QZAI.explain({ question, options, correctIndex, why, level });
 QZAI.avoidFrom(questions);                 // prompts already on screen
@@ -177,25 +249,25 @@ or `window.QZ_AI_ENDPOINT = 'https://…'` before `js/qz-ai.js` loads.
 
 ---
 
-## 6. Cost
+## 7. Cost
 
-Roughly, per generated question: **less than half a US cent** on a small model (Gemini Flash / GPT-4o-mini class), for a typical 4-option question with explanation and hint. A 10-question pack is in the region of **$0.002–0.01**. Explanations are far cheaper — a few hundred output tokens.
+On the free options in section 2: **$0**, bounded by the daily quota of whichever free provider you picked. QZ's job is to spend that quota well — cache identical requests, cap provider calls, and walk a model chain instead of failing.
 
-Combined with the 25/hour/IP limit, a single deployment cannot run away with your bill: worst case is bounded by that limit, not by traffic.
+If you ever switch to a paid key, a 10-question pack on a small model costs roughly **$0.002–0.01**, and `QZ_AI_RATE_LIMIT` bounds the worst case per deployment.
 
 ---
 
-## 7. Tests
+## 8. Tests
 
 ```bash
-node scripts/test-ai-quiz-core.mjs   # 47 assertions, no network, no keys
+node scripts/test-ai-quiz-core.mjs   # 63 assertions, no network, no keys
 ```
 
-Covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, provider resolution, one-retry-then-fail behaviour, key redaction in error paths, rate limiting and demo-mode determinism. CI runs it on every push.
+Covers JSON repair (fences, prose, trailing commas), answer-text-to-index resolution, rejecting 3-option and duplicate-option questions, prompt-injection flattening, free-only provider resolution, per-provider free model chains, model fallback on 429/404/503, auth failures aborting immediately, the call cap, the response cache, rate limiting, key redaction, and demo-mode determinism. CI runs it on every push.
 
 ---
 
-## 8. Deliberately not built
+## 9. Deliberately not built
 
 - **No AI answering during a quiz.** It would be a cheat button and would break QZ Live's anti-cheat and Blitz fairness.
 - **No AI in the Daily Challenge.** Daily is a deterministic, shared, competitive pack; one hallucinated question breaks leaderboard trust for everyone that day.

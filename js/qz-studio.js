@@ -492,10 +492,13 @@
         const status = await QZAI.status();
         if (!mainEl.contains(el)) return; // re-rendered meanwhile
         if (status && status.mode === 'demo') {
-          el.textContent = '🎬 Demo mode · sample questions until a server API key is added.';
+          el.textContent = '🎬 Demo mode · sample questions until a free AI key is added.';
           el.className = 'qz-ai-mode is-demo';
         } else if (status && status.configured) {
-          el.textContent = '✓ Live AI · ' + String(status.provider || 'provider') + ' · ' + String(status.model || '');
+          const free = status.free !== false ? 'Free' : 'Paid';
+          const fallbacks = Number(status.fallbackCount) || 0;
+          el.textContent = '✓ ' + free + ' AI · ' + String(status.providerLabel || status.provider || 'provider') + ' · ' +
+            String(status.model || '') + (fallbacks > 0 ? ' (+' + fallbacks + ' fallback' + (fallbacks === 1 ? '' : 's') + ')' : '');
           el.className = 'qz-ai-mode is-live';
         } else {
           el.textContent = 'AI endpoint unavailable here — the free web importer below still works.';
@@ -578,7 +581,7 @@
 
         const droppedCount = (result.dropped || []).length;
         const notes = [];
-        if (result.demo) notes.push('demo questions — add a provider key for real generation');
+        if (result.demo) notes.push('demo questions — add a free provider key for real generation');
         if (droppedCount) notes.push(droppedCount + ' AI question(s) failed QZ checks and were dropped');
         setAiStatus('✅ Added ' + incoming.length + ' AI question' + (incoming.length === 1 ? '' : 's') + (notes.length ? ' (' + notes.join('; ') + ')' : '') + '. Edit anything below.', 'success');
         QZ.toast('✨ Added ' + incoming.length + ' AI-generated question' + (incoming.length === 1 ? '' : 's') + '!', 'success');
