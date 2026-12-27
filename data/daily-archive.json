@@ -1,7 +1,949 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T05:39:13.063Z",
+  "updatedAt": "2026-12-27T05:29:53.077Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2026-12-27",
+      "generatedAt": "2026-12-27T05:29:53.075Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "REST Countries (24+ nations)",
+        "Wikipedia Live",
+        "Open Library",
+        "Wikipedia On This Day"
+      ],
+      "mixed": {
+        "date": "2026-12-27",
+        "topic": "mixed",
+        "generatedAt": "2026-12-27T05:29:40.664Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "REST Countries (24+ nations)",
+          "Wikipedia Live",
+          "Open Library",
+          "Wikipedia On This Day"
+        ],
+        "questions": [
+          {
+            "id": "bk-a-jt2fs5",
+            "q": "Who wrote the book \"World's Great Masterpieces\" (2023)?",
+            "a": [
+              "Frank R. Stockton",
+              "James Gleick",
+              "Peck, Harry Thurston",
+              "Siddhartha Mukherjee"
+            ],
+            "correct": 0,
+            "why": "\"World's Great Masterpieces\" was written by Frank R. Stockton (published 2023).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "World's Great Masterpieces",
+              "url": "https://openlibrary.org/works/OL37680010W"
+            }
+          },
+          {
+            "id": "wiki-otd-ent-1227-1tkyhel",
+            "q": "On this day in 1985, which historical topic is linked to: \"Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.\"?",
+            "a": [
+              "Palestinians",
+              "Japanese aircraft carrier Hōshō",
+              "2002 Grozny truck bombing",
+              "Radio City Music Hall"
+            ],
+            "correct": 0,
+            "why": "Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.",
+            "hint": "Focus on the main person, place, or event described.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Palestinians",
+              "url": "https://en.wikipedia.org/wiki/Palestinians"
+            }
+          },
+          {
+            "id": "wiki-otd-1227-1932-kx7ujs",
+            "q": "On December 27, in which year did this happen: \"Radio City Music Hall, \"Showplace of the Nation\", opens in New York City.\"?",
+            "a": [
+              "1922",
+              "1983",
+              "1949",
+              "1932"
+            ],
+            "correct": 3,
+            "why": "Radio City Music Hall, \"Showplace of the Nation\", opens in New York City. (1932).",
+            "hint": "This real historical event happened on December 27.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Radio City Music Hall",
+              "url": "https://en.wikipedia.org/wiki/Radio_City_Music_Hall"
+            }
+          },
+          {
+            "id": "wiki-br-1227-1cv1h26",
+            "q": "Born on December 27 — in what year was Mandie Fletcher born? (Mandie Fletcher, English director, producer, and production manager)",
+            "a": [
+              "1954",
+              "1909",
+              "1933",
+              "1964"
+            ],
+            "correct": 0,
+            "why": "Mandie Fletcher was born in 1954. Mandie Fletcher, English director, producer, and production manager",
+            "hint": "Featured on Wikipedia Born On This Day (December 27).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Mandie Fletcher",
+              "url": "https://en.wikipedia.org/wiki/Mandie_Fletcher"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-1tmefv5",
+            "q": "Complete this live Wikipedia fact: \"_____ (born 1901, date of death unknown) was a Greek sailor.\"",
+            "a": [
+              "Srednyaya Kuba",
+              "Nawalparasi (Bardaghat Susta East) 1",
+              "Christoforos Karolou",
+              "Pașcani, Criuleni"
+            ],
+            "correct": 2,
+            "why": "Christoforos Karolou (born 1901, date of death unknown) was a Greek sailor. He competed in the Star event at the 1948 Summer Olympics.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Christoforos Karolou",
+              "url": "https://en.wikipedia.org/wiki/Christoforos_Karolou"
+            }
+          },
+          {
+            "id": "wiki-otd-1227-1922-u694dl",
+            "q": "On December 27, in which year did this happen: \"Japanese aircraft carrier Hōshō becomes the first purpose-built aircraft carrier to be commissioned in the world.\"?",
+            "a": [
+              "1989",
+              "1985",
+              "1922",
+              "1983"
+            ],
+            "correct": 2,
+            "why": "Japanese aircraft carrier Hōshō becomes the first purpose-built aircraft carrier to be commissioned in the world. (1922).",
+            "hint": "This real historical event happened on December 27.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Japanese aircraft carrier Hōshō",
+              "url": "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_H%C5%8Dsh%C5%8D"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-14sg6cm",
+            "q": "Complete this live Wikipedia fact: \"_____ (Russian: Средняя Куба) is a rural locality (a village) in Chernushinsky District, Perm Krai, Russia.\"",
+            "a": [
+              "Srednyaya Kuba",
+              "Nawalparasi (Bardaghat Susta East) 1",
+              "Pașcani, Criuleni",
+              "Christoforos Karolou"
+            ],
+            "correct": 0,
+            "why": "Srednyaya Kuba (Russian: Средняя Куба) is a rural locality (a village) in Chernushinsky District, Perm Krai, Russia. The population was 11 as of 2010. There is 1 street.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Srednyaya Kuba",
+              "url": "https://en.wikipedia.org/wiki/Srednyaya_Kuba"
+            }
+          },
+          {
+            "id": "wiki-br-1227-6cw17t",
+            "q": "Born on December 27 — in what year was Ghislain Konan born? (Ghislain Konan, Ivorian footballer)",
+            "a": [
+              "1991",
+              "1980",
+              "1995",
+              "1961"
+            ],
+            "correct": 2,
+            "why": "Ghislain Konan was born in 1995. Ghislain Konan, Ivorian footballer",
+            "hint": "Featured on Wikipedia Born On This Day (December 27).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Ghislain Konan",
+              "url": "https://en.wikipedia.org/wiki/Ghislain_Konan"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-j6svap",
+            "q": "Complete this live Wikipedia fact: \"_____ is one of two parliamentary constituencies of Parasi District in Nepal.\"",
+            "a": [
+              "Pașcani, Criuleni",
+              "Srednyaya Kuba",
+              "Christoforos Karolou",
+              "Nawalparasi (Bardaghat Susta East) 1"
+            ],
+            "correct": 3,
+            "why": "Nawalparasi (Bardaghat Susta East) 1 is one of two parliamentary constituencies of Parasi District in Nepal. This constituency came into existence on the Constituency Delimitation Commission (CDC) report submitted on 31 August 2017.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Nawalparasi (Bardaghat Susta East) 1",
+              "url": "https://en.wikipedia.org/wiki/Nawalparasi_(Bardaghat_Susta_East)_1"
+            }
+          },
+          {
+            "id": "ctry-cap-zo0mt3",
+            "q": "What is the capital city of Brazil 🇧🇷?",
+            "a": [
+              "Seoul",
+              "Brasília",
+              "Rabat",
+              "Ottawa"
+            ],
+            "correct": 1,
+            "why": "Brasília is the capital of Brazil (South America).",
+            "hint": "Region: Americas",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "Brazil",
+              "url": "https://en.wikipedia.org/wiki/Brazil"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2026-12-27",
+          "topic": "science",
+          "generatedAt": "2026-12-27T05:29:46.868Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-1vcvnbi",
+              "q": "Which of these books was written by Stephen Hawking?",
+              "a": [
+                "Half of a Yellow Sun",
+                "The Hobbit",
+                "The Origin of Species",
+                "A Brief History of Time"
+              ],
+              "correct": 3,
+              "why": "Stephen Hawking authored \"A Brief History of Time\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=Stephen%20Hawking"
+              }
+            },
+            {
+              "id": "bk-a-a5b377",
+              "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
+              "a": [
+                "Yuval Noah Harari",
+                "George Orwell",
+                "Jane Austen",
+                "Chimamanda Ngozi Adichie"
+              ],
+              "correct": 0,
+              "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
+              }
+            },
+            {
+              "id": "bk-a-oau4fw",
+              "q": "Who wrote the book \"The Alchemist\" (1988)?",
+              "a": [
+                "Chimamanda Ngozi Adichie",
+                "Charles Darwin",
+                "Paulo Coelho",
+                "Stephen Hawking"
+              ],
+              "correct": 2,
+              "why": "\"The Alchemist\" was written by Paulo Coelho (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Alchemist",
+                "url": "https://openlibrary.org/search?q=The%20Alchemist"
+              }
+            },
+            {
+              "id": "ctry-rev-1iclpno",
+              "q": "Which country has Accra as its capital in Western Africa?",
+              "a": [
+                "Australia",
+                "Ghana",
+                "Ethiopia",
+                "Kenya"
+              ],
+              "correct": 1,
+              "why": "Accra is the capital city of Ghana 🇬🇭.",
+              "hint": "Flag: 🇬🇭",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ghana",
+                "url": "https://en.wikipedia.org/wiki/Accra"
+              }
+            },
+            {
+              "id": "ctry-rev-jb9dju",
+              "q": "Which country has Bern as its capital in Western Europe?",
+              "a": [
+                "Turkey",
+                "Switzerland",
+                "Germany",
+                "Ethiopia"
+              ],
+              "correct": 1,
+              "why": "Bern is the capital city of Switzerland 🇨🇭.",
+              "hint": "Flag: 🇨🇭",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Switzerland",
+                "url": "https://en.wikipedia.org/wiki/Bern"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2026-12-27",
+          "topic": "history",
+          "generatedAt": "2026-12-27T05:29:53.073Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia On This Day",
+            "Wikipedia Live"
+          ],
+          "questions": [
+            {
+              "id": "wiki-disc-history-1db0la3",
+              "q": "Which topic matches this real Wikipedia summary: \"Dmitri Victorovich Anosov (Russian: Дмитрий Викторович Аносов; November 30, 1936 – August 7, 2014) was a Russian mathematician active during the Soviet Union.\"?",
+              "a": [
+                "Roberto Campos (baseball)",
+                "Dmitri Anosov",
+                "EduGAIN",
+                "Anthophila abhasica"
+              ],
+              "correct": 1,
+              "why": "Dmitri Victorovich Anosov (Russian: Дмитрий Викторович Аносов; November 30, 1936 – August 7, 2014) was a Russian mathematician active during the Soviet Union. He is best known for his contributions to dynamical systems theory. He was a full member of the Russi",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Dmitri Anosov",
+                "url": "https://en.wikipedia.org/wiki/Dmitri_Anosov"
+              }
+            },
+            {
+              "id": "wiki-br-1227-p9sm1f",
+              "q": "Born on December 27 — in what year was Maryam d'Abo born? (Maryam d'Abo, English actress)",
+              "a": [
+                "1933",
+                "1927",
+                "1960",
+                "1979"
+              ],
+              "correct": 2,
+              "why": "Maryam d'Abo was born in 1960. Maryam d'Abo, English actress",
+              "hint": "Featured on Wikipedia Born On This Day (December 27).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Maryam d'Abo",
+                "url": "https://en.wikipedia.org/wiki/Maryam_d'Abo"
+              }
+            },
+            {
+              "id": "wiki-otd-ent-1227-1tkyhel",
+              "q": "On this day in 1985, which historical topic is linked to: \"Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.\"?",
+              "a": [
+                "Diethyl ether",
+                "Apollo program",
+                "Taliban",
+                "Palestinians"
+              ],
+              "correct": 3,
+              "why": "Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.",
+              "hint": "Focus on the main person, place, or event described.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Palestinians",
+                "url": "https://en.wikipedia.org/wiki/Palestinians"
+              }
+            },
+            {
+              "id": "wiki-disc-history-tf4lsi",
+              "q": "Which topic matches this real Wikipedia summary: \"The 2025–26 season saw Leeds United competing in the Premier League following promotion the previous season.\"?",
+              "a": [
+                "2025–26 Leeds United F.C. season",
+                "EduGAIN",
+                "Dmitri Anosov",
+                "Anthophila abhasica"
+              ],
+              "correct": 0,
+              "why": "The 2025–26 season saw Leeds United competing in the Premier League following promotion the previous season.",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "2025–26 Leeds United F.C. season",
+                "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Leeds_United_F.C._season"
+              }
+            },
+            {
+              "id": "wiki-disc-history-1wfsu35",
+              "q": "Which topic matches this real Wikipedia summary: \"Roberto Campos (1902 – death unknown) was a Cuban professional baseball outfielder in the Negro leagues and Cuban League in the 1920s.\"?",
+              "a": [
+                "EduGAIN",
+                "Dmitri Anosov",
+                "Roberto Campos (baseball)",
+                "Anthophila abhasica"
+              ],
+              "correct": 2,
+              "why": "Roberto Campos (1902 – death unknown) was a Cuban professional baseball outfielder in the Negro leagues and Cuban League in the 1920s. A native of Manzanillo, Cuba, Campos played in the Negro leagues for the Cuban Stars (West) in 1923. He also played in the Cu",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Roberto Campos (baseball)",
+                "url": "https://en.wikipedia.org/wiki/Roberto_Campos_(baseball)"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2026-12-27",
+          "topic": "geography",
+          "generatedAt": "2026-12-27T05:29:53.073Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-j9o3cd",
+              "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+              "a": [
+                "Yuval Noah Harari",
+                "George Orwell",
+                "Charles Darwin",
+                "Chimamanda Ngozi Adichie"
+              ],
+              "correct": 2,
+              "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
+              }
+            },
+            {
+              "id": "ctry-cap-38tzan",
+              "q": "What is the capital city of Turkey 🇹🇷?",
+              "a": [
+                "Ottawa",
+                "Ankara",
+                "Canberra",
+                "Dakar"
+              ],
+              "correct": 1,
+              "why": "Ankara is the capital of Turkey (Western Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Turkey",
+                "url": "https://en.wikipedia.org/wiki/Turkey"
+              }
+            },
+            {
+              "id": "bk-a-jz56cu",
+              "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+              "a": [
+                "Chimamanda Ngozi Adichie",
+                "J. R. R. Tolkien",
+                "Stephen Hawking",
+                "Jane Austen"
+              ],
+              "correct": 2,
+              "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "Frankenstein",
+                "The Alchemist",
+                "The Hobbit",
+                "Pride and Prejudice"
+              ],
+              "correct": 0,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            },
+            {
+              "id": "ctry-cur-14n16pt",
+              "q": "What currency is used in Mexico 🇲🇽?",
+              "a": [
+                "Mexican peso ($)",
+                "South African rand (R)",
+                "Canadian dollar ($)",
+                "Brazilian real (R$)"
+              ],
+              "correct": 0,
+              "why": "Mexico uses the Mexican peso ($), and its capital is Mexico City.",
+              "hint": "Located in Americas.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Mexico",
+                "url": "https://en.wikipedia.org/wiki/Mexico"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2026-12-27",
+          "topic": "tech",
+          "generatedAt": "2026-12-27T05:29:53.074Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-1ihbne5",
+              "q": "Which of these books was written by Carl Sagan?",
+              "a": [
+                "A Brief History of Time",
+                "Cosmos",
+                "Pride and Prejudice",
+                "The Origin of Species"
+              ],
+              "correct": 1,
+              "why": "Carl Sagan authored \"Cosmos\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Cosmos",
+                "url": "https://openlibrary.org/search?q=Carl%20Sagan"
+              }
+            },
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "The Origin of Species",
+                "Pride and Prejudice",
+                "1984",
+                "Cosmos"
+              ],
+              "correct": 0,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            },
+            {
+              "id": "bk-a-bxwr1o",
+              "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+              "a": [
+                "Gabriel García Márquez",
+                "Chimamanda Ngozi Adichie",
+                "Stephen Hawking",
+                "Yuval Noah Harari"
+              ],
+              "correct": 1,
+              "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+              }
+            },
+            {
+              "id": "ctry-cur-oalhni",
+              "q": "What currency is used in Australia 🇦🇺?",
+              "a": [
+                "New Zealand dollar ($)",
+                "Euro (€)",
+                "Australian dollar ($)",
+                "Japanese yen (¥)"
+              ],
+              "correct": 2,
+              "why": "Australia uses the Australian dollar ($), and its capital is Canberra.",
+              "hint": "Located in Oceania.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Australia",
+                "url": "https://en.wikipedia.org/wiki/Australia"
+              }
+            },
+            {
+              "id": "ctry-rev-1a6k398",
+              "q": "Which country has Abuja as its capital in Western Africa?",
+              "a": [
+                "New Zealand",
+                "Japan",
+                "Nigeria",
+                "France"
+              ],
+              "correct": 2,
+              "why": "Abuja is the capital city of Nigeria 🇳🇬.",
+              "hint": "Flag: 🇳🇬",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Nigeria",
+                "url": "https://en.wikipedia.org/wiki/Abuja"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2026-12-27",
+          "topic": "nature",
+          "generatedAt": "2026-12-27T05:29:53.074Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-j9o3cd",
+              "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+              "a": [
+                "Stephen Hawking",
+                "J. R. R. Tolkien",
+                "Chimamanda Ngozi Adichie",
+                "Charles Darwin"
+              ],
+              "correct": 3,
+              "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
+              }
+            },
+            {
+              "id": "bk-t-1ahf533",
+              "q": "Which of these books was written by Jane Austen?",
+              "a": [
+                "Frankenstein",
+                "Cosmos",
+                "Pride and Prejudice",
+                "A Brief History of Time"
+              ],
+              "correct": 2,
+              "why": "Jane Austen authored \"Pride and Prejudice\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Pride and Prejudice",
+                "url": "https://openlibrary.org/search?q=Jane%20Austen"
+              }
+            },
+            {
+              "id": "ctry-cap-j5wux",
+              "q": "What is the capital city of Morocco 🇲🇦?",
+              "a": [
+                "Rabat",
+                "Mexico City",
+                "Wellington",
+                "Bern"
+              ],
+              "correct": 0,
+              "why": "Rabat is the capital of Morocco (Northern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Morocco",
+                "url": "https://en.wikipedia.org/wiki/Morocco"
+              }
+            },
+            {
+              "id": "ctry-rev-1a6k398",
+              "q": "Which country has Abuja as its capital in Western Africa?",
+              "a": [
+                "Nigeria",
+                "Senegal",
+                "Rwanda",
+                "Ethiopia"
+              ],
+              "correct": 0,
+              "why": "Abuja is the capital city of Nigeria 🇳🇬.",
+              "hint": "Flag: 🇳🇬",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Nigeria",
+                "url": "https://en.wikipedia.org/wiki/Abuja"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "The Origin of Species",
+                "One Hundred Years of Solitude",
+                "Frankenstein",
+                "The Alchemist"
+              ],
+              "correct": 2,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2026-12-27",
+          "topic": "africa",
+          "generatedAt": "2026-12-27T05:29:53.075Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-grx32h",
+              "q": "Which of these books was written by Gabriel García Márquez?",
+              "a": [
+                "One Hundred Years of Solitude",
+                "Cosmos",
+                "Half of a Yellow Sun",
+                "Pride and Prejudice"
+              ],
+              "correct": 0,
+              "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+              }
+            },
+            {
+              "id": "bk-t-oemq5c",
+              "q": "Which of these books was written by J. R. R. Tolkien?",
+              "a": [
+                "The Hobbit",
+                "A Brief History of Time",
+                "1984",
+                "Pride and Prejudice"
+              ],
+              "correct": 0,
+              "why": "J. R. R. Tolkien authored \"The Hobbit\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Hobbit",
+                "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
+              }
+            },
+            {
+              "id": "ctry-cap-1ckcs88",
+              "q": "What is the capital city of South Africa 🇿🇦?",
+              "a": [
+                "Dakar",
+                "Rabat",
+                "Cairo",
+                "Pretoria"
+              ],
+              "correct": 3,
+              "why": "Pretoria is the capital of South Africa (Southern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "South Africa",
+                "url": "https://en.wikipedia.org/wiki/South_Africa"
+              }
+            },
+            {
+              "id": "ctry-rev-1avyhoy",
+              "q": "Which country has Kigali as its capital in Eastern Africa?",
+              "a": [
+                "Rwanda",
+                "South Africa",
+                "Morocco",
+                "Ethiopia"
+              ],
+              "correct": 0,
+              "why": "Kigali is the capital city of Rwanda 🇷🇼.",
+              "hint": "Flag: 🇷🇼",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Rwanda",
+                "url": "https://en.wikipedia.org/wiki/Kigali"
+              }
+            },
+            {
+              "id": "ctry-cur-zf7h5r",
+              "q": "What currency is used in Ghana 🇬🇭?",
+              "a": [
+                "Ethiopian birr (Br)",
+                "West African CFA franc",
+                "Rwandan franc (RF)",
+                "Ghanaian cedi (₵)"
+              ],
+              "correct": 3,
+              "why": "Ghana uses the Ghanaian cedi (₵), and its capital is Accra.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ghana",
+                "url": "https://en.wikipedia.org/wiki/Ghana"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2026-12-26",

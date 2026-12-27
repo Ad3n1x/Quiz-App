@@ -1,165 +1,226 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-26",
-  "generatedAt": "2026-12-26T05:39:13.062Z",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T05:29:53.075Z",
   "worker": "qz-daily-internet-worker",
   "sources": [
-    "Wikipedia On This Day",
-    "Open Trivia DB",
     "REST Countries (24+ nations)",
     "Wikipedia Live",
-    "Open Library"
+    "Open Library",
+    "Wikipedia On This Day"
   ],
   "mixed": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "topic": "mixed",
-    "generatedAt": "2026-12-26T05:39:08.669Z",
+    "generatedAt": "2026-12-27T05:29:40.664Z",
     "mode": "live-web",
     "offlineNotice": "",
     "sources": [
-      "Wikipedia On This Day",
-      "Open Trivia DB",
       "REST Countries (24+ nations)",
       "Wikipedia Live",
-      "Open Library"
+      "Open Library",
+      "Wikipedia On This Day"
     ],
     "questions": [
       {
-        "id": "wiki-otd-1226-1978-1sk2eal",
-        "q": "On December 26, in which year did this happen: \"The inaugural Paris-Dakar Rally begins.\"?",
+        "id": "bk-a-jt2fs5",
+        "q": "Who wrote the book \"World's Great Masterpieces\" (2023)?",
         "a": [
-          "1944",
-          "1978",
-          "1963",
-          "1998"
-        ],
-        "correct": 1,
-        "why": "The inaugural Paris-Dakar Rally begins. (1978).",
-        "hint": "This real historical event happened on December 26.",
-        "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "Dakar Rally",
-          "url": "https://en.wikipedia.org/wiki/Dakar_Rally"
-        }
-      },
-      {
-        "id": "wiki-otd-1226-1793-1f5vhxl",
-        "q": "On December 26, in which year did this happen: \"Second Battle of Wissembourg: France defeats Austria.\"?",
-        "a": [
-          "1825",
-          "1799",
-          "1793",
-          "1811"
-        ],
-        "correct": 2,
-        "why": "Second Battle of Wissembourg: France defeats Austria. (1793).",
-        "hint": "This real historical event happened on December 26.",
-        "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "Second Battle of Wissembourg",
-          "url": "https://en.wikipedia.org/wiki/Second_Battle_of_Wissembourg"
-        }
-      },
-      {
-        "id": "bk-a-l0csxt",
-        "q": "Who wrote the book \"She\" (1886)?",
-        "a": [
-          "H. Rider Haggard",
-          "Eve Curie",
-          "Jeanne Bendick",
+          "Frank R. Stockton",
+          "James Gleick",
+          "Peck, Harry Thurston",
           "Siddhartha Mukherjee"
         ],
         "correct": 0,
-        "why": "\"She\" was written by H. Rider Haggard (published 1886).",
+        "why": "\"World's Great Masterpieces\" was written by Frank R. Stockton (published 2023).",
         "hint": "Explore more titles by this author on Open Library.",
         "subject": "general",
         "topic": "culture",
         "difficulty": "medium",
         "source": {
           "label": "Open Library",
-          "title": "She",
-          "url": "https://openlibrary.org/works/OL17453W"
+          "title": "World's Great Masterpieces",
+          "url": "https://openlibrary.org/works/OL37680010W"
         }
       },
       {
-        "id": "wiki-otd-1226-1999-18fwzad",
-        "q": "On December 26, in which year did this happen: \"The storm Lothar sweeps across Central Europe, killing 137 and causing US$1.3 billion in damage.\"?",
+        "id": "wiki-otd-ent-1227-1tkyhel",
+        "q": "On this day in 1985, which historical topic is linked to: \"Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.\"?",
         "a": [
-          "1994",
-          "2012",
-          "1975",
-          "1999"
+          "Palestinians",
+          "Japanese aircraft carrier Hōshō",
+          "2002 Grozny truck bombing",
+          "Radio City Music Hall"
         ],
-        "correct": 3,
-        "why": "The storm Lothar sweeps across Central Europe, killing 137 and causing US$1.3 billion in damage. (1999).",
-        "hint": "This real historical event happened on December 26.",
+        "correct": 0,
+        "why": "Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.",
+        "hint": "Focus on the main person, place, or event described.",
         "subject": "general",
         "topic": "history",
         "difficulty": "medium",
         "source": {
           "label": "Wikipedia · On This Day",
-          "title": "Cyclone Lothar",
-          "url": "https://en.wikipedia.org/wiki/Cyclone_Lothar"
+          "title": "Palestinians",
+          "url": "https://en.wikipedia.org/wiki/Palestinians"
         }
       },
       {
-        "id": "ctry-cur-1s00evs",
-        "q": "What currency is used in Kenya 🇰🇪?",
+        "id": "wiki-otd-1227-1932-kx7ujs",
+        "q": "On December 27, in which year did this happen: \"Radio City Music Hall, \"Showplace of the Nation\", opens in New York City.\"?",
         "a": [
-          "Indian rupee (₹)",
-          "Argentine peso ($)",
-          "Kenyan shilling (KSh)",
-          "Swiss franc (CHF)"
+          "1922",
+          "1983",
+          "1949",
+          "1932"
         ],
-        "correct": 2,
-        "why": "Kenya uses the Kenyan shilling (KSh), and its capital is Nairobi.",
-        "hint": "Located in Africa.",
+        "correct": 3,
+        "why": "Radio City Music Hall, \"Showplace of the Nation\", opens in New York City. (1932).",
+        "hint": "This real historical event happened on December 27.",
         "subject": "general",
-        "topic": "geography",
+        "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "World Countries / Wikipedia",
-          "title": "Kenya",
-          "url": "https://en.wikipedia.org/wiki/Kenya"
+          "label": "Wikipedia · On This Day",
+          "title": "Radio City Music Hall",
+          "url": "https://en.wikipedia.org/wiki/Radio_City_Music_Hall"
         }
       },
       {
-        "id": "bk-a-1dkmk8e",
-        "q": "Who wrote the book \"Madame Curie\" (1937)?",
+        "id": "wiki-br-1227-1cv1h26",
+        "q": "Born on December 27 — in what year was Mandie Fletcher born? (Mandie Fletcher, English director, producer, and production manager)",
         "a": [
-          "Eve Curie",
-          "Jeanne Bendick",
-          "Peck, Harry Thurston",
-          "H. Rider Haggard"
+          "1954",
+          "1909",
+          "1933",
+          "1964"
         ],
         "correct": 0,
-        "why": "\"Madame Curie\" was written by Eve Curie (published 1937).",
-        "hint": "Explore more titles by this author on Open Library.",
+        "why": "Mandie Fletcher was born in 1954. Mandie Fletcher, English director, producer, and production manager",
+        "hint": "Featured on Wikipedia Born On This Day (December 27).",
         "subject": "general",
-        "topic": "culture",
+        "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "Open Library",
-          "title": "Madame Curie",
-          "url": "https://openlibrary.org/works/OL1439437W"
+          "label": "Wikipedia · Born On This Day",
+          "title": "Mandie Fletcher",
+          "url": "https://en.wikipedia.org/wiki/Mandie_Fletcher"
+        }
+      },
+      {
+        "id": "wiki-cloze-mixed-1tmefv5",
+        "q": "Complete this live Wikipedia fact: \"_____ (born 1901, date of death unknown) was a Greek sailor.\"",
+        "a": [
+          "Srednyaya Kuba",
+          "Nawalparasi (Bardaghat Susta East) 1",
+          "Christoforos Karolou",
+          "Pașcani, Criuleni"
+        ],
+        "correct": 2,
+        "why": "Christoforos Karolou (born 1901, date of death unknown) was a Greek sailor. He competed in the Star event at the 1948 Summer Olympics.",
+        "hint": "Look closely at the subject described in the sentence.",
+        "subject": "general",
+        "topic": "world",
+        "difficulty": "easy",
+        "source": {
+          "label": "Wikipedia Live",
+          "title": "Christoforos Karolou",
+          "url": "https://en.wikipedia.org/wiki/Christoforos_Karolou"
+        }
+      },
+      {
+        "id": "wiki-otd-1227-1922-u694dl",
+        "q": "On December 27, in which year did this happen: \"Japanese aircraft carrier Hōshō becomes the first purpose-built aircraft carrier to be commissioned in the world.\"?",
+        "a": [
+          "1989",
+          "1985",
+          "1922",
+          "1983"
+        ],
+        "correct": 2,
+        "why": "Japanese aircraft carrier Hōshō becomes the first purpose-built aircraft carrier to be commissioned in the world. (1922).",
+        "hint": "This real historical event happened on December 27.",
+        "subject": "general",
+        "topic": "history",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia · On This Day",
+          "title": "Japanese aircraft carrier Hōshō",
+          "url": "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_H%C5%8Dsh%C5%8D"
+        }
+      },
+      {
+        "id": "wiki-cloze-mixed-14sg6cm",
+        "q": "Complete this live Wikipedia fact: \"_____ (Russian: Средняя Куба) is a rural locality (a village) in Chernushinsky District, Perm Krai, Russia.\"",
+        "a": [
+          "Srednyaya Kuba",
+          "Nawalparasi (Bardaghat Susta East) 1",
+          "Pașcani, Criuleni",
+          "Christoforos Karolou"
+        ],
+        "correct": 0,
+        "why": "Srednyaya Kuba (Russian: Средняя Куба) is a rural locality (a village) in Chernushinsky District, Perm Krai, Russia. The population was 11 as of 2010. There is 1 street.",
+        "hint": "Look closely at the subject described in the sentence.",
+        "subject": "general",
+        "topic": "world",
+        "difficulty": "easy",
+        "source": {
+          "label": "Wikipedia Live",
+          "title": "Srednyaya Kuba",
+          "url": "https://en.wikipedia.org/wiki/Srednyaya_Kuba"
+        }
+      },
+      {
+        "id": "wiki-br-1227-6cw17t",
+        "q": "Born on December 27 — in what year was Ghislain Konan born? (Ghislain Konan, Ivorian footballer)",
+        "a": [
+          "1991",
+          "1980",
+          "1995",
+          "1961"
+        ],
+        "correct": 2,
+        "why": "Ghislain Konan was born in 1995. Ghislain Konan, Ivorian footballer",
+        "hint": "Featured on Wikipedia Born On This Day (December 27).",
+        "subject": "general",
+        "topic": "history",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia · Born On This Day",
+          "title": "Ghislain Konan",
+          "url": "https://en.wikipedia.org/wiki/Ghislain_Konan"
+        }
+      },
+      {
+        "id": "wiki-cloze-mixed-j6svap",
+        "q": "Complete this live Wikipedia fact: \"_____ is one of two parliamentary constituencies of Parasi District in Nepal.\"",
+        "a": [
+          "Pașcani, Criuleni",
+          "Srednyaya Kuba",
+          "Christoforos Karolou",
+          "Nawalparasi (Bardaghat Susta East) 1"
+        ],
+        "correct": 3,
+        "why": "Nawalparasi (Bardaghat Susta East) 1 is one of two parliamentary constituencies of Parasi District in Nepal. This constituency came into existence on the Constituency Delimitation Commission (CDC) report submitted on 31 August 2017.",
+        "hint": "Look closely at the subject described in the sentence.",
+        "subject": "general",
+        "topic": "world",
+        "difficulty": "easy",
+        "source": {
+          "label": "Wikipedia Live",
+          "title": "Nawalparasi (Bardaghat Susta East) 1",
+          "url": "https://en.wikipedia.org/wiki/Nawalparasi_(Bardaghat_Susta_East)_1"
         }
       },
       {
         "id": "ctry-cap-zo0mt3",
         "q": "What is the capital city of Brazil 🇧🇷?",
         "a": [
-          "Nairobi",
-          "Addis Ababa",
+          "Seoul",
           "Brasília",
-          "Kigali"
+          "Rabat",
+          "Ottawa"
         ],
-        "correct": 2,
+        "correct": 1,
         "why": "Brasília is the capital of Brazil (South America).",
         "hint": "Region: Americas",
         "subject": "general",
@@ -170,313 +231,14 @@
           "title": "Brazil",
           "url": "https://en.wikipedia.org/wiki/Brazil"
         }
-      },
-      {
-        "id": "wiki-otd-1226-1723-9p9dxh",
-        "q": "On December 26, in which year did this happen: \"Bach led the first performance of Darzu ist erschienen der Sohn Gottes, BWV 40, his first Christmas Cantata composed for L…\"?",
-        "a": [
-          "1776",
-          "1709",
-          "1723",
-          "1790"
-        ],
-        "correct": 2,
-        "why": "Bach led the first performance of Darzu ist erschienen der Sohn Gottes, BWV 40, his first Christmas Cantata composed for Leipzig. (1723).",
-        "hint": "This real historical event happened on December 26.",
-        "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "Johann Sebastian Bach",
-          "url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach"
-        }
-      },
-      {
-        "id": "wiki-otd-ent-1226-1o4qgso",
-        "q": "On this day in 1999, which historical topic is linked to: \"The storm Lothar sweeps across Central Europe, killing 137 and causing US$1.3 billion in damage.\"?",
-        "a": [
-          "Cyclone Lothar",
-          "Rules derby",
-          "Supreme Soviet of the Soviet Union",
-          "Yakovlev Corporation"
-        ],
-        "correct": 0,
-        "why": "The storm Lothar sweeps across Central Europe, killing 137 and causing US$1.3 billion in damage.",
-        "hint": "Focus on the main person, place, or event described.",
-        "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "Cyclone Lothar",
-          "url": "https://en.wikipedia.org/wiki/Cyclone_Lothar"
-        }
-      },
-      {
-        "id": "wiki-otd-1226-2006-brz372",
-        "q": "On December 26, in which year did this happen: \"Two earthquakes in Hengchun, Taiwan measuring 7.0 and 6.9 on the moment magnitude scale kill two and disrupt telecommunica…\"?",
-        "a": [
-          "1944",
-          "1966",
-          "1968",
-          "2006"
-        ],
-        "correct": 3,
-        "why": "Two earthquakes in Hengchun, Taiwan measuring 7.0 and 6.9 on the moment magnitude scale kill two and disrupt telecommunications across Asia. (2006).",
-        "hint": "This real historical event happened on December 26.",
-        "subject": "general",
-        "topic": "history",
-        "difficulty": "medium",
-        "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "2006 Hengchun earthquakes",
-          "url": "https://en.wikipedia.org/wiki/2006_Hengchun_earthquakes"
-        }
       }
     ]
   },
   "topics": {
     "science": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "topic": "science",
-      "generatedAt": "2026-12-26T05:39:12.671Z",
-      "mode": "live-web",
-      "offlineNotice": "",
-      "sources": [
-        "Open Trivia DB",
-        "World & Library Facts"
-      ],
-      "questions": [
-        {
-          "id": "otdb-dbiv13",
-          "q": "In human biology, a circadium rhythm relates to a period of roughly how many hours?",
-          "a": [
-            "8",
-            "16",
-            "32",
-            "24"
-          ],
-          "correct": 3,
-          "why": "Verified answer: 24. Added to your Science & Nature learning notes!",
-          "hint": "Category: Science & Nature · Difficulty: medium",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Trivia DB · Science & Nature",
-            "title": "Read more about 24",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=24"
-          }
-        },
-        {
-          "id": "otdb-wzu0rh",
-          "q": "What causes Lyme disease?",
-          "a": [
-            "An amoeba",
-            "A parasitic worm",
-            "A bacteria",
-            "A virus"
-          ],
-          "correct": 2,
-          "why": "Verified answer: A bacteria. Added to your Science & Nature learning notes!",
-          "hint": "Category: Science & Nature · Difficulty: medium",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Trivia DB · Science & Nature",
-            "title": "Read more about A bacteria",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=A%20bacteria"
-          }
-        },
-        {
-          "id": "otdb-1oo8c46",
-          "q": "Which chemical element has the lowest boiling point?",
-          "a": [
-            "Helium",
-            "Nitrogen",
-            "Neon",
-            "Hydrogen"
-          ],
-          "correct": 0,
-          "why": "Verified answer: Helium. Added to your Science & Nature learning notes!",
-          "hint": "Category: Science & Nature · Difficulty: medium",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Trivia DB · Science & Nature",
-            "title": "Read more about Helium",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Helium"
-          }
-        },
-        {
-          "id": "ctry-cap-38tzan",
-          "q": "What is the capital city of Turkey 🇹🇷?",
-          "a": [
-            "Wellington",
-            "Kigali",
-            "Ankara",
-            "Paris"
-          ],
-          "correct": 2,
-          "why": "Ankara is the capital of Turkey (Western Asia).",
-          "hint": "Region: Asia",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "easy",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Turkey",
-            "url": "https://en.wikipedia.org/wiki/Turkey"
-          }
-        },
-        {
-          "id": "otdb-c6yxbg",
-          "q": "How many laws of thermodynamics are there?",
-          "a": [
-            "Three",
-            "Four",
-            "Two",
-            "Five"
-          ],
-          "correct": 1,
-          "why": "Verified answer: Four. Added to your Science & Nature learning notes!",
-          "hint": "Category: Science & Nature · Difficulty: easy",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "easy",
-          "source": {
-            "label": "Open Trivia DB · Science & Nature",
-            "title": "Read more about Four",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Four"
-          }
-        }
-      ]
-    },
-    "history": {
-      "date": "2026-12-26",
-      "topic": "history",
-      "generatedAt": "2026-12-26T05:39:13.060Z",
-      "mode": "live-web",
-      "offlineNotice": "",
-      "sources": [
-        "Wikipedia On This Day",
-        "Wikipedia Live"
-      ],
-      "questions": [
-        {
-          "id": "wiki-otd-1226-1991-6fa16b",
-          "q": "On December 26, in which year did this happen: \"The Supreme Soviet of the Soviet Union meets and formally dissolves the Soviet Union, ending the Cold War.\"?",
-          "a": [
-            "1944",
-            "2025",
-            "1991",
-            "1941"
-          ],
-          "correct": 2,
-          "why": "The Supreme Soviet of the Soviet Union meets and formally dissolves the Soviet Union, ending the Cold War. (1991).",
-          "hint": "This real historical event happened on December 26.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia · On This Day",
-            "title": "Supreme Soviet of the Soviet Union",
-            "url": "https://en.wikipedia.org/wiki/Supreme_Soviet_of_the_Soviet_Union"
-          }
-        },
-        {
-          "id": "wiki-br-1226-r2kc6j",
-          "q": "Born on December 26 — in what year was Evan Bayh born? (Evan Bayh, American lawyer and politician, 46th Governor of Indiana)",
-          "a": [
-            "1983",
-            "1948",
-            "1955",
-            "1973"
-          ],
-          "correct": 2,
-          "why": "Evan Bayh was born in 1955. Evan Bayh, American lawyer and politician, 46th Governor of Indiana",
-          "hint": "Featured on Wikipedia Born On This Day (December 26).",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia · Born On This Day",
-            "title": "Evan Bayh",
-            "url": "https://en.wikipedia.org/wiki/Evan_Bayh"
-          }
-        },
-        {
-          "id": "wiki-otd-1226-1862-16ehk8",
-          "q": "On December 26, in which year did this happen: \"Dakota War of 1862: The largest mass-hanging in U.S. history takes place in Mankato, Minnesota, where 38 Native American p…\"?",
-          "a": [
-            "1919",
-            "1860",
-            "1799",
-            "1862"
-          ],
-          "correct": 3,
-          "why": "Dakota War of 1862: The largest mass-hanging in U.S. history takes place in Mankato, Minnesota, where 38 Native American prisoners are hanged. (1862).",
-          "hint": "This real historical event happened on December 26.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia · On This Day",
-            "title": "Dakota War of 1862",
-            "url": "https://en.wikipedia.org/wiki/Dakota_War_of_1862"
-          }
-        },
-        {
-          "id": "wiki-br-1226-1ftgsta",
-          "q": "Born on December 26 — in what year was Kenneth Darby born? (Kenneth Darby, American football player)",
-          "a": [
-            "1940",
-            "1982",
-            "1955",
-            "1991"
-          ],
-          "correct": 1,
-          "why": "Kenneth Darby was born in 1982. Kenneth Darby, American football player",
-          "hint": "Featured on Wikipedia Born On This Day (December 26).",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia · Born On This Day",
-            "title": "Kenneth Darby",
-            "url": "https://en.wikipedia.org/wiki/Kenneth_Darby"
-          }
-        },
-        {
-          "id": "wiki-otd-1226-1948-1d31t3m",
-          "q": "On December 26, in which year did this happen: \"Cardinal József Mindszenty is arrested in Hungary and accused of treason and conspiracy.\"?",
-          "a": [
-            "1966",
-            "1948",
-            "1999",
-            "1980"
-          ],
-          "correct": 1,
-          "why": "Cardinal József Mindszenty is arrested in Hungary and accused of treason and conspiracy. (1948).",
-          "hint": "This real historical event happened on December 26.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "medium",
-          "source": {
-            "label": "Wikipedia · On This Day",
-            "title": "József Mindszenty",
-            "url": "https://en.wikipedia.org/wiki/J%C3%B3zsef_Mindszenty"
-          }
-        }
-      ]
-    },
-    "geography": {
-      "date": "2026-12-26",
-      "topic": "geography",
-      "generatedAt": "2026-12-26T05:39:13.061Z",
+      "generatedAt": "2026-12-27T05:29:46.868Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -484,36 +246,57 @@
       ],
       "questions": [
         {
-          "id": "bk-a-1lpomot",
-          "q": "Who wrote the book \"Frankenstein\" (1818)?",
+          "id": "bk-t-1vcvnbi",
+          "q": "Which of these books was written by Stephen Hawking?",
           "a": [
-            "Yuval Noah Harari",
-            "Carl Sagan",
-            "Charles Darwin",
-            "Mary Shelley"
+            "Half of a Yellow Sun",
+            "The Hobbit",
+            "The Origin of Species",
+            "A Brief History of Time"
           ],
           "correct": 3,
-          "why": "\"Frankenstein\" was written by Mary Shelley (published 1818).",
+          "why": "Stephen Hawking authored \"A Brief History of Time\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "A Brief History of Time",
+            "url": "https://openlibrary.org/search?q=Stephen%20Hawking"
+          }
+        },
+        {
+          "id": "bk-a-a5b377",
+          "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
+          "a": [
+            "Yuval Noah Harari",
+            "George Orwell",
+            "Jane Austen",
+            "Chimamanda Ngozi Adichie"
+          ],
+          "correct": 0,
+          "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "Frankenstein",
-            "url": "https://openlibrary.org/search?q=Frankenstein"
+            "title": "Sapiens: A Brief History of Humankind",
+            "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
           }
         },
         {
           "id": "bk-a-oau4fw",
           "q": "Who wrote the book \"The Alchemist\" (1988)?",
           "a": [
-            "Carl Sagan",
+            "Chimamanda Ngozi Adichie",
+            "Charles Darwin",
             "Paulo Coelho",
-            "George Orwell",
-            "Yuval Noah Harari"
+            "Stephen Hawking"
           ],
-          "correct": 1,
+          "correct": 2,
           "why": "\"The Alchemist\" was written by Paulo Coelho (published 1988).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
@@ -526,130 +309,13 @@
           }
         },
         {
-          "id": "ctry-cur-zf7h5r",
-          "q": "What currency is used in Ghana 🇬🇭?",
-          "a": [
-            "Egyptian pound (E£)",
-            "Ghanaian cedi (₵)",
-            "Japanese yen (¥)",
-            "Nigerian naira (₦)"
-          ],
-          "correct": 1,
-          "why": "Ghana uses the Ghanaian cedi (₵), and its capital is Accra.",
-          "hint": "Located in Africa.",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "medium",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Ghana",
-            "url": "https://en.wikipedia.org/wiki/Ghana"
-          }
-        },
-        {
-          "id": "bk-t-1ihbne5",
-          "q": "Which of these books was written by Carl Sagan?",
-          "a": [
-            "Cosmos",
-            "The Alchemist",
-            "Pride and Prejudice",
-            "Frankenstein"
-          ],
-          "correct": 0,
-          "why": "Carl Sagan authored \"Cosmos\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "Cosmos",
-            "url": "https://openlibrary.org/search?q=Carl%20Sagan"
-          }
-        },
-        {
-          "id": "ctry-rev-rz5xfg",
-          "q": "Which country has New Delhi as its capital in Southern Asia?",
-          "a": [
-            "Canada",
-            "Senegal",
-            "India",
-            "Ethiopia"
-          ],
-          "correct": 2,
-          "why": "New Delhi is the capital city of India 🇮🇳.",
-          "hint": "Flag: 🇮🇳",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "medium",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "India",
-            "url": "https://en.wikipedia.org/wiki/New_Delhi"
-          }
-        }
-      ]
-    },
-    "tech": {
-      "date": "2026-12-26",
-      "topic": "tech",
-      "generatedAt": "2026-12-26T05:39:13.061Z",
-      "mode": "offline-procedural",
-      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
-      "sources": [
-        "Offline World & Library Reference"
-      ],
-      "questions": [
-        {
-          "id": "ctry-cap-1ckcs88",
-          "q": "What is the capital city of South Africa 🇿🇦?",
-          "a": [
-            "Seoul",
-            "Nairobi",
-            "Wellington",
-            "Pretoria"
-          ],
-          "correct": 3,
-          "why": "Pretoria is the capital of South Africa (Southern Africa).",
-          "hint": "Region: Africa",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "easy",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "South Africa",
-            "url": "https://en.wikipedia.org/wiki/South_Africa"
-          }
-        },
-        {
-          "id": "ctry-cap-193rgu3",
-          "q": "What is the capital city of Japan 🇯🇵?",
-          "a": [
-            "Kigali",
-            "Tokyo",
-            "Dakar",
-            "Paris"
-          ],
-          "correct": 1,
-          "why": "Tokyo is the capital of Japan (Eastern Asia).",
-          "hint": "Region: Asia",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "easy",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Japan",
-            "url": "https://en.wikipedia.org/wiki/Japan"
-          }
-        },
-        {
           "id": "ctry-rev-1iclpno",
           "q": "Which country has Accra as its capital in Western Africa?",
           "a": [
-            "Kenya",
+            "Australia",
             "Ghana",
-            "Mexico",
-            "Brazil"
+            "Ethiopia",
+            "Kenya"
           ],
           "correct": 1,
           "why": "Accra is the capital city of Ghana 🇬🇭.",
@@ -664,53 +330,150 @@
           }
         },
         {
-          "id": "ctry-cur-q9qfpl",
-          "q": "What currency is used in Ethiopia 🇪🇹?",
+          "id": "ctry-rev-jb9dju",
+          "q": "Which country has Bern as its capital in Western Europe?",
           "a": [
-            "Brazilian real (R$)",
-            "Ethiopian birr (Br)",
-            "Argentine peso ($)",
-            "Egyptian pound (E£)"
+            "Turkey",
+            "Switzerland",
+            "Germany",
+            "Ethiopia"
           ],
           "correct": 1,
-          "why": "Ethiopia uses the Ethiopian birr (Br), and its capital is Addis Ababa.",
-          "hint": "Located in Africa.",
+          "why": "Bern is the capital city of Switzerland 🇨🇭.",
+          "hint": "Flag: 🇨🇭",
           "subject": "general",
           "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
-            "title": "Ethiopia",
-            "url": "https://en.wikipedia.org/wiki/Ethiopia"
-          }
-        },
-        {
-          "id": "bk-a-a5b377",
-          "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
-          "a": [
-            "Stephen Hawking",
-            "Yuval Noah Harari",
-            "Mary Shelley",
-            "George Orwell"
-          ],
-          "correct": 1,
-          "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
-          "hint": "Explore more titles by this author on Open Library.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "Sapiens: A Brief History of Humankind",
-            "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
+            "title": "Switzerland",
+            "url": "https://en.wikipedia.org/wiki/Bern"
           }
         }
       ]
     },
-    "nature": {
-      "date": "2026-12-26",
-      "topic": "nature",
-      "generatedAt": "2026-12-26T05:39:13.062Z",
+    "history": {
+      "date": "2026-12-27",
+      "topic": "history",
+      "generatedAt": "2026-12-27T05:29:53.073Z",
+      "mode": "live-web",
+      "offlineNotice": "",
+      "sources": [
+        "Wikipedia On This Day",
+        "Wikipedia Live"
+      ],
+      "questions": [
+        {
+          "id": "wiki-disc-history-1db0la3",
+          "q": "Which topic matches this real Wikipedia summary: \"Dmitri Victorovich Anosov (Russian: Дмитрий Викторович Аносов; November 30, 1936 – August 7, 2014) was a Russian mathematician active during the Soviet Union.\"?",
+          "a": [
+            "Roberto Campos (baseball)",
+            "Dmitri Anosov",
+            "EduGAIN",
+            "Anthophila abhasica"
+          ],
+          "correct": 1,
+          "why": "Dmitri Victorovich Anosov (Russian: Дмитрий Викторович Аносов; November 30, 1936 – August 7, 2014) was a Russian mathematician active during the Soviet Union. He is best known for his contributions to dynamical systems theory. He was a full member of the Russi",
+          "hint": "Pay attention to the key details in the sentence.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia Live",
+            "title": "Dmitri Anosov",
+            "url": "https://en.wikipedia.org/wiki/Dmitri_Anosov"
+          }
+        },
+        {
+          "id": "wiki-br-1227-p9sm1f",
+          "q": "Born on December 27 — in what year was Maryam d'Abo born? (Maryam d'Abo, English actress)",
+          "a": [
+            "1933",
+            "1927",
+            "1960",
+            "1979"
+          ],
+          "correct": 2,
+          "why": "Maryam d'Abo was born in 1960. Maryam d'Abo, English actress",
+          "hint": "Featured on Wikipedia Born On This Day (December 27).",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia · Born On This Day",
+            "title": "Maryam d'Abo",
+            "url": "https://en.wikipedia.org/wiki/Maryam_d'Abo"
+          }
+        },
+        {
+          "id": "wiki-otd-ent-1227-1tkyhel",
+          "q": "On this day in 1985, which historical topic is linked to: \"Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.\"?",
+          "a": [
+            "Diethyl ether",
+            "Apollo program",
+            "Taliban",
+            "Palestinians"
+          ],
+          "correct": 3,
+          "why": "Palestinian guerrillas kill eighteen people inside the airports of Rome, Italy, and Vienna, Austria.",
+          "hint": "Focus on the main person, place, or event described.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia · On This Day",
+            "title": "Palestinians",
+            "url": "https://en.wikipedia.org/wiki/Palestinians"
+          }
+        },
+        {
+          "id": "wiki-disc-history-tf4lsi",
+          "q": "Which topic matches this real Wikipedia summary: \"The 2025–26 season saw Leeds United competing in the Premier League following promotion the previous season.\"?",
+          "a": [
+            "2025–26 Leeds United F.C. season",
+            "EduGAIN",
+            "Dmitri Anosov",
+            "Anthophila abhasica"
+          ],
+          "correct": 0,
+          "why": "The 2025–26 season saw Leeds United competing in the Premier League following promotion the previous season.",
+          "hint": "Pay attention to the key details in the sentence.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia Live",
+            "title": "2025–26 Leeds United F.C. season",
+            "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Leeds_United_F.C._season"
+          }
+        },
+        {
+          "id": "wiki-disc-history-1wfsu35",
+          "q": "Which topic matches this real Wikipedia summary: \"Roberto Campos (1902 – death unknown) was a Cuban professional baseball outfielder in the Negro leagues and Cuban League in the 1920s.\"?",
+          "a": [
+            "EduGAIN",
+            "Dmitri Anosov",
+            "Roberto Campos (baseball)",
+            "Anthophila abhasica"
+          ],
+          "correct": 2,
+          "why": "Roberto Campos (1902 – death unknown) was a Cuban professional baseball outfielder in the Negro leagues and Cuban League in the 1920s. A native of Manzanillo, Cuba, Campos played in the Negro leagues for the Cuban Stars (West) in 1923. He also played in the Cu",
+          "hint": "Pay attention to the key details in the sentence.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia Live",
+            "title": "Roberto Campos (baseball)",
+            "url": "https://en.wikipedia.org/wiki/Roberto_Campos_(baseball)"
+          }
+        }
+      ]
+    },
+    "geography": {
+      "date": "2026-12-27",
+      "topic": "geography",
+      "generatedAt": "2026-12-27T05:29:53.073Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -718,116 +481,116 @@
       ],
       "questions": [
         {
-          "id": "bk-a-1tpbqk3",
-          "q": "Who wrote the book \"Things Fall Apart\" (1958)?",
+          "id": "bk-a-j9o3cd",
+          "q": "Who wrote the book \"The Origin of Species\" (1859)?",
           "a": [
-            "Chinua Achebe",
-            "Mary Shelley",
-            "Stephen Hawking",
-            "Carl Sagan"
-          ],
-          "correct": 0,
-          "why": "\"Things Fall Apart\" was written by Chinua Achebe (published 1958).",
-          "hint": "Explore more titles by this author on Open Library.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "Things Fall Apart",
-            "url": "https://openlibrary.org/search?q=Things%20Fall%20Apart"
-          }
-        },
-        {
-          "id": "bk-a-fypaw4",
-          "q": "Who wrote the book \"The Hobbit\" (1937)?",
-          "a": [
-            "Mary Shelley",
-            "Carl Sagan",
-            "J. R. R. Tolkien",
-            "Chinua Achebe"
+            "Yuval Noah Harari",
+            "George Orwell",
+            "Charles Darwin",
+            "Chimamanda Ngozi Adichie"
           ],
           "correct": 2,
-          "why": "\"The Hobbit\" was written by J. R. R. Tolkien (published 1937).",
+          "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "The Hobbit",
-            "url": "https://openlibrary.org/search?q=The%20Hobbit"
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
           }
         },
         {
-          "id": "bk-t-jj7laj",
-          "q": "Which of these books was written by Chimamanda Ngozi Adichie?",
+          "id": "ctry-cap-38tzan",
+          "q": "What is the capital city of Turkey 🇹🇷?",
           "a": [
-            "Half of a Yellow Sun",
+            "Ottawa",
+            "Ankara",
+            "Canberra",
+            "Dakar"
+          ],
+          "correct": 1,
+          "why": "Ankara is the capital of Turkey (Western Asia).",
+          "hint": "Region: Asia",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "easy",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Turkey",
+            "url": "https://en.wikipedia.org/wiki/Turkey"
+          }
+        },
+        {
+          "id": "bk-a-jz56cu",
+          "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+          "a": [
+            "Chimamanda Ngozi Adichie",
+            "J. R. R. Tolkien",
+            "Stephen Hawking",
+            "Jane Austen"
+          ],
+          "correct": 2,
+          "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "A Brief History of Time",
+            "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+          }
+        },
+        {
+          "id": "bk-t-9j6v0e",
+          "q": "Which of these books was written by Mary Shelley?",
+          "a": [
             "Frankenstein",
-            "The Origin of Species",
-            "Cosmos"
+            "The Alchemist",
+            "The Hobbit",
+            "Pride and Prejudice"
           ],
           "correct": 0,
-          "why": "Chimamanda Ngozi Adichie authored \"Half of a Yellow Sun\".",
+          "why": "Mary Shelley authored \"Frankenstein\".",
           "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "Half of a Yellow Sun",
-            "url": "https://openlibrary.org/search?q=Chimamanda%20Ngozi%20Adichie"
+            "title": "Frankenstein",
+            "url": "https://openlibrary.org/search?q=Mary%20Shelley"
           }
         },
         {
-          "id": "ctry-cap-1m7ttm4",
-          "q": "What is the capital city of Nigeria 🇳🇬?",
+          "id": "ctry-cur-14n16pt",
+          "q": "What currency is used in Mexico 🇲🇽?",
           "a": [
-            "Canberra",
-            "Berlin",
-            "Mexico City",
-            "Abuja"
+            "Mexican peso ($)",
+            "South African rand (R)",
+            "Canadian dollar ($)",
+            "Brazilian real (R$)"
           ],
-          "correct": 3,
-          "why": "Abuja is the capital of Nigeria (Western Africa).",
-          "hint": "Region: Africa",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "easy",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Nigeria",
-            "url": "https://en.wikipedia.org/wiki/Nigeria"
-          }
-        },
-        {
-          "id": "ctry-rev-1gucg5y",
-          "q": "Which country has Mexico City as its capital in North America?",
-          "a": [
-            "Argentina",
-            "New Zealand",
-            "South Africa",
-            "Mexico"
-          ],
-          "correct": 3,
-          "why": "Mexico City is the capital city of Mexico 🇲🇽.",
-          "hint": "Flag: 🇲🇽",
+          "correct": 0,
+          "why": "Mexico uses the Mexican peso ($), and its capital is Mexico City.",
+          "hint": "Located in Americas.",
           "subject": "general",
           "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
             "title": "Mexico",
-            "url": "https://en.wikipedia.org/wiki/Mexico_City"
+            "url": "https://en.wikipedia.org/wiki/Mexico"
           }
         }
       ]
     },
-    "africa": {
-      "date": "2026-12-26",
-      "topic": "africa",
-      "generatedAt": "2026-12-26T05:39:13.062Z",
+    "tech": {
+      "date": "2026-12-27",
+      "topic": "tech",
+      "generatedAt": "2026-12-27T05:29:53.074Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -835,82 +598,178 @@
       ],
       "questions": [
         {
-          "id": "bk-t-1341vm1",
-          "q": "Which of these books was written by Paulo Coelho?",
+          "id": "bk-t-1ihbne5",
+          "q": "Which of these books was written by Carl Sagan?",
           "a": [
-            "The Alchemist",
+            "A Brief History of Time",
+            "Cosmos",
             "Pride and Prejudice",
-            "1984",
-            "A Brief History of Time"
+            "The Origin of Species"
           ],
-          "correct": 0,
-          "why": "Paulo Coelho authored \"The Alchemist\".",
+          "correct": 1,
+          "why": "Carl Sagan authored \"Cosmos\".",
           "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "The Alchemist",
-            "url": "https://openlibrary.org/search?q=Paulo%20Coelho"
+            "title": "Cosmos",
+            "url": "https://openlibrary.org/search?q=Carl%20Sagan"
           }
         },
         {
-          "id": "bk-a-15yxwz",
-          "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
+          "id": "bk-t-19uhrtc",
+          "q": "Which of these books was written by Charles Darwin?",
           "a": [
-            "Jane Austen",
-            "Mary Shelley",
-            "Gabriel García Márquez",
-            "Paulo Coelho"
+            "The Origin of Species",
+            "Pride and Prejudice",
+            "1984",
+            "Cosmos"
           ],
-          "correct": 2,
-          "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+          "correct": 0,
+          "why": "Charles Darwin authored \"The Origin of Species\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+          }
+        },
+        {
+          "id": "bk-a-bxwr1o",
+          "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+          "a": [
+            "Gabriel García Márquez",
+            "Chimamanda Ngozi Adichie",
+            "Stephen Hawking",
+            "Yuval Noah Harari"
+          ],
+          "correct": 1,
+          "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "One Hundred Years of Solitude",
-            "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
+            "title": "Half of a Yellow Sun",
+            "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
           }
         },
         {
-          "id": "ctry-rev-jsh15s",
-          "q": "Which country has Cairo as its capital in Northern Africa?",
+          "id": "ctry-cur-oalhni",
+          "q": "What currency is used in Australia 🇦🇺?",
           "a": [
-            "Morocco",
-            "Ethiopia",
-            "Senegal",
-            "Egypt"
+            "New Zealand dollar ($)",
+            "Euro (€)",
+            "Australian dollar ($)",
+            "Japanese yen (¥)"
           ],
-          "correct": 3,
-          "why": "Cairo is the capital city of Egypt 🇪🇬.",
-          "hint": "Flag: 🇪🇬",
+          "correct": 2,
+          "why": "Australia uses the Australian dollar ($), and its capital is Canberra.",
+          "hint": "Located in Oceania.",
           "subject": "general",
-          "topic": "africa",
+          "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
-            "title": "Egypt",
-            "url": "https://en.wikipedia.org/wiki/Cairo"
+            "title": "Australia",
+            "url": "https://en.wikipedia.org/wiki/Australia"
+          }
+        },
+        {
+          "id": "ctry-rev-1a6k398",
+          "q": "Which country has Abuja as its capital in Western Africa?",
+          "a": [
+            "New Zealand",
+            "Japan",
+            "Nigeria",
+            "France"
+          ],
+          "correct": 2,
+          "why": "Abuja is the capital city of Nigeria 🇳🇬.",
+          "hint": "Flag: 🇳🇬",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Nigeria",
+            "url": "https://en.wikipedia.org/wiki/Abuja"
+          }
+        }
+      ]
+    },
+    "nature": {
+      "date": "2026-12-27",
+      "topic": "nature",
+      "generatedAt": "2026-12-27T05:29:53.074Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+      "sources": [
+        "Offline World & Library Reference"
+      ],
+      "questions": [
+        {
+          "id": "bk-a-j9o3cd",
+          "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+          "a": [
+            "Stephen Hawking",
+            "J. R. R. Tolkien",
+            "Chimamanda Ngozi Adichie",
+            "Charles Darwin"
+          ],
+          "correct": 3,
+          "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
+          }
+        },
+        {
+          "id": "bk-t-1ahf533",
+          "q": "Which of these books was written by Jane Austen?",
+          "a": [
+            "Frankenstein",
+            "Cosmos",
+            "Pride and Prejudice",
+            "A Brief History of Time"
+          ],
+          "correct": 2,
+          "why": "Jane Austen authored \"Pride and Prejudice\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "Pride and Prejudice",
+            "url": "https://openlibrary.org/search?q=Jane%20Austen"
           }
         },
         {
           "id": "ctry-cap-j5wux",
           "q": "What is the capital city of Morocco 🇲🇦?",
           "a": [
-            "Kigali",
-            "Cairo",
-            "Abuja",
-            "Rabat"
+            "Rabat",
+            "Mexico City",
+            "Wellington",
+            "Bern"
           ],
-          "correct": 3,
+          "correct": 0,
           "why": "Rabat is the capital of Morocco (Northern Africa).",
           "hint": "Region: Africa",
           "subject": "general",
-          "topic": "africa",
+          "topic": "geography",
           "difficulty": "easy",
           "source": {
             "label": "World Countries / Wikipedia",
@@ -919,24 +778,162 @@
           }
         },
         {
-          "id": "ctry-cap-m31fqc",
-          "q": "What is the capital city of Senegal 🇸🇳?",
+          "id": "ctry-rev-1a6k398",
+          "q": "Which country has Abuja as its capital in Western Africa?",
           "a": [
-            "Nairobi",
-            "Dakar",
-            "Dodoma",
-            "Abuja"
+            "Nigeria",
+            "Senegal",
+            "Rwanda",
+            "Ethiopia"
           ],
-          "correct": 1,
-          "why": "Dakar is the capital of Senegal (Western Africa).",
+          "correct": 0,
+          "why": "Abuja is the capital city of Nigeria 🇳🇬.",
+          "hint": "Flag: 🇳🇬",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Nigeria",
+            "url": "https://en.wikipedia.org/wiki/Abuja"
+          }
+        },
+        {
+          "id": "bk-t-9j6v0e",
+          "q": "Which of these books was written by Mary Shelley?",
+          "a": [
+            "The Origin of Species",
+            "One Hundred Years of Solitude",
+            "Frankenstein",
+            "The Alchemist"
+          ],
+          "correct": 2,
+          "why": "Mary Shelley authored \"Frankenstein\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "Frankenstein",
+            "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+          }
+        }
+      ]
+    },
+    "africa": {
+      "date": "2026-12-27",
+      "topic": "africa",
+      "generatedAt": "2026-12-27T05:29:53.075Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+      "sources": [
+        "Offline World & Library Reference"
+      ],
+      "questions": [
+        {
+          "id": "bk-t-grx32h",
+          "q": "Which of these books was written by Gabriel García Márquez?",
+          "a": [
+            "One Hundred Years of Solitude",
+            "Cosmos",
+            "Half of a Yellow Sun",
+            "Pride and Prejudice"
+          ],
+          "correct": 0,
+          "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "One Hundred Years of Solitude",
+            "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+          }
+        },
+        {
+          "id": "bk-t-oemq5c",
+          "q": "Which of these books was written by J. R. R. Tolkien?",
+          "a": [
+            "The Hobbit",
+            "A Brief History of Time",
+            "1984",
+            "Pride and Prejudice"
+          ],
+          "correct": 0,
+          "why": "J. R. R. Tolkien authored \"The Hobbit\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Hobbit",
+            "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
+          }
+        },
+        {
+          "id": "ctry-cap-1ckcs88",
+          "q": "What is the capital city of South Africa 🇿🇦?",
+          "a": [
+            "Dakar",
+            "Rabat",
+            "Cairo",
+            "Pretoria"
+          ],
+          "correct": 3,
+          "why": "Pretoria is the capital of South Africa (Southern Africa).",
           "hint": "Region: Africa",
           "subject": "general",
           "topic": "africa",
           "difficulty": "easy",
           "source": {
             "label": "World Countries / Wikipedia",
-            "title": "Senegal",
-            "url": "https://en.wikipedia.org/wiki/Senegal"
+            "title": "South Africa",
+            "url": "https://en.wikipedia.org/wiki/South_Africa"
+          }
+        },
+        {
+          "id": "ctry-rev-1avyhoy",
+          "q": "Which country has Kigali as its capital in Eastern Africa?",
+          "a": [
+            "Rwanda",
+            "South Africa",
+            "Morocco",
+            "Ethiopia"
+          ],
+          "correct": 0,
+          "why": "Kigali is the capital city of Rwanda 🇷🇼.",
+          "hint": "Flag: 🇷🇼",
+          "subject": "general",
+          "topic": "africa",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Rwanda",
+            "url": "https://en.wikipedia.org/wiki/Kigali"
+          }
+        },
+        {
+          "id": "ctry-cur-zf7h5r",
+          "q": "What currency is used in Ghana 🇬🇭?",
+          "a": [
+            "Ethiopian birr (Br)",
+            "West African CFA franc",
+            "Rwandan franc (RF)",
+            "Ghanaian cedi (₵)"
+          ],
+          "correct": 3,
+          "why": "Ghana uses the Ghanaian cedi (₵), and its capital is Accra.",
+          "hint": "Located in Africa.",
+          "subject": "general",
+          "topic": "africa",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Ghana",
+            "url": "https://en.wikipedia.org/wiki/Ghana"
           }
         }
       ]
