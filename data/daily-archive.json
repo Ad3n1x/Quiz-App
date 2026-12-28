@@ -1,7 +1,951 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T05:29:53.077Z",
+  "updatedAt": "2026-12-28T05:59:31.390Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2026-12-28",
+      "generatedAt": "2026-12-28T05:59:31.389Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "Wikipedia On This Day",
+        "Open Trivia DB",
+        "REST Countries (24+ nations)",
+        "Open Library",
+        "Wikipedia Live"
+      ],
+      "mixed": {
+        "date": "2026-12-28",
+        "topic": "mixed",
+        "generatedAt": "2026-12-28T05:59:26.929Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "Wikipedia On This Day",
+          "Open Trivia DB",
+          "REST Countries (24+ nations)",
+          "Open Library",
+          "Wikipedia Live"
+        ],
+        "questions": [
+          {
+            "id": "wiki-br-1228-gjod17",
+            "q": "Born on December 28 — in what year was Benny Agbayani born? (Benny Agbayani, American baseball player)",
+            "a": [
+              "1926",
+              "1943",
+              "1979",
+              "1971"
+            ],
+            "correct": 3,
+            "why": "Benny Agbayani was born in 1971. Benny Agbayani, American baseball player",
+            "hint": "Featured on Wikipedia Born On This Day (December 28).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Benny Agbayani",
+              "url": "https://en.wikipedia.org/wiki/Benny_Agbayani"
+            }
+          },
+          {
+            "id": "wiki-otd-1228-1944-1pw4lf9",
+            "q": "On December 28, in which year did this happen: \"Maurice Richard becomes the first player to score eight points in one game of NHL ice hockey.\"?",
+            "a": [
+              "2014",
+              "1885",
+              "1902",
+              "1944"
+            ],
+            "correct": 3,
+            "why": "Maurice Richard becomes the first player to score eight points in one game of NHL ice hockey. (1944).",
+            "hint": "This real historical event happened on December 28.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Maurice Richard",
+              "url": "https://en.wikipedia.org/wiki/Maurice_Richard"
+            }
+          },
+          {
+            "id": "wiki-otd-1228-2014-fftszh",
+            "q": "On December 28, in which year did this happen: \"Indonesia AirAsia Flight 8501 crashes into the Karimata Strait en route from Surabaya to Singapore, killing all 162 people…\"?",
+            "a": [
+              "2014",
+              "1967",
+              "1956",
+              "1958"
+            ],
+            "correct": 0,
+            "why": "Indonesia AirAsia Flight 8501 crashes into the Karimata Strait en route from Surabaya to Singapore, killing all 162 people aboard. (2014).",
+            "hint": "This real historical event happened on December 28.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Indonesia AirAsia Flight 8501",
+              "url": "https://en.wikipedia.org/wiki/Indonesia_AirAsia_Flight_8501"
+            }
+          },
+          {
+            "id": "wiki-br-1228-sawg1r",
+            "q": "Born on December 28 — in what year was Martin Kaymer born? (Martin Kaymer, German golfer)",
+            "a": [
+              "1984",
+              "1962",
+              "1980",
+              "1950"
+            ],
+            "correct": 0,
+            "why": "Martin Kaymer was born in 1984. Martin Kaymer, German golfer",
+            "hint": "Featured on Wikipedia Born On This Day (December 28).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Martin Kaymer",
+              "url": "https://en.wikipedia.org/wiki/Martin_Kaymer"
+            }
+          },
+          {
+            "id": "wiki-otd-ent-1228-sg7cdi",
+            "q": "On this day in 1688, which historical topic is linked to: \"William III of Orange enters London with a Dutch army during the 1688 invasion of England.\"?",
+            "a": [
+              "William III of England",
+              "United States",
+              "Chin Peng",
+              "Deportation of the Kalmyks"
+            ],
+            "correct": 0,
+            "why": "William III of Orange enters London with a Dutch army during the 1688 invasion of England.",
+            "hint": "Focus on the main person, place, or event described.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "William III of England",
+              "url": "https://en.wikipedia.org/wiki/William_III_of_England"
+            }
+          },
+          {
+            "id": "wiki-otd-1228-2014-1ffm648",
+            "q": "On December 28, in which year did this happen: \"Nine people die and another 19 are reported missing, when the MS Norman Atlantic catches fire in the Strait of Otranto, in…\"?",
+            "a": [
+              "1958",
+              "1967",
+              "2014",
+              "2025"
+            ],
+            "correct": 2,
+            "why": "Nine people die and another 19 are reported missing, when the MS Norman Atlantic catches fire in the Strait of Otranto, in the Adriatic Sea, in Italian waters. (2014).",
+            "hint": "This real historical event happened on December 28.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "MS Norman Atlantic",
+              "url": "https://en.wikipedia.org/wiki/MS_Norman_Atlantic"
+            }
+          },
+          {
+            "id": "bk-a-wl3pbu",
+            "q": "Who wrote the book \"Orlando\" (1928)?",
+            "a": [
+              "Spyri, Johanna",
+              "Arthur Conan Doyle",
+              "Virginia Woolf",
+              "Eleanor Hodgman Porter"
+            ],
+            "correct": 2,
+            "why": "\"Orlando\" was written by Virginia Woolf (published 1928).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "Orlando",
+              "url": "https://openlibrary.org/works/OL39360W"
+            }
+          },
+          {
+            "id": "otdb-3uypic",
+            "q": "Where would you find the \"Spanish Steps\"?",
+            "a": [
+              "London, England",
+              "Rome, Italy",
+              "Barcelona, Spain",
+              "Berlin, Germany"
+            ],
+            "correct": 1,
+            "why": "Verified answer: Rome, Italy. Added to your Geography learning notes!",
+            "hint": "Category: Geography · Difficulty: easy",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "Open Trivia DB · Geography",
+              "title": "Read more about Rome, Italy",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Rome%2C%20Italy"
+            }
+          },
+          {
+            "id": "ctry-cap-9y7am8",
+            "q": "What is the capital city of New Zealand 🇳🇿?",
+            "a": [
+              "Nairobi",
+              "Wellington",
+              "Cairo",
+              "Paris"
+            ],
+            "correct": 1,
+            "why": "Wellington is the capital of New Zealand (Australia and New Zealand).",
+            "hint": "Region: Oceania",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "New Zealand",
+              "url": "https://en.wikipedia.org/wiki/New_Zealand"
+            }
+          },
+          {
+            "id": "wiki-otd-1228-1956-1e6fafg",
+            "q": "On December 28, in which year did this happen: \"Chin Peng, David Marshall and Tunku Abdul Rahman meet in Baling, Malaya to try to resolve the Malayan Emergency situation.\"?",
+            "a": [
+              "1902",
+              "1956",
+              "1973",
+              "1943"
+            ],
+            "correct": 1,
+            "why": "Chin Peng, David Marshall and Tunku Abdul Rahman meet in Baling, Malaya to try to resolve the Malayan Emergency situation. (1956).",
+            "hint": "This real historical event happened on December 28.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Chin Peng",
+              "url": "https://en.wikipedia.org/wiki/Chin_Peng"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2026-12-28",
+          "topic": "science",
+          "generatedAt": "2026-12-28T05:59:30.932Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Open Trivia DB"
+          ],
+          "questions": [
+            {
+              "id": "otdb-dvwver",
+              "q": "What stage of development do the majority of eukaryotic cells remain in for most of their life?",
+              "a": [
+                "Telophase",
+                "Interphase",
+                "Stasis",
+                "Prophase"
+              ],
+              "correct": 1,
+              "why": "Verified answer: Interphase. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: medium",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about Interphase",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Interphase"
+              }
+            },
+            {
+              "id": "otdb-1h7fmz9",
+              "q": "What does LASER stand for?",
+              "a": [
+                "Light amplification by stimulated emission of radiation",
+                "Lite analysing by stereo ecorazer",
+                "Life antimatter by standing entry of range",
+                "Light amplifier by standby energy of radio"
+              ],
+              "correct": 0,
+              "why": "Verified answer: Light amplification by stimulated emission of radiation. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: easy",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "easy",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about Light amplification by stimulated emission of radiation",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Light%20amplification%20by%20stimulated%20emission%20of%20radiation"
+              }
+            },
+            {
+              "id": "otdb-17oqnk",
+              "q": "Which of the following is the oldest of these computers by release date?",
+              "a": [
+                "Commodore 64",
+                "TRS-80",
+                "ZX Spectrum",
+                "Apple 3"
+              ],
+              "correct": 1,
+              "why": "Verified answer: TRS-80. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: hard",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about TRS-80",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=TRS-80"
+              }
+            },
+            {
+              "id": "otdb-w554l9",
+              "q": "Which is the longest bone in the human body?",
+              "a": [
+                "Femur",
+                "Ulna",
+                "Scapula",
+                "Fibula"
+              ],
+              "correct": 0,
+              "why": "Verified answer: Femur. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: easy",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "easy",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about Femur",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Femur"
+              }
+            },
+            {
+              "id": "otdb-4ysb53",
+              "q": "Which of the following is a personal computer made by the Japanese company Fujitsu?",
+              "a": [
+                "PC-9801",
+                "MSX",
+                "Xmillennium",
+                "FM-7"
+              ],
+              "correct": 3,
+              "why": "Verified answer: FM-7. Added to your Science: Computers learning notes!",
+              "hint": "Category: Science: Computers · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Computers",
+                "title": "Read more about FM-7",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=FM-7"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2026-12-28",
+          "topic": "history",
+          "generatedAt": "2026-12-28T05:59:31.387Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia On This Day",
+            "Wikipedia Live"
+          ],
+          "questions": [
+            {
+              "id": "wiki-br-1228-1qkx9n7",
+              "q": "Born on December 28 — in what year was Pops Staples born? (Pops Staples, American singer-songwriter and guitarist (died 2000))",
+              "a": [
+                "1941",
+                "1914",
+                "1929",
+                "1902"
+              ],
+              "correct": 1,
+              "why": "Pops Staples was born in 1914. Pops Staples, American singer-songwriter and guitarist (died 2000)",
+              "hint": "Featured on Wikipedia Born On This Day (December 28).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Pops Staples",
+                "url": "https://en.wikipedia.org/wiki/Pops_Staples"
+              }
+            },
+            {
+              "id": "wiki-otd-1228-1973-lcf28u",
+              "q": "On December 28, in which year did this happen: \"The United States Endangered Species Act is signed into law by President Richard Nixon.\"?",
+              "a": [
+                "1944",
+                "1973",
+                "1912",
+                "2014"
+              ],
+              "correct": 1,
+              "why": "The United States Endangered Species Act is signed into law by President Richard Nixon. (1973).",
+              "hint": "This real historical event happened on December 28.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "United States",
+                "url": "https://en.wikipedia.org/wiki/United_States"
+              }
+            },
+            {
+              "id": "wiki-br-1228-10ah72k",
+              "q": "Born on December 28 — in what year was Intikhab Alam born? (Intikhab Alam, Indian-Pakistani cricketer and coach)",
+              "a": [
+                "1933",
+                "1914",
+                "1956",
+                "1941"
+              ],
+              "correct": 3,
+              "why": "Intikhab Alam was born in 1941. Intikhab Alam, Indian-Pakistani cricketer and coach",
+              "hint": "Featured on Wikipedia Born On This Day (December 28).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Intikhab Alam",
+                "url": "https://en.wikipedia.org/wiki/Intikhab_Alam"
+              }
+            },
+            {
+              "id": "wiki-otd-1228-1912-3b7pa0",
+              "q": "On December 28, in which year did this happen: \"The first municipally owned streetcars take to the streets in San Francisco.\"?",
+              "a": [
+                "1941",
+                "1912",
+                "1944",
+                "1948"
+              ],
+              "correct": 1,
+              "why": "The first municipally owned streetcars take to the streets in San Francisco. (1912).",
+              "hint": "This real historical event happened on December 28.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "San Francisco Municipal Railway",
+                "url": "https://en.wikipedia.org/wiki/San_Francisco_Municipal_Railway"
+              }
+            },
+            {
+              "id": "wiki-otd-1228-2025-5sbobw",
+              "q": "On December 28, in which year did this happen: \"Unrest in the form of mass protests erupt across Iran, the largest uprising in the country since the Iranian Revolution.\"?",
+              "a": [
+                "1973",
+                "2019",
+                "2025",
+                "1989"
+              ],
+              "correct": 2,
+              "why": "Unrest in the form of mass protests erupt across Iran, the largest uprising in the country since the Iranian Revolution. (2025).",
+              "hint": "This real historical event happened on December 28.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "2025–2026 Iranian protests",
+                "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iranian_protests"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2026-12-28",
+          "topic": "geography",
+          "generatedAt": "2026-12-28T05:59:31.388Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-1cc9iuf",
+              "q": "Who wrote the book \"Pride and Prejudice\" (1813)?",
+              "a": [
+                "Charles Darwin",
+                "J. R. R. Tolkien",
+                "Carl Sagan",
+                "Jane Austen"
+              ],
+              "correct": 3,
+              "why": "\"Pride and Prejudice\" was written by Jane Austen (published 1813).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Pride and Prejudice",
+                "url": "https://openlibrary.org/search?q=Pride%20and%20Prejudice"
+              }
+            },
+            {
+              "id": "ctry-rev-nx1cxq",
+              "q": "Which country has Buenos Aires as its capital in South America?",
+              "a": [
+                "Egypt",
+                "Germany",
+                "India",
+                "Argentina"
+              ],
+              "correct": 3,
+              "why": "Buenos Aires is the capital city of Argentina 🇦🇷.",
+              "hint": "Flag: 🇦🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Argentina",
+                "url": "https://en.wikipedia.org/wiki/Buenos_Aires"
+              }
+            },
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "A Brief History of Time",
+                "The Alchemist",
+                "The Origin of Species",
+                "Frankenstein"
+              ],
+              "correct": 2,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            },
+            {
+              "id": "bk-a-bxwr1o",
+              "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+              "a": [
+                "Chimamanda Ngozi Adichie",
+                "Stephen Hawking",
+                "George Orwell",
+                "Paulo Coelho"
+              ],
+              "correct": 0,
+              "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+              }
+            },
+            {
+              "id": "ctry-rev-rz5xfg",
+              "q": "Which country has New Delhi as its capital in Southern Asia?",
+              "a": [
+                "Egypt",
+                "Germany",
+                "India",
+                "Ghana"
+              ],
+              "correct": 2,
+              "why": "New Delhi is the capital city of India 🇮🇳.",
+              "hint": "Flag: 🇮🇳",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "India",
+                "url": "https://en.wikipedia.org/wiki/New_Delhi"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2026-12-28",
+          "topic": "tech",
+          "generatedAt": "2026-12-28T05:59:31.388Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-1oxh0hj",
+              "q": "What currency is used in India 🇮🇳?",
+              "a": [
+                "Kenyan shilling (KSh)",
+                "Brazilian real (R$)",
+                "Ethiopian birr (Br)",
+                "Indian rupee (₹)"
+              ],
+              "correct": 3,
+              "why": "India uses the Indian rupee (₹), and its capital is New Delhi.",
+              "hint": "Located in Asia.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "India",
+                "url": "https://en.wikipedia.org/wiki/India"
+              }
+            },
+            {
+              "id": "ctry-cap-38tzan",
+              "q": "What is the capital city of Turkey 🇹🇷?",
+              "a": [
+                "Berlin",
+                "Seoul",
+                "Mexico City",
+                "Ankara"
+              ],
+              "correct": 3,
+              "why": "Ankara is the capital of Turkey (Western Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Turkey",
+                "url": "https://en.wikipedia.org/wiki/Turkey"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "Frankenstein",
+                "1984",
+                "The Origin of Species",
+                "Pride and Prejudice"
+              ],
+              "correct": 0,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            },
+            {
+              "id": "ctry-rev-1j92i7i",
+              "q": "Which country has Berlin as its capital in Western Europe?",
+              "a": [
+                "Germany",
+                "Morocco",
+                "Senegal",
+                "Brazil"
+              ],
+              "correct": 0,
+              "why": "Berlin is the capital city of Germany 🇩🇪.",
+              "hint": "Flag: 🇩🇪",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Germany",
+                "url": "https://en.wikipedia.org/wiki/Berlin"
+              }
+            },
+            {
+              "id": "bk-t-grx32h",
+              "q": "Which of these books was written by Gabriel García Márquez?",
+              "a": [
+                "Pride and Prejudice",
+                "One Hundred Years of Solitude",
+                "Frankenstein",
+                "A Brief History of Time"
+              ],
+              "correct": 1,
+              "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2026-12-28",
+          "topic": "nature",
+          "generatedAt": "2026-12-28T05:59:31.388Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cap-s9z0ix",
+              "q": "What is the capital city of Australia 🇦🇺?",
+              "a": [
+                "Brasília",
+                "Accra",
+                "Canberra",
+                "Dakar"
+              ],
+              "correct": 2,
+              "why": "Canberra is the capital of Australia (Australia and New Zealand).",
+              "hint": "Region: Oceania",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Australia",
+                "url": "https://en.wikipedia.org/wiki/Australia"
+              }
+            },
+            {
+              "id": "ctry-rev-jb9dju",
+              "q": "Which country has Bern as its capital in Western Europe?",
+              "a": [
+                "Senegal",
+                "Switzerland",
+                "Canada",
+                "South Korea"
+              ],
+              "correct": 1,
+              "why": "Bern is the capital city of Switzerland 🇨🇭.",
+              "hint": "Flag: 🇨🇭",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Switzerland",
+                "url": "https://en.wikipedia.org/wiki/Bern"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "The Origin of Species",
+                "Frankenstein",
+                "One Hundred Years of Solitude",
+                "Cosmos"
+              ],
+              "correct": 1,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            },
+            {
+              "id": "bk-a-oau4fw",
+              "q": "Who wrote the book \"The Alchemist\" (1988)?",
+              "a": [
+                "Carl Sagan",
+                "Jane Austen",
+                "Paulo Coelho",
+                "George Orwell"
+              ],
+              "correct": 2,
+              "why": "\"The Alchemist\" was written by Paulo Coelho (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Alchemist",
+                "url": "https://openlibrary.org/search?q=The%20Alchemist"
+              }
+            },
+            {
+              "id": "ctry-cap-cabrx2",
+              "q": "What is the capital city of Mexico 🇲🇽?",
+              "a": [
+                "Mexico City",
+                "Ankara",
+                "Abuja",
+                "Cairo"
+              ],
+              "correct": 0,
+              "why": "Mexico City is the capital of Mexico (North America).",
+              "hint": "Region: Americas",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Mexico",
+                "url": "https://en.wikipedia.org/wiki/Mexico"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2026-12-28",
+          "topic": "africa",
+          "generatedAt": "2026-12-28T05:59:31.389Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-83r4c7",
+              "q": "What currency is used in Nigeria 🇳🇬?",
+              "a": [
+                "South African rand (R)",
+                "Ghanaian cedi (₵)",
+                "Kenyan shilling (KSh)",
+                "Nigerian naira (₦)"
+              ],
+              "correct": 3,
+              "why": "Nigeria uses the Nigerian naira (₦), and its capital is Abuja.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Nigeria",
+                "url": "https://en.wikipedia.org/wiki/Nigeria"
+              }
+            },
+            {
+              "id": "bk-t-grx32h",
+              "q": "Which of these books was written by Gabriel García Márquez?",
+              "a": [
+                "One Hundred Years of Solitude",
+                "The Alchemist",
+                "Frankenstein",
+                "Sapiens: A Brief History of Humankind"
+              ],
+              "correct": 0,
+              "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+              }
+            },
+            {
+              "id": "bk-a-bxwr1o",
+              "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+              "a": [
+                "J. R. R. Tolkien",
+                "Chimamanda Ngozi Adichie",
+                "Charles Darwin",
+                "Jane Austen"
+              ],
+              "correct": 1,
+              "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+              }
+            },
+            {
+              "id": "ctry-rev-1avyhoy",
+              "q": "Which country has Kigali as its capital in Eastern Africa?",
+              "a": [
+                "Tanzania",
+                "Rwanda",
+                "Kenya",
+                "Ethiopia"
+              ],
+              "correct": 1,
+              "why": "Kigali is the capital city of Rwanda 🇷🇼.",
+              "hint": "Flag: 🇷🇼",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Rwanda",
+                "url": "https://en.wikipedia.org/wiki/Kigali"
+              }
+            },
+            {
+              "id": "ctry-cap-j5wux",
+              "q": "What is the capital city of Morocco 🇲🇦?",
+              "a": [
+                "Dakar",
+                "Nairobi",
+                "Dodoma",
+                "Rabat"
+              ],
+              "correct": 3,
+              "why": "Rabat is the capital of Morocco (Northern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Morocco",
+                "url": "https://en.wikipedia.org/wiki/Morocco"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2026-12-27",
