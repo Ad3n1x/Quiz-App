@@ -1,364 +1,364 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-29",
-  "generatedAt": "2026-12-29T06:56:17.635Z",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T05:59:23.510Z",
   "worker": "qz-daily-internet-worker",
   "sources": [
-    "Open Trivia DB",
-    "REST Countries (24+ nations)",
+    "Wikipedia On This Day",
     "Wikipedia Live",
+    "REST Countries (24+ nations)",
     "Open Library",
-    "Wikipedia On This Day"
+    "Open Trivia DB"
   ],
   "mixed": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "topic": "mixed",
-    "generatedAt": "2026-12-29T06:56:11.825Z",
+    "generatedAt": "2026-12-30T05:59:18.892Z",
     "mode": "live-web",
     "offlineNotice": "",
     "sources": [
-      "Open Trivia DB",
-      "REST Countries (24+ nations)",
+      "Wikipedia On This Day",
       "Wikipedia Live",
+      "REST Countries (24+ nations)",
       "Open Library",
-      "Wikipedia On This Day"
+      "Open Trivia DB"
     ],
     "questions": [
       {
-        "id": "wiki-disc-mixed-llt100",
-        "q": "Which topic matches this real Wikipedia summary: \"Micklethwaite is a surname. Notable people with the surname include: F. W. Micklethwaite, (1849–1925), Canadian photographer Sir John Micklethwaite, (1612–1682), Eng\"?",
+        "id": "otdb-f0bmri",
+        "q": "In \"Overwatch\", Coalescence is the name for the ultimate of which hero?",
         "a": [
-          "Rodel Mayol",
-          "Micklethwaite (surname)",
-          "Sverre N. Omdahl",
-          "Conradine Birgitte Dunker"
+          "Torbjorn",
+          "Symmetra",
+          "Moira",
+          "Zenyatta"
         ],
-        "correct": 1,
-        "why": "Micklethwaite is a surname. Notable people with the surname include: F. W. Micklethwaite, (1849–1925), Canadian photographer Sir John Micklethwaite, (1612–1682), English physician John Thomas Micklethwaite, (1843–1906), English architect Joseph Micklethwaite,",
-        "hint": "Pay attention to the key details in the sentence.",
+        "correct": 2,
+        "why": "Verified answer: Moira. Added to your Entertainment: Video Games learning notes!",
+        "hint": "Category: Entertainment: Video Games · Difficulty: medium",
         "subject": "general",
-        "topic": "world",
+        "topic": "entertainment-video-games",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia Live",
-          "title": "Micklethwaite (surname)",
-          "url": "https://en.wikipedia.org/wiki/Micklethwaite_(surname)"
+          "label": "Open Trivia DB · Entertainment: Video Games",
+          "title": "Read more about Moira",
+          "url": "https://en.wikipedia.org/wiki/Special:Search?search=Moira"
         }
       },
       {
-        "id": "wiki-otd-1229-1845-1bouzbk",
-        "q": "On December 29, in which year did this happen: \"The United States annexes the Republic of Texas and admits it as the 28th state.\"?",
+        "id": "otdb-ip06r3",
+        "q": "Of the following space shooter games, which came out first?",
         "a": [
-          "1876",
-          "1913",
-          "1857",
-          "1845"
+          "Sinistar",
+          "Space Invaders",
+          "Galaga",
+          "Galaxian"
         ],
-        "correct": 3,
-        "why": "The United States annexes the Republic of Texas and admits it as the 28th state. (1845).",
-        "hint": "This real historical event happened on December 29.",
+        "correct": 1,
+        "why": "Verified answer: Space Invaders. Added to your Entertainment: Video Games learning notes!",
+        "hint": "Category: Entertainment: Video Games · Difficulty: medium",
+        "subject": "general",
+        "topic": "entertainment-video-games",
+        "difficulty": "medium",
+        "source": {
+          "label": "Open Trivia DB · Entertainment: Video Games",
+          "title": "Read more about Space Invaders",
+          "url": "https://en.wikipedia.org/wiki/Special:Search?search=Space%20Invaders"
+        }
+      },
+      {
+        "id": "wiki-otd-1230-1922-1flz4sx",
+        "q": "On December 30, in which year did this happen: \"The Union of Soviet Socialist Republics (USSR) is formed.\"?",
+        "a": [
+          "1890",
+          "1922",
+          "1935",
+          "1902"
+        ],
+        "correct": 1,
+        "why": "The Union of Soviet Socialist Republics (USSR) is formed. (1922).",
+        "hint": "This real historical event happened on December 30.",
         "subject": "general",
         "topic": "history",
         "difficulty": "medium",
         "source": {
           "label": "Wikipedia · On This Day",
-          "title": "Texas annexation",
-          "url": "https://en.wikipedia.org/wiki/Texas_annexation"
+          "title": "Soviet Union",
+          "url": "https://en.wikipedia.org/wiki/Soviet_Union"
         }
       },
       {
-        "id": "wiki-cloze-mixed-nkio09",
-        "q": "Complete this live Wikipedia fact: \"_____ (lit. 'Upside Down') is a 2011 Venezuelan film directed by Alejandro García Wiedemann, best known for directing “Plan B”. This film is characterized bec\"",
+        "id": "wiki-otd-1230-1947-lzinix",
+        "q": "On December 30, in which year did this happen: \"Cold War: King Michael I of Romania is forced to abdicate by the Soviet Union-backed Communist government of Romania.\"?",
         "a": [
-          "Conradine Birgitte Dunker",
-          "Rodel Mayol",
-          "Sverre N. Omdahl",
-          "Patas Arriba"
-        ],
-        "correct": 3,
-        "why": "Patas arriba (lit. 'Upside Down') is a 2011 Venezuelan film directed by Alejandro García Wiedemann, best known for directing “Plan B”. This film is characterized because the main setting is the El Ávila National Park. It was winner of the 2012 Venezuelan Film",
-        "hint": "Look closely at the subject described in the sentence.",
-        "subject": "general",
-        "topic": "world",
-        "difficulty": "easy",
-        "source": {
-          "label": "Wikipedia Live",
-          "title": "Patas Arriba",
-          "url": "https://en.wikipedia.org/wiki/Patas_Arriba"
-        }
-      },
-      {
-        "id": "ctry-cap-1m7ttm4",
-        "q": "What is the capital city of Nigeria 🇳🇬?",
-        "a": [
-          "Rabat",
-          "Abuja",
-          "Dodoma",
-          "Ottawa"
+          "1935",
+          "1947",
+          "1970",
+          "1927"
         ],
         "correct": 1,
-        "why": "Abuja is the capital of Nigeria (Western Africa).",
-        "hint": "Region: Africa",
-        "subject": "general",
-        "topic": "geography",
-        "difficulty": "easy",
-        "source": {
-          "label": "World Countries / Wikipedia",
-          "title": "Nigeria",
-          "url": "https://en.wikipedia.org/wiki/Nigeria"
-        }
-      },
-      {
-        "id": "ctry-rev-hqbak3",
-        "q": "Which country has Nairobi as its capital in Eastern Africa?",
-        "a": [
-          "Kenya",
-          "Australia",
-          "Morocco",
-          "South Korea"
-        ],
-        "correct": 0,
-        "why": "Nairobi is the capital city of Kenya 🇰🇪.",
-        "hint": "Flag: 🇰🇪",
-        "subject": "general",
-        "topic": "geography",
-        "difficulty": "medium",
-        "source": {
-          "label": "World Countries / Wikipedia",
-          "title": "Kenya",
-          "url": "https://en.wikipedia.org/wiki/Nairobi"
-        }
-      },
-      {
-        "id": "wiki-otd-1229-1989-13e9p3p",
-        "q": "On December 29, in which year did this happen: \"Czech writer, philosopher and dissident Václav Havel is elected the first post-communist President of Czechoslovakia.\"?",
-        "a": [
-          "1998",
-          "1989",
-          "1937",
-          "2006"
-        ],
-        "correct": 1,
-        "why": "Czech writer, philosopher and dissident Václav Havel is elected the first post-communist President of Czechoslovakia. (1989).",
-        "hint": "This real historical event happened on December 29.",
+        "why": "Cold War: King Michael I of Romania is forced to abdicate by the Soviet Union-backed Communist government of Romania. (1947).",
+        "hint": "This real historical event happened on December 30.",
         "subject": "general",
         "topic": "history",
         "difficulty": "medium",
         "source": {
           "label": "Wikipedia · On This Day",
-          "title": "Václav Havel",
-          "url": "https://en.wikipedia.org/wiki/V%C3%A1clav_Havel"
+          "title": "Cold War",
+          "url": "https://en.wikipedia.org/wiki/Cold_War"
         }
       },
       {
-        "id": "bk-t-1fa16x1",
-        "q": "Which of these books was written by H. Rider Haggard?",
+        "id": "wiki-br-1230-1fov78m",
+        "q": "Born on December 30 — in what year was Ben Johnson (Canadian sprinter) born? (Ben Johnson, Jamaican-Canadian sprinter)",
         "a": [
-          "She",
-          "Archimedes and the door of science",
-          "The World's Great Masterpieces",
-          "The Emperor of All Maladies"
+          "1983",
+          "1945",
+          "1961",
+          "1978"
         ],
-        "correct": 0,
-        "why": "H. Rider Haggard authored \"She\".",
-        "hint": "Look for the title matching this author’s era and subject.",
+        "correct": 2,
+        "why": "Ben Johnson (Canadian sprinter) was born in 1961. Ben Johnson, Jamaican-Canadian sprinter",
+        "hint": "Featured on Wikipedia Born On This Day (December 30).",
         "subject": "general",
-        "topic": "culture",
+        "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "Open Library",
-          "title": "She",
-          "url": "https://openlibrary.org/works/OL17453W"
+          "label": "Wikipedia · Born On This Day",
+          "title": "Ben Johnson (Canadian sprinter)",
+          "url": "https://en.wikipedia.org/wiki/Ben_Johnson_(Canadian_sprinter)"
         }
       },
       {
-        "id": "bk-a-1tmafqc",
-        "q": "Who wrote the book \"Steve Jobs\" (2011)?",
+        "id": "wiki-otd-1230-1825-1awcaxz",
+        "q": "On December 30, in which year did this happen: \"The Treaty of St. Louis between the United States and the Shawnee Nation is proclaimed.\"?",
         "a": [
-          "Frank R. Stockton",
-          "Siddhartha Mukherjee",
-          "H. Rider Haggard",
-          "Walter Isaacson"
+          "1825",
+          "1813",
+          "1853",
+          "1816"
+        ],
+        "correct": 0,
+        "why": "The Treaty of St. Louis between the United States and the Shawnee Nation is proclaimed. (1825).",
+        "hint": "This real historical event happened on December 30.",
+        "subject": "general",
+        "topic": "history",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia · On This Day",
+          "title": "Treaty of St. Louis (1825)",
+          "url": "https://en.wikipedia.org/wiki/Treaty_of_St._Louis_(1825)"
+        }
+      },
+      {
+        "id": "wiki-otd-1230-1958-yx9v20",
+        "q": "On December 30, in which year did this happen: \"The Guatemalan Air Force sinks several Mexican fishing boats alleged to have breached maritime borders, killing three and …\"?",
+        "a": [
+          "1958",
+          "1936",
+          "2020",
+          "1927"
+        ],
+        "correct": 0,
+        "why": "The Guatemalan Air Force sinks several Mexican fishing boats alleged to have breached maritime borders, killing three and sparking international tension. (1958).",
+        "hint": "This real historical event happened on December 30.",
+        "subject": "general",
+        "topic": "history",
+        "difficulty": "medium",
+        "source": {
+          "label": "Wikipedia · On This Day",
+          "title": "Guatemalan Air Force",
+          "url": "https://en.wikipedia.org/wiki/Guatemalan_Air_Force"
+        }
+      },
+      {
+        "id": "bk-a-wteabd",
+        "q": "Who wrote the book \"Islands Trilogy\" (2022)?",
+        "a": [
+          "Timothy Findley",
+          "Funmilayo Adegbite",
+          "Maggie O'Farrell",
+          "Murray Pura"
         ],
         "correct": 3,
-        "why": "\"Steve Jobs\" was written by Walter Isaacson (published 2011).",
+        "why": "\"Islands Trilogy\" was written by Murray Pura (published 2022).",
         "hint": "Explore more titles by this author on Open Library.",
         "subject": "general",
         "topic": "culture",
         "difficulty": "medium",
         "source": {
           "label": "Open Library",
-          "title": "Steve Jobs",
-          "url": "https://openlibrary.org/works/OL16085155W"
+          "title": "Islands Trilogy",
+          "url": "https://openlibrary.org/works/OL28710627W"
         }
       },
       {
-        "id": "wiki-otd-1229-1812-b9gz26",
-        "q": "On December 29, in which year did this happen: \"USS Constitution, under the command of Captain William Bainbridge, captures HMS Java off the coast of Brazil after a three…\"?",
+        "id": "wiki-br-1230-6xhupm",
+        "q": "Born on December 30 — in what year was Graham Vick born? (Graham Vick, English director and producer (died 2021))",
         "a": [
-          "1812",
-          "1860",
-          "1835",
-          "1857"
+          "1933",
+          "1984",
+          "1989",
+          "1953"
         ],
-        "correct": 0,
-        "why": "USS Constitution, under the command of Captain William Bainbridge, captures HMS Java off the coast of Brazil after a three-hour battle. (1812).",
-        "hint": "This real historical event happened on December 29.",
+        "correct": 3,
+        "why": "Graham Vick was born in 1953. Graham Vick, English director and producer (died 2021)",
+        "hint": "Featured on Wikipedia Born On This Day (December 30).",
         "subject": "general",
         "topic": "history",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "USS Constitution",
-          "url": "https://en.wikipedia.org/wiki/USS_Constitution"
+          "label": "Wikipedia · Born On This Day",
+          "title": "Graham Vick",
+          "url": "https://en.wikipedia.org/wiki/Graham_Vick"
         }
       },
       {
-        "id": "wiki-otd-1229-1911-6b2egp",
-        "q": "On December 29, in which year did this happen: \"Mongolia gains independence from the Qing dynasty, enthroning 8th Jebtsundamba Khutughtu as Khagan of Mongolia.\"?",
+        "id": "ctry-rev-1g88zxt",
+        "q": "Which country has Rabat as its capital in Northern Africa?",
         "a": [
-          "1911",
-          "1845",
-          "1940",
-          "1860"
+          "Tanzania",
+          "Senegal",
+          "Ghana",
+          "Morocco"
         ],
-        "correct": 0,
-        "why": "Mongolia gains independence from the Qing dynasty, enthroning 8th Jebtsundamba Khutughtu as Khagan of Mongolia. (1911).",
-        "hint": "This real historical event happened on December 29.",
+        "correct": 3,
+        "why": "Rabat is the capital city of Morocco 🇲🇦.",
+        "hint": "Flag: 🇲🇦",
         "subject": "general",
-        "topic": "history",
+        "topic": "geography",
         "difficulty": "medium",
         "source": {
-          "label": "Wikipedia · On This Day",
-          "title": "Mongolia",
-          "url": "https://en.wikipedia.org/wiki/Mongolia"
+          "label": "World Countries / Wikipedia",
+          "title": "Morocco",
+          "url": "https://en.wikipedia.org/wiki/Rabat"
         }
       }
     ]
   },
   "topics": {
     "science": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "topic": "science",
-      "generatedAt": "2026-12-29T06:56:15.829Z",
+      "generatedAt": "2026-12-30T05:59:22.895Z",
       "mode": "live-web",
       "offlineNotice": "",
       "sources": [
-        "Open Trivia DB",
-        "World & Library Facts"
+        "Wikipedia Live",
+        "Open Trivia DB"
       ],
       "questions": [
         {
-          "id": "otdb-1cosglf",
-          "q": "Which of these numbers is closest to the total number of possible states for an army standard Enigma Machine?",
+          "id": "otdb-snhiac",
+          "q": "When was the iPhone released?",
           "a": [
-            "1.58 x 10^18",
-            "1.58 x 10^20",
-            "1.58 x 10^24",
-            "1.58 x 10^22"
+            "2007",
+            "2006",
+            "2005",
+            "2004"
           ],
-          "correct": 1,
-          "why": "Verified answer: 1.58 x 10^20. Added to your Science: Mathematics learning notes!",
-          "hint": "Category: Science: Mathematics · Difficulty: hard",
-          "subject": "physics",
+          "correct": 0,
+          "why": "Verified answer: 2007. Added to your Science: Gadgets learning notes!",
+          "hint": "Category: Science: Gadgets · Difficulty: easy",
+          "subject": "tech",
           "topic": "science",
-          "difficulty": "hard",
+          "difficulty": "easy",
           "source": {
-            "label": "Open Trivia DB · Science: Mathematics",
-            "title": "Read more about 1.58 x 10^20",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=1.58%20x%2010%5E20"
+            "label": "Open Trivia DB · Science: Gadgets",
+            "title": "Read more about 2007",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=2007"
           }
         },
         {
-          "id": "otdb-1g4v79t",
-          "q": "What are the first 6 digits of the number \"Pi\"?",
+          "id": "otdb-11sdxe6",
+          "q": "The term \"battery\" to describe an electrical storage device was coined by?",
           "a": [
-            "3.25812",
-            "3.12423",
-            "3.14159",
-            "3.14169"
+            "Alessandro Volta",
+            "Nikola Tesla",
+            "Benjamin Franklin",
+            "Luigi Galvani"
           ],
           "correct": 2,
-          "why": "Verified answer: 3.14159. Added to your Science: Mathematics learning notes!",
-          "hint": "Category: Science: Mathematics · Difficulty: medium",
-          "subject": "physics",
+          "why": "Verified answer: Benjamin Franklin. Added to your Science: Gadgets learning notes!",
+          "hint": "Category: Science: Gadgets · Difficulty: easy",
+          "subject": "tech",
+          "topic": "science",
+          "difficulty": "easy",
+          "source": {
+            "label": "Open Trivia DB · Science: Gadgets",
+            "title": "Read more about Benjamin Franklin",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Benjamin%20Franklin"
+          }
+        },
+        {
+          "id": "otdb-njhdru",
+          "q": "What are the base station trackers used for the HTC Vive called?",
+          "a": [
+            "Constellation",
+            "Motion",
+            "Lighthouse",
+            "Trackers"
+          ],
+          "correct": 2,
+          "why": "Verified answer: Lighthouse. Added to your Science: Gadgets learning notes!",
+          "hint": "Category: Science: Gadgets · Difficulty: medium",
+          "subject": "tech",
           "topic": "science",
           "difficulty": "medium",
           "source": {
-            "label": "Open Trivia DB · Science: Mathematics",
-            "title": "Read more about 3.14159",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=3.14159"
+            "label": "Open Trivia DB · Science: Gadgets",
+            "title": "Read more about Lighthouse",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Lighthouse"
           }
         },
         {
-          "id": "otdb-ej1es5",
-          "q": "The decimal number 31 in hexadecimal would be what?",
+          "id": "otdb-dhz8yp",
+          "q": "Which of the following is not a type of computer mouse?",
           "a": [
-            "3D",
-            "1B",
-            "1F",
-            "2E"
-          ],
-          "correct": 2,
-          "why": "Verified answer: 1F. Added to your Science: Mathematics learning notes!",
-          "hint": "Category: Science: Mathematics · Difficulty: hard",
-          "subject": "physics",
-          "topic": "science",
-          "difficulty": "hard",
-          "source": {
-            "label": "Open Trivia DB · Science: Mathematics",
-            "title": "Read more about 1F",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=1F"
-          }
-        },
-        {
-          "id": "ctry-cap-y6f35m",
-          "q": "What is the capital city of France 🇫🇷?",
-          "a": [
-            "Pretoria",
-            "Brasília",
-            "Berlin",
-            "Paris"
+            "Drum mouse",
+            "Trackball mouse",
+            "Optical mouse",
+            "Smoothie mouse"
           ],
           "correct": 3,
-          "why": "Paris is the capital of France (Western Europe).",
-          "hint": "Region: Europe",
-          "subject": "general",
-          "topic": "geography",
+          "why": "Verified answer: Smoothie mouse. Added to your Science: Gadgets learning notes!",
+          "hint": "Category: Science: Gadgets · Difficulty: easy",
+          "subject": "tech",
+          "topic": "science",
           "difficulty": "easy",
           "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "France",
-            "url": "https://en.wikipedia.org/wiki/France"
+            "label": "Open Trivia DB · Science: Gadgets",
+            "title": "Read more about Smoothie mouse",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Smoothie%20mouse"
           }
         },
         {
-          "id": "otdb-1opkt2p",
-          "q": "What is the name of a nine sided polygon?",
+          "id": "wiki-cloze-science-1vq5ezq",
+          "q": "Complete this live Wikipedia fact: \"The _____ (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective).\"",
           "a": [
-            "Nonagon",
-            "Hexagon",
-            "Heptagon",
-            "Octagon"
+            "Bipolar nebula",
+            "Tarantula Nebula",
+            "Coalsack Nebula",
+            "Lagoon Nebula"
           ],
-          "correct": 0,
-          "why": "Verified answer: Nonagon. Added to your Science: Mathematics learning notes!",
-          "hint": "Category: Science: Mathematics · Difficulty: easy",
+          "correct": 1,
+          "why": "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective). The nebula is named for the arrangement of its bright, glowing gas filaments and dusty tendril",
+          "hint": "Look closely at the subject described in the sentence.",
           "subject": "physics",
           "topic": "science",
           "difficulty": "easy",
           "source": {
-            "label": "Open Trivia DB · Science: Mathematics",
-            "title": "Read more about Nonagon",
-            "url": "https://en.wikipedia.org/wiki/Special:Search?search=Nonagon"
+            "label": "Wikipedia Live",
+            "title": "Tarantula Nebula",
+            "url": "https://en.wikipedia.org/wiki/Tarantula_Nebula"
           }
         }
       ]
     },
     "history": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "topic": "history",
-      "generatedAt": "2026-12-29T06:56:17.633Z",
+      "generatedAt": "2026-12-30T05:59:23.507Z",
       "mode": "live-web",
       "offlineNotice": "",
       "sources": [
@@ -367,116 +367,116 @@
       ],
       "questions": [
         {
-          "id": "wiki-cloze-history-1ijr3cd",
-          "q": "Complete this live Wikipedia fact: \"_____ (Somali: Degmada Lughaya) is a district of the Awdal region in Somaliland.\"",
+          "id": "wiki-br-1230-5j0kjg",
+          "q": "Born on December 30 — in what year was Gary Chartier born? (Gary Chartier, American philosopher, scholar, and academic)",
           "a": [
-            "Midlands Asian Television",
-            "Eucalyptus misella",
-            "Lughaya District",
-            "Gloucester 27"
-          ],
-          "correct": 2,
-          "why": "Lughaya District (Somali: Degmada Lughaya) is a district of the Awdal region in Somaliland. As of 2005, the Lughaya District had an estimated population of 36,104 residents. As of 2007, Lughaya District's administrative division in Somaliland is C. (A being th",
-          "hint": "Look closely at the subject described in the sentence.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "easy",
-          "source": {
-            "label": "Wikipedia Live",
-            "title": "Lughaya District",
-            "url": "https://en.wikipedia.org/wiki/Lughaya_District"
-          }
-        },
-        {
-          "id": "wiki-cloze-history-1f1fsbg",
-          "q": "Complete this live Wikipedia fact: \"MATV (_____) is a specialist Asian content TV channel based in Wembley, England featuring Indian programming in Hindi, English, Gujarati and Punjabi.\"",
-          "a": [
-            "Lughaya District",
-            "Gloucester 27",
-            "Midlands Asian Television",
-            "Eucalyptus misella"
-          ],
-          "correct": 2,
-          "why": "MATV (Midlands Asian Television) is a specialist Asian content TV channel based in Wembley, England featuring Indian programming in Hindi, English, Gujarati and Punjabi.",
-          "hint": "Look closely at the subject described in the sentence.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "easy",
-          "source": {
-            "label": "Wikipedia Live",
-            "title": "Midlands Asian Television",
-            "url": "https://en.wikipedia.org/wiki/Midlands_Asian_Television"
-          }
-        },
-        {
-          "id": "wiki-cloze-history-fsgbp2",
-          "q": "Complete this live Wikipedia fact: \"_____ is a species of mallee that is endemic to a small area of Western Australia.\"",
-          "a": [
-            "Midlands Asian Television",
-            "Lughaya District",
-            "Eucalyptus misella",
-            "Gloucester 27"
-          ],
-          "correct": 2,
-          "why": "Eucalyptus misella is a species of mallee that is endemic to a small area of Western Australia. It has smooth, greyish bark, narrow oblong to narrow elliptical leaves, flower buds in groups of between seven and eleven, white flowers and flattened spherical fru",
-          "hint": "Look closely at the subject described in the sentence.",
-          "subject": "general",
-          "topic": "history",
-          "difficulty": "easy",
-          "source": {
-            "label": "Wikipedia Live",
-            "title": "Eucalyptus misella",
-            "url": "https://en.wikipedia.org/wiki/Eucalyptus_misella"
-          }
-        },
-        {
-          "id": "wiki-br-1229-1i3o9mo",
-          "q": "Born on December 29 — in what year was Li Bun-hui born? (Li Bun-hui, North Korean table tennis player)",
-          "a": [
-            "1968",
-            "1979",
-            "1936",
-            "1994"
+            "1966",
+            "1954",
+            "1951",
+            "1946"
           ],
           "correct": 0,
-          "why": "Li Bun-hui was born in 1968. Li Bun-hui, North Korean table tennis player",
-          "hint": "Featured on Wikipedia Born On This Day (December 29).",
+          "why": "Gary Chartier was born in 1966. Gary Chartier, American philosopher, scholar, and academic",
+          "hint": "Featured on Wikipedia Born On This Day (December 30).",
           "subject": "general",
           "topic": "history",
           "difficulty": "medium",
           "source": {
             "label": "Wikipedia · Born On This Day",
-            "title": "Li Bun-hui",
-            "url": "https://en.wikipedia.org/wiki/Li_Bun-hui"
+            "title": "Gary Chartier",
+            "url": "https://en.wikipedia.org/wiki/Gary_Chartier"
           }
         },
         {
-          "id": "wiki-otd-1229-2013-15nv23v",
-          "q": "On December 29, in which year did this happen: \"A suicide bomb attack at the Volgograd-1 railway station in the southern Russian city of Volgograd kills at least 18 peopl…\"?",
+          "id": "wiki-br-1230-qwmoc6",
+          "q": "Born on December 30 — in what year was Tony Serra born? (Tony Serra, American criminal defense and civil rights attorney, political activis…)",
           "a": [
-            "2006",
-            "2024",
-            "1975",
-            "2013"
+            "1899",
+            "1967",
+            "1934",
+            "1944"
           ],
-          "correct": 3,
-          "why": "A suicide bomb attack at the Volgograd-1 railway station in the southern Russian city of Volgograd kills at least 18 people and wounds 40 others. (2013).",
-          "hint": "This real historical event happened on December 29.",
+          "correct": 2,
+          "why": "Tony Serra was born in 1934. Tony Serra, American criminal defense and civil rights attorney, political activist and tax resister",
+          "hint": "Featured on Wikipedia Born On This Day (December 30).",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia · Born On This Day",
+            "title": "Tony Serra",
+            "url": "https://en.wikipedia.org/wiki/Tony_Serra"
+          }
+        },
+        {
+          "id": "wiki-disc-history-11s6f8j",
+          "q": "Which topic matches this real Wikipedia summary: \"Aššur-šaddûni or -šaduni, inscribed maš-šur-KUR-ú-ni or [maš-šur-K]UR-u-ni and meaning “(the god) Aššur (is) our mountain,” was the ruler of Assyria for just \"one co\"?",
+          "a": [
+            "WHI3",
+            "Ashur-shaduni",
+            "Chatsworth, Zimbabwe",
+            "Mike Posma"
+          ],
+          "correct": 1,
+          "why": "Aššur-šaddûni or -šaduni, inscribed maš-šur-KUR-ú-ni or [maš-šur-K]UR-u-ni and meaning “(the god) Aššur (is) our mountain,” was the ruler of Assyria for just \"one complete month\" (1 UTU UD.MEŠ-te) during the 15th century BC, the 64th to appear on the Assyrian",
+          "hint": "Pay attention to the key details in the sentence.",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia Live",
+            "title": "Ashur-shaduni",
+            "url": "https://en.wikipedia.org/wiki/Ashur-shaduni"
+          }
+        },
+        {
+          "id": "wiki-otd-1230-1897-lkjh1r",
+          "q": "On December 30, in which year did this happen: \"The British Colony of Natal annexes Zululand.\"?",
+          "a": [
+            "1897",
+            "1890",
+            "1952",
+            "1936"
+          ],
+          "correct": 0,
+          "why": "The British Colony of Natal annexes Zululand. (1897).",
+          "hint": "This real historical event happened on December 30.",
           "subject": "general",
           "topic": "history",
           "difficulty": "medium",
           "source": {
             "label": "Wikipedia · On This Day",
-            "title": "December 2013 Volgograd bombings",
-            "url": "https://en.wikipedia.org/wiki/December_2013_Volgograd_bombings"
+            "title": "Colony of Natal",
+            "url": "https://en.wikipedia.org/wiki/Colony_of_Natal"
+          }
+        },
+        {
+          "id": "wiki-br-1230-apqkwd",
+          "q": "Born on December 30 — in what year was June Anderson born? (June Anderson, American soprano and actress)",
+          "a": [
+            "1952",
+            "1959",
+            "1961",
+            "1966"
+          ],
+          "correct": 0,
+          "why": "June Anderson was born in 1952. June Anderson, American soprano and actress",
+          "hint": "Featured on Wikipedia Born On This Day (December 30).",
+          "subject": "general",
+          "topic": "history",
+          "difficulty": "medium",
+          "source": {
+            "label": "Wikipedia · Born On This Day",
+            "title": "June Anderson",
+            "url": "https://en.wikipedia.org/wiki/June_Anderson"
           }
         }
       ]
     },
     "geography": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "topic": "geography",
-      "generatedAt": "2026-12-29T06:56:17.633Z",
+      "generatedAt": "2026-12-30T05:59:23.508Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -484,193 +484,97 @@
       ],
       "questions": [
         {
-          "id": "bk-t-11qi0rb",
-          "q": "Which of these books was written by George Orwell?",
-          "a": [
-            "Cosmos",
-            "Sapiens: A Brief History of Humankind",
-            "Frankenstein",
-            "1984"
-          ],
-          "correct": 3,
-          "why": "George Orwell authored \"1984\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "1984",
-            "url": "https://openlibrary.org/search?q=George%20Orwell"
-          }
-        },
-        {
-          "id": "ctry-cap-193rgu3",
-          "q": "What is the capital city of Japan 🇯🇵?",
-          "a": [
-            "Pretoria",
-            "Tokyo",
-            "Nairobi",
-            "Buenos Aires"
-          ],
-          "correct": 1,
-          "why": "Tokyo is the capital of Japan (Eastern Asia).",
-          "hint": "Region: Asia",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "easy",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Japan",
-            "url": "https://en.wikipedia.org/wiki/Japan"
-          }
-        },
-        {
-          "id": "bk-t-oemq5c",
-          "q": "Which of these books was written by J. R. R. Tolkien?",
-          "a": [
-            "Pride and Prejudice",
-            "1984",
-            "Cosmos",
-            "The Hobbit"
-          ],
-          "correct": 3,
-          "why": "J. R. R. Tolkien authored \"The Hobbit\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "The Hobbit",
-            "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
-          }
-        },
-        {
-          "id": "bk-a-gi8639",
-          "q": "Who wrote the book \"Cosmos\" (1980)?",
-          "a": [
-            "Carl Sagan",
-            "Mary Shelley",
-            "Gabriel García Márquez",
-            "Yuval Noah Harari"
-          ],
-          "correct": 0,
-          "why": "\"Cosmos\" was written by Carl Sagan (published 1980).",
-          "hint": "Explore more titles by this author on Open Library.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "Cosmos",
-            "url": "https://openlibrary.org/search?q=Cosmos"
-          }
-        },
-        {
-          "id": "bk-a-15yxwz",
-          "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
+          "id": "bk-a-j9o3cd",
+          "q": "Who wrote the book \"The Origin of Species\" (1859)?",
           "a": [
             "Charles Darwin",
-            "Gabriel García Márquez",
+            "J. R. R. Tolkien",
             "Jane Austen",
-            "Mary Shelley"
+            "George Orwell"
           ],
-          "correct": 1,
-          "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+          "correct": 0,
+          "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "One Hundred Years of Solitude",
-            "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
           }
-        }
-      ]
-    },
-    "tech": {
-      "date": "2026-12-29",
-      "topic": "tech",
-      "generatedAt": "2026-12-29T06:56:17.634Z",
-      "mode": "offline-procedural",
-      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
-      "sources": [
-        "Offline World & Library Reference"
-      ],
-      "questions": [
+        },
         {
-          "id": "bk-t-jj7laj",
-          "q": "Which of these books was written by Chimamanda Ngozi Adichie?",
+          "id": "bk-t-1ahf533",
+          "q": "Which of these books was written by Jane Austen?",
           "a": [
-            "A Brief History of Time",
+            "Cosmos",
             "One Hundred Years of Solitude",
-            "The Hobbit",
-            "Half of a Yellow Sun"
+            "The Alchemist",
+            "Pride and Prejudice"
           ],
           "correct": 3,
-          "why": "Chimamanda Ngozi Adichie authored \"Half of a Yellow Sun\".",
+          "why": "Jane Austen authored \"Pride and Prejudice\".",
           "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "Half of a Yellow Sun",
-            "url": "https://openlibrary.org/search?q=Chimamanda%20Ngozi%20Adichie"
+            "title": "Pride and Prejudice",
+            "url": "https://openlibrary.org/search?q=Jane%20Austen"
           }
         },
         {
-          "id": "ctry-rev-nx1cxq",
-          "q": "Which country has Buenos Aires as its capital in South America?",
+          "id": "bk-a-a5b377",
+          "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
           "a": [
-            "South Korea",
-            "Senegal",
-            "Argentina",
-            "Tanzania"
+            "Carl Sagan",
+            "Jane Austen",
+            "Yuval Noah Harari",
+            "Mary Shelley"
           ],
           "correct": 2,
-          "why": "Buenos Aires is the capital city of Argentina 🇦🇷.",
-          "hint": "Flag: 🇦🇷",
+          "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
+          "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
-          "topic": "geography",
+          "topic": "culture",
           "difficulty": "medium",
           "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Argentina",
-            "url": "https://en.wikipedia.org/wiki/Buenos_Aires"
+            "label": "Open Library",
+            "title": "Sapiens: A Brief History of Humankind",
+            "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
           }
         },
         {
-          "id": "ctry-cur-h1qdxb",
-          "q": "What currency is used in Senegal 🇸🇳?",
+          "id": "ctry-rev-1j92i7i",
+          "q": "Which country has Berlin as its capital in Western Europe?",
           "a": [
-            "West African CFA franc",
-            "Swiss franc (CHF)",
-            "Australian dollar ($)",
-            "Kenyan shilling (KSh)"
+            "Senegal",
+            "Rwanda",
+            "Germany",
+            "Mexico"
           ],
-          "correct": 0,
-          "why": "Senegal uses the West African CFA franc, and its capital is Dakar.",
-          "hint": "Located in Africa.",
+          "correct": 2,
+          "why": "Berlin is the capital city of Germany 🇩🇪.",
+          "hint": "Flag: 🇩🇪",
           "subject": "general",
           "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
-            "title": "Senegal",
-            "url": "https://en.wikipedia.org/wiki/Senegal"
+            "title": "Germany",
+            "url": "https://en.wikipedia.org/wiki/Berlin"
           }
         },
         {
           "id": "ctry-cap-cabrx2",
           "q": "What is the capital city of Mexico 🇲🇽?",
           "a": [
-            "Nairobi",
-            "Addis Ababa",
+            "Canberra",
+            "Rabat",
             "Mexico City",
-            "Cairo"
+            "Dakar"
           ],
           "correct": 2,
           "why": "Mexico City is the capital of Mexico (North America).",
@@ -683,34 +587,13 @@
             "title": "Mexico",
             "url": "https://en.wikipedia.org/wiki/Mexico"
           }
-        },
-        {
-          "id": "bk-t-grx32h",
-          "q": "Which of these books was written by Gabriel García Márquez?",
-          "a": [
-            "1984",
-            "A Brief History of Time",
-            "The Alchemist",
-            "One Hundred Years of Solitude"
-          ],
-          "correct": 3,
-          "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "One Hundred Years of Solitude",
-            "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
-          }
         }
       ]
     },
-    "nature": {
-      "date": "2026-12-29",
-      "topic": "nature",
-      "generatedAt": "2026-12-29T06:56:17.634Z",
+    "tech": {
+      "date": "2026-12-30",
+      "topic": "tech",
+      "generatedAt": "2026-12-30T05:59:23.509Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -718,116 +601,116 @@
       ],
       "questions": [
         {
-          "id": "bk-t-11qi0rb",
-          "q": "Which of these books was written by George Orwell?",
+          "id": "bk-a-5wjo6b",
+          "q": "Who wrote the book \"1984\" (1949)?",
           "a": [
-            "Cosmos",
-            "1984",
-            "Pride and Prejudice",
-            "The Alchemist"
+            "Stephen Hawking",
+            "George Orwell",
+            "Chinua Achebe",
+            "Mary Shelley"
           ],
           "correct": 1,
-          "why": "George Orwell authored \"1984\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "1984",
-            "url": "https://openlibrary.org/search?q=George%20Orwell"
-          }
-        },
-        {
-          "id": "bk-t-jj7laj",
-          "q": "Which of these books was written by Chimamanda Ngozi Adichie?",
-          "a": [
-            "Half of a Yellow Sun",
-            "The Origin of Species",
-            "Things Fall Apart",
-            "Sapiens: A Brief History of Humankind"
-          ],
-          "correct": 0,
-          "why": "Chimamanda Ngozi Adichie authored \"Half of a Yellow Sun\".",
-          "hint": "Look for the title matching this author’s era and subject.",
-          "subject": "general",
-          "topic": "culture",
-          "difficulty": "medium",
-          "source": {
-            "label": "Open Library",
-            "title": "Half of a Yellow Sun",
-            "url": "https://openlibrary.org/search?q=Chimamanda%20Ngozi%20Adichie"
-          }
-        },
-        {
-          "id": "ctry-cur-14n16pt",
-          "q": "What currency is used in Mexico 🇲🇽?",
-          "a": [
-            "Mexican peso ($)",
-            "Egyptian pound (E£)",
-            "Euro (€)",
-            "Tanzanian shilling (TSh)"
-          ],
-          "correct": 0,
-          "why": "Mexico uses the Mexican peso ($), and its capital is Mexico City.",
-          "hint": "Located in Americas.",
-          "subject": "general",
-          "topic": "geography",
-          "difficulty": "medium",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Mexico",
-            "url": "https://en.wikipedia.org/wiki/Mexico"
-          }
-        },
-        {
-          "id": "bk-a-1cc9iuf",
-          "q": "Who wrote the book \"Pride and Prejudice\" (1813)?",
-          "a": [
-            "Gabriel García Márquez",
-            "Paulo Coelho",
-            "Chinua Achebe",
-            "Jane Austen"
-          ],
-          "correct": 3,
-          "why": "\"Pride and Prejudice\" was written by Jane Austen (published 1813).",
+          "why": "\"1984\" was written by George Orwell (published 1949).",
           "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "Pride and Prejudice",
-            "url": "https://openlibrary.org/search?q=Pride%20and%20Prejudice"
+            "title": "1984",
+            "url": "https://openlibrary.org/search?q=1984"
           }
         },
         {
-          "id": "ctry-rev-jb9dju",
-          "q": "Which country has Bern as its capital in Western Europe?",
+          "id": "ctry-rev-4cmxzy",
+          "q": "Which country has Addis Ababa as its capital in Eastern Africa?",
           "a": [
-            "Switzerland",
-            "South Korea",
-            "Nigeria",
-            "France"
+            "Ethiopia",
+            "Turkey",
+            "France",
+            "New Zealand"
           ],
           "correct": 0,
-          "why": "Bern is the capital city of Switzerland 🇨🇭.",
-          "hint": "Flag: 🇨🇭",
+          "why": "Addis Ababa is the capital city of Ethiopia 🇪🇹.",
+          "hint": "Flag: 🇪🇹",
           "subject": "general",
           "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
-            "title": "Switzerland",
-            "url": "https://en.wikipedia.org/wiki/Bern"
+            "title": "Ethiopia",
+            "url": "https://en.wikipedia.org/wiki/Addis_Ababa"
+          }
+        },
+        {
+          "id": "bk-a-bxwr1o",
+          "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+          "a": [
+            "George Orwell",
+            "Gabriel García Márquez",
+            "Chimamanda Ngozi Adichie",
+            "J. R. R. Tolkien"
+          ],
+          "correct": 2,
+          "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "Half of a Yellow Sun",
+            "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+          }
+        },
+        {
+          "id": "ctry-cap-38tzan",
+          "q": "What is the capital city of Turkey 🇹🇷?",
+          "a": [
+            "Nairobi",
+            "Mexico City",
+            "Ankara",
+            "Abuja"
+          ],
+          "correct": 2,
+          "why": "Ankara is the capital of Turkey (Western Asia).",
+          "hint": "Region: Asia",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "easy",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Turkey",
+            "url": "https://en.wikipedia.org/wiki/Turkey"
+          }
+        },
+        {
+          "id": "ctry-rev-1gucg5y",
+          "q": "Which country has Mexico City as its capital in North America?",
+          "a": [
+            "Tanzania",
+            "Nigeria",
+            "Rwanda",
+            "Mexico"
+          ],
+          "correct": 3,
+          "why": "Mexico City is the capital city of Mexico 🇲🇽.",
+          "hint": "Flag: 🇲🇽",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Mexico",
+            "url": "https://en.wikipedia.org/wiki/Mexico_City"
           }
         }
       ]
     },
-    "africa": {
-      "date": "2026-12-29",
-      "topic": "africa",
-      "generatedAt": "2026-12-29T06:56:17.635Z",
+    "nature": {
+      "date": "2026-12-30",
+      "topic": "nature",
+      "generatedAt": "2026-12-30T05:59:23.509Z",
       "mode": "offline-procedural",
       "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
       "sources": [
@@ -835,82 +718,61 @@
       ],
       "questions": [
         {
-          "id": "ctry-rev-jsh15s",
-          "q": "Which country has Cairo as its capital in Northern Africa?",
+          "id": "bk-t-19uhrtc",
+          "q": "Which of these books was written by Charles Darwin?",
           "a": [
-            "Ghana",
-            "Morocco",
-            "Egypt",
-            "Kenya"
+            "Cosmos",
+            "A Brief History of Time",
+            "The Origin of Species",
+            "Sapiens: A Brief History of Humankind"
           ],
           "correct": 2,
-          "why": "Cairo is the capital city of Egypt 🇪🇬.",
-          "hint": "Flag: 🇪🇬",
-          "subject": "general",
-          "topic": "africa",
-          "difficulty": "medium",
-          "source": {
-            "label": "World Countries / Wikipedia",
-            "title": "Egypt",
-            "url": "https://en.wikipedia.org/wiki/Cairo"
-          }
-        },
-        {
-          "id": "bk-t-1vcvnbi",
-          "q": "Which of these books was written by Stephen Hawking?",
-          "a": [
-            "A Brief History of Time",
-            "The Hobbit",
-            "Pride and Prejudice",
-            "1984"
-          ],
-          "correct": 0,
-          "why": "Stephen Hawking authored \"A Brief History of Time\".",
+          "why": "Charles Darwin authored \"The Origin of Species\".",
           "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "A Brief History of Time",
-            "url": "https://openlibrary.org/search?q=Stephen%20Hawking"
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=Charles%20Darwin"
           }
         },
         {
-          "id": "bk-t-oemq5c",
-          "q": "Which of these books was written by J. R. R. Tolkien?",
+          "id": "bk-a-gi8639",
+          "q": "Who wrote the book \"Cosmos\" (1980)?",
           "a": [
-            "The Hobbit",
-            "Things Fall Apart",
-            "A Brief History of Time",
-            "1984"
+            "Mary Shelley",
+            "Carl Sagan",
+            "Gabriel García Márquez",
+            "George Orwell"
           ],
-          "correct": 0,
-          "why": "J. R. R. Tolkien authored \"The Hobbit\".",
-          "hint": "Look for the title matching this author’s era and subject.",
+          "correct": 1,
+          "why": "\"Cosmos\" was written by Carl Sagan (published 1980).",
+          "hint": "Explore more titles by this author on Open Library.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
-            "title": "The Hobbit",
-            "url": "https://openlibrary.org/search?q=J.%20R.%20R.%20Tolkien"
+            "title": "Cosmos",
+            "url": "https://openlibrary.org/search?q=Cosmos"
           }
         },
         {
           "id": "ctry-rev-hqbak3",
           "q": "Which country has Nairobi as its capital in Eastern Africa?",
           "a": [
+            "South Korea",
             "Kenya",
             "Ethiopia",
-            "Morocco",
-            "Egypt"
+            "Morocco"
           ],
-          "correct": 0,
+          "correct": 1,
           "why": "Nairobi is the capital city of Kenya 🇰🇪.",
           "hint": "Flag: 🇰🇪",
           "subject": "general",
-          "topic": "africa",
+          "topic": "geography",
           "difficulty": "medium",
           "source": {
             "label": "World Countries / Wikipedia",
@@ -919,24 +781,162 @@
           }
         },
         {
-          "id": "bk-a-1cc9iuf",
-          "q": "Who wrote the book \"Pride and Prejudice\" (1813)?",
+          "id": "ctry-rev-jsh15s",
+          "q": "Which country has Cairo as its capital in Northern Africa?",
           "a": [
-            "Paulo Coelho",
-            "George Orwell",
-            "Jane Austen",
-            "Chinua Achebe"
+            "Argentina",
+            "Egypt",
+            "Ghana",
+            "Canada"
           ],
-          "correct": 2,
-          "why": "\"Pride and Prejudice\" was written by Jane Austen (published 1813).",
-          "hint": "Explore more titles by this author on Open Library.",
+          "correct": 1,
+          "why": "Cairo is the capital city of Egypt 🇪🇬.",
+          "hint": "Flag: 🇪🇬",
+          "subject": "general",
+          "topic": "geography",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Egypt",
+            "url": "https://en.wikipedia.org/wiki/Cairo"
+          }
+        },
+        {
+          "id": "bk-t-1ahf533",
+          "q": "Which of these books was written by Jane Austen?",
+          "a": [
+            "Pride and Prejudice",
+            "The Hobbit",
+            "One Hundred Years of Solitude",
+            "Half of a Yellow Sun"
+          ],
+          "correct": 0,
+          "why": "Jane Austen authored \"Pride and Prejudice\".",
+          "hint": "Look for the title matching this author’s era and subject.",
           "subject": "general",
           "topic": "culture",
           "difficulty": "medium",
           "source": {
             "label": "Open Library",
             "title": "Pride and Prejudice",
-            "url": "https://openlibrary.org/search?q=Pride%20and%20Prejudice"
+            "url": "https://openlibrary.org/search?q=Jane%20Austen"
+          }
+        }
+      ]
+    },
+    "africa": {
+      "date": "2026-12-30",
+      "topic": "africa",
+      "generatedAt": "2026-12-30T05:59:23.510Z",
+      "mode": "offline-procedural",
+      "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+      "sources": [
+        "Offline World & Library Reference"
+      ],
+      "questions": [
+        {
+          "id": "bk-t-1ihbne5",
+          "q": "Which of these books was written by Carl Sagan?",
+          "a": [
+            "1984",
+            "Cosmos",
+            "Pride and Prejudice",
+            "One Hundred Years of Solitude"
+          ],
+          "correct": 1,
+          "why": "Carl Sagan authored \"Cosmos\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "Cosmos",
+            "url": "https://openlibrary.org/search?q=Carl%20Sagan"
+          }
+        },
+        {
+          "id": "ctry-cap-1ckcs88",
+          "q": "What is the capital city of South Africa 🇿🇦?",
+          "a": [
+            "Accra",
+            "Addis Ababa",
+            "Rabat",
+            "Pretoria"
+          ],
+          "correct": 3,
+          "why": "Pretoria is the capital of South Africa (Southern Africa).",
+          "hint": "Region: Africa",
+          "subject": "general",
+          "topic": "africa",
+          "difficulty": "easy",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "South Africa",
+            "url": "https://en.wikipedia.org/wiki/South_Africa"
+          }
+        },
+        {
+          "id": "bk-t-1341vm1",
+          "q": "Which of these books was written by Paulo Coelho?",
+          "a": [
+            "Half of a Yellow Sun",
+            "1984",
+            "The Alchemist",
+            "The Hobbit"
+          ],
+          "correct": 2,
+          "why": "Paulo Coelho authored \"The Alchemist\".",
+          "hint": "Look for the title matching this author’s era and subject.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Alchemist",
+            "url": "https://openlibrary.org/search?q=Paulo%20Coelho"
+          }
+        },
+        {
+          "id": "ctry-cur-1a2zfyr",
+          "q": "What currency is used in Egypt 🇪🇬?",
+          "a": [
+            "Moroccan dirham (MAD)",
+            "Egyptian pound (E£)",
+            "Kenyan shilling (KSh)",
+            "West African CFA franc"
+          ],
+          "correct": 1,
+          "why": "Egypt uses the Egyptian pound (E£), and its capital is Cairo.",
+          "hint": "Located in Africa.",
+          "subject": "general",
+          "topic": "africa",
+          "difficulty": "medium",
+          "source": {
+            "label": "World Countries / Wikipedia",
+            "title": "Egypt",
+            "url": "https://en.wikipedia.org/wiki/Egypt"
+          }
+        },
+        {
+          "id": "bk-a-j9o3cd",
+          "q": "Who wrote the book \"The Origin of Species\" (1859)?",
+          "a": [
+            "Chinua Achebe",
+            "Jane Austen",
+            "J. R. R. Tolkien",
+            "Charles Darwin"
+          ],
+          "correct": 3,
+          "why": "\"The Origin of Species\" was written by Charles Darwin (published 1859).",
+          "hint": "Explore more titles by this author on Open Library.",
+          "subject": "general",
+          "topic": "culture",
+          "difficulty": "medium",
+          "source": {
+            "label": "Open Library",
+            "title": "The Origin of Species",
+            "url": "https://openlibrary.org/search?q=The%20Origin%20of%20Species"
           }
         }
       ]
