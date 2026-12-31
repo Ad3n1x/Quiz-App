@@ -1,7 +1,952 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T05:59:23.512Z",
+  "updatedAt": "2026-12-31T06:00:36.603Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2026-12-31",
+      "generatedAt": "2026-12-31T06:00:36.600Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "Wikipedia On This Day",
+        "Open Trivia DB",
+        "REST Countries (24+ nations)",
+        "Open Library",
+        "Wikipedia Live"
+      ],
+      "mixed": {
+        "date": "2026-12-31",
+        "topic": "mixed",
+        "generatedAt": "2026-12-31T06:00:31.547Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "Wikipedia On This Day",
+          "Open Trivia DB",
+          "REST Countries (24+ nations)",
+          "Open Library",
+          "Wikipedia Live"
+        ],
+        "questions": [
+          {
+            "id": "bk-a-v5kbt5",
+            "q": "Who wrote the book \"Stand on Zanzibar\" (2010)?",
+            "a": [
+              "Sarvat Hasin",
+              "John Brunner",
+              "Murray Pura",
+              "Leslie Ernenwein"
+            ],
+            "correct": 1,
+            "why": "\"Stand on Zanzibar\" was written by John Brunner (published 2010).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "Stand on Zanzibar",
+              "url": "https://openlibrary.org/works/OL27094587W"
+            }
+          },
+          {
+            "id": "wiki-br-1231-183880",
+            "q": "Born on December 31 — in what year was Evelyn Knight (singer) born? (Evelyn Knight, American singer (died 2007))",
+            "a": [
+              "1934",
+              "1917",
+              "1881",
+              "1930"
+            ],
+            "correct": 1,
+            "why": "Evelyn Knight (singer) was born in 1917. Evelyn Knight, American singer (died 2007)",
+            "hint": "Featured on Wikipedia Born On This Day (December 31).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Evelyn Knight (singer)",
+              "url": "https://en.wikipedia.org/wiki/Evelyn_Knight_(singer)"
+            }
+          },
+          {
+            "id": "wiki-otd-1231-1944-1eiw7jc",
+            "q": "On December 31, in which year did this happen: \"World War II: Operation Nordwind, the last major Wehrmacht offensive on the Western Front, begins.\"?",
+            "a": [
+              "1991",
+              "1944",
+              "1992",
+              "1961"
+            ],
+            "correct": 1,
+            "why": "World War II: Operation Nordwind, the last major Wehrmacht offensive on the Western Front, begins. (1944).",
+            "hint": "This real historical event happened on December 31.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Operation Northwind (1944)",
+              "url": "https://en.wikipedia.org/wiki/Operation_Northwind_(1944)"
+            }
+          },
+          {
+            "id": "otdb-10cstda",
+            "q": "A positron is an antiparticle of a what?",
+            "a": [
+              "Electron",
+              "Neutron",
+              "Proton",
+              "Photon"
+            ],
+            "correct": 0,
+            "why": "Verified answer: Electron. Added to your Science & Nature learning notes!",
+            "hint": "Category: Science & Nature · Difficulty: medium",
+            "subject": "physics",
+            "topic": "science-nature",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Trivia DB · Science & Nature",
+              "title": "Read more about Electron",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Electron"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-b7rr2s",
+            "q": "Which topic matches this real Wikipedia summary: \"Already Dead is a 2008 drama film directed by Joe Otting and starring Ron Eldard and Christopher Plummer.\"?",
+            "a": [
+              "Already Dead (film)",
+              "Friedrich Goltz",
+              "Paul Zaloom",
+              "Dominik Rotter"
+            ],
+            "correct": 0,
+            "why": "Already Dead is a 2008 drama film directed by Joe Otting and starring Ron Eldard and Christopher Plummer. Filming took place in Los Angeles, California.",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Already Dead (film)",
+              "url": "https://en.wikipedia.org/wiki/Already_Dead_(film)"
+            }
+          },
+          {
+            "id": "wiki-otd-1231-1790-l3kxdh",
+            "q": "On December 31, in which year did this happen: \"Efimeris, the oldest Greek newspaper of which issues have survived till today, is published for the first time.\"?",
+            "a": [
+              "1790",
+              "1831",
+              "1857",
+              "1757"
+            ],
+            "correct": 0,
+            "why": "Efimeris, the oldest Greek newspaper of which issues have survived till today, is published for the first time. (1790).",
+            "hint": "This real historical event happened on December 31.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Efimeris",
+              "url": "https://en.wikipedia.org/wiki/Efimeris"
+            }
+          },
+          {
+            "id": "otdb-1jvn55o",
+            "q": "Gannymede is the largest moon of which planet?",
+            "a": [
+              "Jupiter",
+              "Neptune",
+              "Uranus",
+              "Mars"
+            ],
+            "correct": 0,
+            "why": "Verified answer: Jupiter. Added to your Science & Nature learning notes!",
+            "hint": "Category: Science & Nature · Difficulty: medium",
+            "subject": "physics",
+            "topic": "science-nature",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Trivia DB · Science & Nature",
+              "title": "Read more about Jupiter",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Jupiter"
+            }
+          },
+          {
+            "id": "bk-a-19lkusn",
+            "q": "Who wrote the book \"The wars\" (1977)?",
+            "a": [
+              "Leslie Ernenwein",
+              "Funmilayo Adegbite",
+              "Timothy Findley",
+              "Murray Pura"
+            ],
+            "correct": 2,
+            "why": "\"The wars\" was written by Timothy Findley (published 1977).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "The wars",
+              "url": "https://openlibrary.org/works/OL102445W"
+            }
+          },
+          {
+            "id": "wiki-otd-ent-1231-1uqmcpa",
+            "q": "On this day in 1944, which historical topic is linked to: \"World War II: Operation Nordwind, the last major Wehrmacht offensive on the Western Front, begins.\"?",
+            "a": [
+              "Operation Northwind (1944)",
+              "Tupolev Tu-144",
+              "Harry S. Truman",
+              "2014 Shanghai stampede"
+            ],
+            "correct": 0,
+            "why": "World War II: Operation Nordwind, the last major Wehrmacht offensive on the Western Front, begins.",
+            "hint": "Focus on the main person, place, or event described.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Operation Northwind (1944)",
+              "url": "https://en.wikipedia.org/wiki/Operation_Northwind_(1944)"
+            }
+          },
+          {
+            "id": "wiki-br-1231-90zz6m",
+            "q": "Born on December 31 — in what year was Tatyana Shmyga born? (Tatyana Shmyga, Russian actress and singer (died 2011))",
+            "a": [
+              "1884",
+              "1928",
+              "1899",
+              "1946"
+            ],
+            "correct": 1,
+            "why": "Tatyana Shmyga was born in 1928. Tatyana Shmyga, Russian actress and singer (died 2011)",
+            "hint": "Featured on Wikipedia Born On This Day (December 31).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "Tatyana Shmyga",
+              "url": "https://en.wikipedia.org/wiki/Tatyana_Shmyga"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2026-12-31",
+          "topic": "science",
+          "generatedAt": "2026-12-31T06:00:35.551Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Open Trivia DB",
+            "World & Library Facts"
+          ],
+          "questions": [
+            {
+              "id": "otdb-z2uknd",
+              "q": "What is the \"Mitsubishi Wakamaru\"?",
+              "a": [
+                "An motorcycle",
+                "A robot",
+                "A motorboat",
+                "A pickup truck"
+              ],
+              "correct": 1,
+              "why": "Verified answer: A robot. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about A robot",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=A%20robot"
+              }
+            },
+            {
+              "id": "otdb-44e46a",
+              "q": "Which of the following is the standard THX subwoofer crossover frequency?",
+              "a": [
+                "70 Hz",
+                "90 Hz",
+                "100 Hz",
+                "80 Hz"
+              ],
+              "correct": 3,
+              "why": "Verified answer: 80 Hz. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: hard",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about 80 Hz",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=80%20Hz"
+              }
+            },
+            {
+              "id": "bk-t-kb15s1",
+              "q": "Which of these books was written by Yuval Noah Harari?",
+              "a": [
+                "The Hobbit",
+                "Pride and Prejudice",
+                "A Brief History of Time",
+                "Sapiens: A Brief History of Humankind"
+              ],
+              "correct": 3,
+              "why": "Yuval Noah Harari authored \"Sapiens: A Brief History of Humankind\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Yuval%20Noah%20Harari"
+              }
+            },
+            {
+              "id": "otdb-7k79r9",
+              "q": "What is the SI unit for resistance?",
+              "a": [
+                "Volts",
+                "Ampheres",
+                "Siemens",
+                "Ohms"
+              ],
+              "correct": 3,
+              "why": "Verified answer: Ohms. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: easy",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "easy",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about Ohms",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Ohms"
+              }
+            },
+            {
+              "id": "otdb-4nx47d",
+              "q": "Apple's Voice Assistant, Siri, debuted on which iPhone?",
+              "a": [
+                "iPhone 6S",
+                "iPhone 3GS",
+                "iPhone 4S",
+                "iPhone 5S"
+              ],
+              "correct": 2,
+              "why": "Verified answer: iPhone 4S. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about iPhone 4S",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=iPhone%204S"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2026-12-31",
+          "topic": "history",
+          "generatedAt": "2026-12-31T06:00:36.598Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia On This Day",
+            "Wikipedia Live"
+          ],
+          "questions": [
+            {
+              "id": "wiki-disc-history-1q1u720",
+              "q": "Which topic matches this real Wikipedia summary: \"Empire is the fourth historical novel in the Narratives of Empire series by Gore Vidal, published in 1987.\"?",
+              "a": [
+                "Francis J. Harvey",
+                "Provost of Imperial College London",
+                "Empire (Vidal novel)",
+                "Geraldine Harmsworth"
+              ],
+              "correct": 2,
+              "why": "Empire is the fourth historical novel in the Narratives of Empire series by Gore Vidal, published in 1987.",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Empire (Vidal novel)",
+                "url": "https://en.wikipedia.org/wiki/Empire_(Vidal_novel)"
+              }
+            },
+            {
+              "id": "wiki-disc-history-63hkck",
+              "q": "Which topic matches this real Wikipedia summary: \"Francis Joseph Harvey (born July 8, 1943) served as the 19th Secretary of the United States Army from November 19, 2004, to March 9, 2007.\"?",
+              "a": [
+                "Provost of Imperial College London",
+                "Geraldine Harmsworth",
+                "Francis J. Harvey",
+                "Empire (Vidal novel)"
+              ],
+              "correct": 2,
+              "why": "Francis Joseph Harvey (born July 8, 1943) served as the 19th Secretary of the United States Army from November 19, 2004, to March 9, 2007.",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Francis J. Harvey",
+                "url": "https://en.wikipedia.org/wiki/Francis_J._Harvey"
+              }
+            },
+            {
+              "id": "wiki-otd-1231-1968-66obb4",
+              "q": "On December 31, in which year did this happen: \"The first flight of the Tupolev Tu-144, the first civilian supersonic transport in the world.\"?",
+              "a": [
+                "1968",
+                "2018",
+                "2019",
+                "1983"
+              ],
+              "correct": 0,
+              "why": "The first flight of the Tupolev Tu-144, the first civilian supersonic transport in the world. (1968).",
+              "hint": "This real historical event happened on December 31.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Tupolev Tu-144",
+                "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-144"
+              }
+            },
+            {
+              "id": "wiki-otd-1231-2004-eia3ph",
+              "q": "On December 31, in which year did this happen: \"The official opening of Taipei 101, the tallest skyscraper at that time in the world, standing at a height of 509 metres (…\"?",
+              "a": [
+                "1963",
+                "1942",
+                "2004",
+                "1968"
+              ],
+              "correct": 2,
+              "why": "The official opening of Taipei 101, the tallest skyscraper at that time in the world, standing at a height of 509 metres (1,670 ft). (2004).",
+              "hint": "This real historical event happened on December 31.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Taipei 101",
+                "url": "https://en.wikipedia.org/wiki/Taipei_101"
+              }
+            },
+            {
+              "id": "wiki-otd-1231-1983-vch1hd",
+              "q": "On December 31, in which year did this happen: \"The AT&T Bell System is broken up by the United States Government.\"?",
+              "a": [
+                "1994",
+                "1983",
+                "2018",
+                "1944"
+              ],
+              "correct": 1,
+              "why": "The AT&T Bell System is broken up by the United States Government. (1983).",
+              "hint": "This real historical event happened on December 31.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "AT&T Corporation",
+                "url": "https://en.wikipedia.org/wiki/AT%26T_Corporation"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2026-12-31",
+          "topic": "geography",
+          "generatedAt": "2026-12-31T06:00:36.599Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-rev-18fnrwo",
+              "q": "Which country has Wellington as its capital in Australia and New Zealand?",
+              "a": [
+                "New Zealand",
+                "Mexico",
+                "Brazil",
+                "Tanzania"
+              ],
+              "correct": 0,
+              "why": "Wellington is the capital city of New Zealand 🇳🇿.",
+              "hint": "Flag: 🇳🇿",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "New Zealand",
+                "url": "https://en.wikipedia.org/wiki/Wellington"
+              }
+            },
+            {
+              "id": "ctry-rev-1awwxn",
+              "q": "Which country has Tokyo as its capital in Eastern Asia?",
+              "a": [
+                "Ethiopia",
+                "Egypt",
+                "India",
+                "Japan"
+              ],
+              "correct": 3,
+              "why": "Tokyo is the capital city of Japan 🇯🇵.",
+              "hint": "Flag: 🇯🇵",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Japan",
+                "url": "https://en.wikipedia.org/wiki/Tokyo"
+              }
+            },
+            {
+              "id": "bk-t-1vcvnbi",
+              "q": "Which of these books was written by Stephen Hawking?",
+              "a": [
+                "Pride and Prejudice",
+                "Cosmos",
+                "A Brief History of Time",
+                "Frankenstein"
+              ],
+              "correct": 2,
+              "why": "Stephen Hawking authored \"A Brief History of Time\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=Stephen%20Hawking"
+              }
+            },
+            {
+              "id": "bk-t-kb15s1",
+              "q": "Which of these books was written by Yuval Noah Harari?",
+              "a": [
+                "Half of a Yellow Sun",
+                "1984",
+                "Pride and Prejudice",
+                "Sapiens: A Brief History of Humankind"
+              ],
+              "correct": 3,
+              "why": "Yuval Noah Harari authored \"Sapiens: A Brief History of Humankind\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Yuval%20Noah%20Harari"
+              }
+            },
+            {
+              "id": "ctry-cur-1nn91pv",
+              "q": "What currency is used in South Korea 🇰🇷?",
+              "a": [
+                "Argentine peso ($)",
+                "South Korean won (₩)",
+                "Turkish lira (₺)",
+                "Moroccan dirham (MAD)"
+              ],
+              "correct": 1,
+              "why": "South Korea uses the South Korean won (₩), and its capital is Seoul.",
+              "hint": "Located in Asia.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "South Korea",
+                "url": "https://en.wikipedia.org/wiki/South_Korea"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2026-12-31",
+          "topic": "tech",
+          "generatedAt": "2026-12-31T06:00:36.599Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-jz56cu",
+              "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+              "a": [
+                "George Orwell",
+                "Yuval Noah Harari",
+                "Carl Sagan",
+                "Stephen Hawking"
+              ],
+              "correct": 3,
+              "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+              }
+            },
+            {
+              "id": "ctry-rev-jexcrb",
+              "q": "Which country has Ankara as its capital in Western Asia?",
+              "a": [
+                "Rwanda",
+                "New Zealand",
+                "France",
+                "Turkey"
+              ],
+              "correct": 3,
+              "why": "Ankara is the capital city of Turkey 🇹🇷.",
+              "hint": "Flag: 🇹🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Turkey",
+                "url": "https://en.wikipedia.org/wiki/Ankara"
+              }
+            },
+            {
+              "id": "ctry-cap-4bedm6",
+              "q": "What is the capital city of Ethiopia 🇪🇹?",
+              "a": [
+                "Ottawa",
+                "Addis Ababa",
+                "Pretoria",
+                "Berlin"
+              ],
+              "correct": 1,
+              "why": "Addis Ababa is the capital of Ethiopia (Eastern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ethiopia",
+                "url": "https://en.wikipedia.org/wiki/Ethiopia"
+              }
+            },
+            {
+              "id": "bk-t-jj7laj",
+              "q": "Which of these books was written by Chimamanda Ngozi Adichie?",
+              "a": [
+                "Frankenstein",
+                "Half of a Yellow Sun",
+                "A Brief History of Time",
+                "1984"
+              ],
+              "correct": 1,
+              "why": "Chimamanda Ngozi Adichie authored \"Half of a Yellow Sun\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Chimamanda%20Ngozi%20Adichie"
+              }
+            },
+            {
+              "id": "ctry-rev-jb9dju",
+              "q": "Which country has Bern as its capital in Western Europe?",
+              "a": [
+                "Switzerland",
+                "South Korea",
+                "Egypt",
+                "Senegal"
+              ],
+              "correct": 0,
+              "why": "Bern is the capital city of Switzerland 🇨🇭.",
+              "hint": "Flag: 🇨🇭",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Switzerland",
+                "url": "https://en.wikipedia.org/wiki/Bern"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2026-12-31",
+          "topic": "nature",
+          "generatedAt": "2026-12-31T06:00:36.600Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-11qi0rb",
+              "q": "Which of these books was written by George Orwell?",
+              "a": [
+                "The Hobbit",
+                "Half of a Yellow Sun",
+                "1984",
+                "Pride and Prejudice"
+              ],
+              "correct": 2,
+              "why": "George Orwell authored \"1984\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "1984",
+                "url": "https://openlibrary.org/search?q=George%20Orwell"
+              }
+            },
+            {
+              "id": "bk-a-jz56cu",
+              "q": "Who wrote the book \"A Brief History of Time\" (1988)?",
+              "a": [
+                "Stephen Hawking",
+                "George Orwell",
+                "Yuval Noah Harari",
+                "Chimamanda Ngozi Adichie"
+              ],
+              "correct": 0,
+              "why": "\"A Brief History of Time\" was written by Stephen Hawking (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "A Brief History of Time",
+                "url": "https://openlibrary.org/search?q=A%20Brief%20History%20of%20Time"
+              }
+            },
+            {
+              "id": "ctry-rev-rvrvky",
+              "q": "Which country has Paris as its capital in Western Europe?",
+              "a": [
+                "South Korea",
+                "France",
+                "Ethiopia",
+                "Tanzania"
+              ],
+              "correct": 1,
+              "why": "Paris is the capital city of France 🇫🇷.",
+              "hint": "Flag: 🇫🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "France",
+                "url": "https://en.wikipedia.org/wiki/Paris"
+              }
+            },
+            {
+              "id": "ctry-cap-1nwdpmw",
+              "q": "What is the capital city of Egypt 🇪🇬?",
+              "a": [
+                "Nairobi",
+                "Accra",
+                "Dakar",
+                "Cairo"
+              ],
+              "correct": 3,
+              "why": "Cairo is the capital of Egypt (Northern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Egypt",
+                "url": "https://en.wikipedia.org/wiki/Egypt"
+              }
+            },
+            {
+              "id": "bk-a-fypaw4",
+              "q": "Who wrote the book \"The Hobbit\" (1937)?",
+              "a": [
+                "Paulo Coelho",
+                "J. R. R. Tolkien",
+                "Chinua Achebe",
+                "Charles Darwin"
+              ],
+              "correct": 1,
+              "why": "\"The Hobbit\" was written by J. R. R. Tolkien (published 1937).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Hobbit",
+                "url": "https://openlibrary.org/search?q=The%20Hobbit"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2026-12-31",
+          "topic": "africa",
+          "generatedAt": "2026-12-31T06:00:36.600Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-1ihbne5",
+              "q": "Which of these books was written by Carl Sagan?",
+              "a": [
+                "Frankenstein",
+                "The Alchemist",
+                "Cosmos",
+                "The Origin of Species"
+              ],
+              "correct": 2,
+              "why": "Carl Sagan authored \"Cosmos\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Cosmos",
+                "url": "https://openlibrary.org/search?q=Carl%20Sagan"
+              }
+            },
+            {
+              "id": "ctry-cur-1a2zfyr",
+              "q": "What currency is used in Egypt 🇪🇬?",
+              "a": [
+                "Egyptian pound (E£)",
+                "Ghanaian cedi (₵)",
+                "Ethiopian birr (Br)",
+                "Nigerian naira (₦)"
+              ],
+              "correct": 0,
+              "why": "Egypt uses the Egyptian pound (E£), and its capital is Cairo.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Egypt",
+                "url": "https://en.wikipedia.org/wiki/Egypt"
+              }
+            },
+            {
+              "id": "ctry-rev-1iclpno",
+              "q": "Which country has Accra as its capital in Western Africa?",
+              "a": [
+                "Tanzania",
+                "Egypt",
+                "Morocco",
+                "Ghana"
+              ],
+              "correct": 3,
+              "why": "Accra is the capital city of Ghana 🇬🇭.",
+              "hint": "Flag: 🇬🇭",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ghana",
+                "url": "https://en.wikipedia.org/wiki/Accra"
+              }
+            },
+            {
+              "id": "ctry-cap-1m7ttm4",
+              "q": "What is the capital city of Nigeria 🇳🇬?",
+              "a": [
+                "Dakar",
+                "Nairobi",
+                "Abuja",
+                "Cairo"
+              ],
+              "correct": 2,
+              "why": "Abuja is the capital of Nigeria (Western Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Nigeria",
+                "url": "https://en.wikipedia.org/wiki/Nigeria"
+              }
+            },
+            {
+              "id": "bk-a-15yxwz",
+              "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
+              "a": [
+                "Carl Sagan",
+                "Jane Austen",
+                "Gabriel García Márquez",
+                "J. R. R. Tolkien"
+              ],
+              "correct": 2,
+              "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2026-12-30",
