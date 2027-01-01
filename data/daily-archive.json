@@ -1,7 +1,951 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T06:00:36.603Z",
+  "updatedAt": "2027-01-01T06:34:04.174Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2027-01-01",
+      "generatedAt": "2027-01-01T06:34:04.171Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "Open Trivia DB",
+        "REST Countries (24+ nations)",
+        "Open Library",
+        "Wikipedia Live",
+        "Wikipedia On This Day"
+      ],
+      "mixed": {
+        "date": "2027-01-01",
+        "topic": "mixed",
+        "generatedAt": "2027-01-01T06:33:58.266Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "Open Trivia DB",
+          "REST Countries (24+ nations)",
+          "Open Library",
+          "Wikipedia Live",
+          "Wikipedia On This Day"
+        ],
+        "questions": [
+          {
+            "id": "wiki-cloze-mixed-kzf09r",
+            "q": "Complete this live Wikipedia fact: \"_____ is the second studio album by Danish singer-songwriter Tim Christensen, released on 1 September 2003 on CD and vinyl.\"",
+            "a": [
+              "Honeyburst",
+              "Jörg Pingel",
+              "Garvazir",
+              "Diary of a Sex Addict"
+            ],
+            "correct": 0,
+            "why": "Honeyburst is the second studio album by Danish singer-songwriter Tim Christensen, released on 1 September 2003 on CD and vinyl. The vinyl edition of the album was re-released through the record label Parlophone on April 19, 2014.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Honeyburst",
+              "url": "https://en.wikipedia.org/wiki/Honeyburst"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-1djwswk",
+            "q": "Complete this live Wikipedia fact: \"_____ is a 2001 American drama film directed by Joseph Brutsman, who co-wrote the screenplay with Anthony Peck, son of Gregory Peck.\"",
+            "a": [
+              "Honeyburst",
+              "Diary of a Sex Addict",
+              "Garvazir",
+              "Jörg Pingel"
+            ],
+            "correct": 1,
+            "why": "Diary of a Sex Addict is a 2001 American drama film directed by Joseph Brutsman, who co-wrote the screenplay with Anthony Peck, son of Gregory Peck. It stars Rosanna Arquette, Nastassja Kinski, Michael Des Barres, and Ed Begley Jr. The film premiered at the 58",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Diary of a Sex Addict",
+              "url": "https://en.wikipedia.org/wiki/Diary_of_a_Sex_Addict"
+            }
+          },
+          {
+            "id": "ctry-cap-zo0mt3",
+            "q": "What is the capital city of Brazil 🇧🇷?",
+            "a": [
+              "Brasília",
+              "New Delhi",
+              "Ottawa",
+              "Wellington"
+            ],
+            "correct": 0,
+            "why": "Brasília is the capital of Brazil (South America).",
+            "hint": "Region: Americas",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "Brazil",
+              "url": "https://en.wikipedia.org/wiki/Brazil"
+            }
+          },
+          {
+            "id": "ctry-cur-xkek61",
+            "q": "What currency is used in Germany 🇩🇪?",
+            "a": [
+              "Argentine peso ($)",
+              "Euro (€)",
+              "New Zealand dollar ($)",
+              "Nigerian naira (₦)"
+            ],
+            "correct": 1,
+            "why": "Germany uses the Euro (€), and its capital is Berlin.",
+            "hint": "Located in Europe.",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "medium",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "Germany",
+              "url": "https://en.wikipedia.org/wiki/Germany"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-189rv50",
+            "q": "Which topic matches this real Wikipedia summary: \"Elizabeth Alexander (sometimes credited as Liz Alexander) is an Australian actress, director and teacher.\"?",
+            "a": [
+              "Diary of a Sex Addict",
+              "Honeyburst",
+              "Jörg Pingel",
+              "Elizabeth Alexander (actress)"
+            ],
+            "correct": 3,
+            "why": "Elizabeth Alexander (sometimes credited as Liz Alexander) is an Australian actress, director and teacher.",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Elizabeth Alexander (actress)",
+              "url": "https://en.wikipedia.org/wiki/Elizabeth_Alexander_(actress)"
+            }
+          },
+          {
+            "id": "wiki-br-0101-1d61zf5",
+            "q": "Born on January 1 — in what year was William Gamble (general) born? (William Gamble, Irish-born American general (died 1866))",
+            "a": [
+              "1774",
+              "1839",
+              "1818",
+              "1814"
+            ],
+            "correct": 2,
+            "why": "William Gamble (general) was born in 1818. William Gamble, Irish-born American general (died 1866)",
+            "hint": "Featured on Wikipedia Born On This Day (January 1).",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · Born On This Day",
+              "title": "William Gamble (general)",
+              "url": "https://en.wikipedia.org/wiki/William_Gamble_(general)"
+            }
+          },
+          {
+            "id": "otdb-y97tow",
+            "q": "Which figure from Greek mythology traveled to the underworld to return his wife Eurydice to the land of the living?",
+            "a": [
+              "Orpheus",
+              "Perseus",
+              "Daedalus",
+              "Hercules"
+            ],
+            "correct": 0,
+            "why": "Verified answer: Orpheus. Added to your Mythology learning notes!",
+            "hint": "Category: Mythology · Difficulty: easy",
+            "subject": "general",
+            "topic": "mythology",
+            "difficulty": "easy",
+            "source": {
+              "label": "Open Trivia DB · Mythology",
+              "title": "Read more about Orpheus",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Orpheus"
+            }
+          },
+          {
+            "id": "bk-a-1bwca6n",
+            "q": "Who wrote the book \"Archimedes and the door of science\" (1962)?",
+            "a": [
+              "Eve Curie",
+              "Frank R. Stockton",
+              "Jeanne Bendick",
+              "James Gleick"
+            ],
+            "correct": 2,
+            "why": "\"Archimedes and the door of science\" was written by Jeanne Bendick (published 1962).",
+            "hint": "Explore more titles by this author on Open Library.",
+            "subject": "general",
+            "topic": "culture",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Library",
+              "title": "Archimedes and the door of science",
+              "url": "https://openlibrary.org/works/OL3005115W"
+            }
+          },
+          {
+            "id": "wiki-otd-0101-2011-znyun1",
+            "q": "On January 1, in which year did this happen: \"A bomb explodes as Coptic Christians in Alexandria, Egypt, leave a new year service, killing 23 people.\"?",
+            "a": [
+              "1984",
+              "2011",
+              "1994",
+              "1981"
+            ],
+            "correct": 1,
+            "why": "A bomb explodes as Coptic Christians in Alexandria, Egypt, leave a new year service, killing 23 people. (2011).",
+            "hint": "This real historical event happened on January 1.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "2011 Alexandria bombing",
+              "url": "https://en.wikipedia.org/wiki/2011_Alexandria_bombing"
+            }
+          },
+          {
+            "id": "wiki-otd-0101-1994-12ik1ho",
+            "q": "On January 1, in which year did this happen: \"The North American Free Trade Agreement (NAFTA) comes into effect.\"?",
+            "a": [
+              "1994",
+              "1984",
+              "1934",
+              "1962"
+            ],
+            "correct": 0,
+            "why": "The North American Free Trade Agreement (NAFTA) comes into effect. (1994).",
+            "hint": "This real historical event happened on January 1.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "North American Free Trade Agreement",
+              "url": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2027-01-01",
+          "topic": "science",
+          "generatedAt": "2027-01-01T06:34:02.269Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Open Trivia DB"
+          ],
+          "questions": [
+            {
+              "id": "otdb-knabab",
+              "q": "What is the official name of the star located closest to the North Celestial Pole?",
+              "a": [
+                "Eridanus",
+                "Polaris",
+                "Iota Cephei",
+                "Gamma Cephei"
+              ],
+              "correct": 1,
+              "why": "Verified answer: Polaris. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: easy",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "easy",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about Polaris",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Polaris"
+              }
+            },
+            {
+              "id": "otdb-njhdru",
+              "q": "What are the base station trackers used for the HTC Vive called?",
+              "a": [
+                "Trackers",
+                "Motion",
+                "Lighthouse",
+                "Constellation"
+              ],
+              "correct": 2,
+              "why": "Verified answer: Lighthouse. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about Lighthouse",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Lighthouse"
+              }
+            },
+            {
+              "id": "otdb-11sdxe6",
+              "q": "The term \"battery\" to describe an electrical storage device was coined by?",
+              "a": [
+                "Alessandro Volta",
+                "Luigi Galvani",
+                "Benjamin Franklin",
+                "Nikola Tesla"
+              ],
+              "correct": 2,
+              "why": "Verified answer: Benjamin Franklin. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: easy",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "easy",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about Benjamin Franklin",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Benjamin%20Franklin"
+              }
+            },
+            {
+              "id": "otdb-kg8bre",
+              "q": "The Western Lowland Gorilla is scientifically know as?",
+              "a": [
+                "Gorilla Gorilla Gorilla",
+                "Gorilla Beringei Beringei",
+                "Gorilla Gorilla Diehli",
+                "Gorilla Beringei Graueri"
+              ],
+              "correct": 0,
+              "why": "Verified answer: Gorilla Gorilla Gorilla. Added to your Science & Nature learning notes!",
+              "hint": "Category: Science & Nature · Difficulty: hard",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science & Nature",
+                "title": "Read more about Gorilla Gorilla Gorilla",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Gorilla%20Gorilla%20Gorilla"
+              }
+            },
+            {
+              "id": "otdb-qq4jkk",
+              "q": "In what year was the Oculus Rift revealed to the public through a Kickstarter campaign?",
+              "a": [
+                "2013",
+                "2012",
+                "2010",
+                "2011"
+              ],
+              "correct": 1,
+              "why": "Verified answer: 2012. Added to your Science: Gadgets learning notes!",
+              "hint": "Category: Science: Gadgets · Difficulty: medium",
+              "subject": "tech",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Gadgets",
+                "title": "Read more about 2012",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=2012"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2027-01-01",
+          "topic": "history",
+          "generatedAt": "2027-01-01T06:34:04.168Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia On This Day",
+            "Wikipedia Live"
+          ],
+          "questions": [
+            {
+              "id": "wiki-otd-0101-1806-okssh2",
+              "q": "On January 1, in which year did this happen: \"The French Republican Calendar is abolished.\"?",
+              "a": [
+                "1861",
+                "1806",
+                "1847",
+                "1822"
+              ],
+              "correct": 1,
+              "why": "The French Republican Calendar is abolished. (1806).",
+              "hint": "This real historical event happened on January 1.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "French Republican calendar",
+                "url": "https://en.wikipedia.org/wiki/French_Republican_calendar"
+              }
+            },
+            {
+              "id": "wiki-otd-0101-1999-1vthn63",
+              "q": "On January 1, in which year did this happen: \"The Euro currency is introduced in 11 member nations of the European Union (with the exception of the United Kingdom, Denm…\"?",
+              "a": [
+                "2009",
+                "1984",
+                "1983",
+                "1999"
+              ],
+              "correct": 3,
+              "why": "The Euro currency is introduced in 11 member nations of the European Union (with the exception of the United Kingdom, Denmark, Greece and Sweden). (1999).",
+              "hint": "This real historical event happened on January 1.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Euro",
+                "url": "https://en.wikipedia.org/wiki/Euro"
+              }
+            },
+            {
+              "id": "wiki-otd-0101-1994-ax5gi0",
+              "q": "On January 1, in which year did this happen: \"The Zapatista Army of National Liberation initiates twelve days of armed conflict in the Mexican state of Chiapas.\"?",
+              "a": [
+                "1985",
+                "1988",
+                "1929",
+                "1994"
+              ],
+              "correct": 3,
+              "why": "The Zapatista Army of National Liberation initiates twelve days of armed conflict in the Mexican state of Chiapas. (1994).",
+              "hint": "This real historical event happened on January 1.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Zapatista Army of National Liberation",
+                "url": "https://en.wikipedia.org/wiki/Zapatista_Army_of_National_Liberation"
+              }
+            },
+            {
+              "id": "wiki-otd-0101-2026-1lfpjbd",
+              "q": "On January 1, in which year did this happen: \"Bulgaria officially adopts the Euro, becoming the 21st Eurozone country.\"?",
+              "a": [
+                "1978",
+                "2026",
+                "1959",
+                "1965"
+              ],
+              "correct": 1,
+              "why": "Bulgaria officially adopts the Euro, becoming the 21st Eurozone country. (2026).",
+              "hint": "This real historical event happened on January 1.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Bulgaria",
+                "url": "https://en.wikipedia.org/wiki/Bulgaria"
+              }
+            },
+            {
+              "id": "wiki-otd-0101-1776-kenhr9",
+              "q": "On January 1, in which year did this happen: \"American Revolutionary War: Burning of Norfolk – Norfolk, Virginia, is burned to the ground by combined Royal Navy and Con…\"?",
+              "a": [
+                "1810",
+                "1776",
+                "1822",
+                "1772"
+              ],
+              "correct": 1,
+              "why": "American Revolutionary War: Burning of Norfolk – Norfolk, Virginia, is burned to the ground by combined Royal Navy and Continental Army action. (1776).",
+              "hint": "This real historical event happened on January 1.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "American Revolutionary War",
+                "url": "https://en.wikipedia.org/wiki/American_Revolutionary_War"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2027-01-01",
+          "topic": "geography",
+          "generatedAt": "2027-01-01T06:34:04.169Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-q9qfpl",
+              "q": "What currency is used in Ethiopia 🇪🇹?",
+              "a": [
+                "Ethiopian birr (Br)",
+                "South African rand (R)",
+                "Ghanaian cedi (₵)",
+                "Brazilian real (R$)"
+              ],
+              "correct": 0,
+              "why": "Ethiopia uses the Ethiopian birr (Br), and its capital is Addis Ababa.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ethiopia",
+                "url": "https://en.wikipedia.org/wiki/Ethiopia"
+              }
+            },
+            {
+              "id": "ctry-cap-y6f35m",
+              "q": "What is the capital city of France 🇫🇷?",
+              "a": [
+                "New Delhi",
+                "Paris",
+                "Nairobi",
+                "Rabat"
+              ],
+              "correct": 1,
+              "why": "Paris is the capital of France (Western Europe).",
+              "hint": "Region: Europe",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "France",
+                "url": "https://en.wikipedia.org/wiki/France"
+              }
+            },
+            {
+              "id": "ctry-rev-18fnrwo",
+              "q": "Which country has Wellington as its capital in Australia and New Zealand?",
+              "a": [
+                "New Zealand",
+                "Japan",
+                "India",
+                "Rwanda"
+              ],
+              "correct": 0,
+              "why": "Wellington is the capital city of New Zealand 🇳🇿.",
+              "hint": "Flag: 🇳🇿",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "New Zealand",
+                "url": "https://en.wikipedia.org/wiki/Wellington"
+              }
+            },
+            {
+              "id": "bk-t-11qi0rb",
+              "q": "Which of these books was written by George Orwell?",
+              "a": [
+                "The Hobbit",
+                "One Hundred Years of Solitude",
+                "Frankenstein",
+                "1984"
+              ],
+              "correct": 3,
+              "why": "George Orwell authored \"1984\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "1984",
+                "url": "https://openlibrary.org/search?q=George%20Orwell"
+              }
+            },
+            {
+              "id": "bk-a-15yxwz",
+              "q": "Who wrote the book \"One Hundred Years of Solitude\" (1967)?",
+              "a": [
+                "Jane Austen",
+                "Gabriel García Márquez",
+                "J. R. R. Tolkien",
+                "Mary Shelley"
+              ],
+              "correct": 1,
+              "why": "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez (published 1967).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=One%20Hundred%20Years%20of%20Solitude"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2027-01-01",
+          "topic": "tech",
+          "generatedAt": "2027-01-01T06:34:04.170Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-rev-hqbak3",
+              "q": "Which country has Nairobi as its capital in Eastern Africa?",
+              "a": [
+                "Kenya",
+                "Turkey",
+                "Argentina",
+                "South Africa"
+              ],
+              "correct": 0,
+              "why": "Nairobi is the capital city of Kenya 🇰🇪.",
+              "hint": "Flag: 🇰🇪",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Kenya",
+                "url": "https://en.wikipedia.org/wiki/Nairobi"
+              }
+            },
+            {
+              "id": "ctry-cur-1ki4p51",
+              "q": "What currency is used in France 🇫🇷?",
+              "a": [
+                "Norwegian krone (kr)",
+                "Egyptian pound (E£)",
+                "Euro (€)",
+                "South Korean won (₩)"
+              ],
+              "correct": 2,
+              "why": "France uses the Euro (€), and its capital is Paris.",
+              "hint": "Located in Europe.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "France",
+                "url": "https://en.wikipedia.org/wiki/France"
+              }
+            },
+            {
+              "id": "ctry-rev-zz4mf8",
+              "q": "Which country has Dakar as its capital in Western Africa?",
+              "a": [
+                "Rwanda",
+                "Senegal",
+                "Argentina",
+                "Ethiopia"
+              ],
+              "correct": 1,
+              "why": "Dakar is the capital city of Senegal 🇸🇳.",
+              "hint": "Flag: 🇸🇳",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Senegal",
+                "url": "https://en.wikipedia.org/wiki/Dakar"
+              }
+            },
+            {
+              "id": "bk-a-a5b377",
+              "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
+              "a": [
+                "J. R. R. Tolkien",
+                "Yuval Noah Harari",
+                "Paulo Coelho",
+                "Carl Sagan"
+              ],
+              "correct": 1,
+              "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
+              }
+            },
+            {
+              "id": "ctry-cap-2scw6g",
+              "q": "What is the capital city of South Korea 🇰🇷?",
+              "a": [
+                "Buenos Aires",
+                "Seoul",
+                "Berlin",
+                "New Delhi"
+              ],
+              "correct": 1,
+              "why": "Seoul is the capital of South Korea (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "South Korea",
+                "url": "https://en.wikipedia.org/wiki/South_Korea"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2027-01-01",
+          "topic": "nature",
+          "generatedAt": "2027-01-01T06:34:04.170Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-fypaw4",
+              "q": "Who wrote the book \"The Hobbit\" (1937)?",
+              "a": [
+                "J. R. R. Tolkien",
+                "Mary Shelley",
+                "Yuval Noah Harari",
+                "Chinua Achebe"
+              ],
+              "correct": 0,
+              "why": "\"The Hobbit\" was written by J. R. R. Tolkien (published 1937).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Hobbit",
+                "url": "https://openlibrary.org/search?q=The%20Hobbit"
+              }
+            },
+            {
+              "id": "bk-a-1lpomot",
+              "q": "Who wrote the book \"Frankenstein\" (1818)?",
+              "a": [
+                "Mary Shelley",
+                "Carl Sagan",
+                "Yuval Noah Harari",
+                "J. R. R. Tolkien"
+              ],
+              "correct": 0,
+              "why": "\"Frankenstein\" was written by Mary Shelley (published 1818).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Frankenstein"
+              }
+            },
+            {
+              "id": "ctry-cap-1m7ttm4",
+              "q": "What is the capital city of Nigeria 🇳🇬?",
+              "a": [
+                "Rabat",
+                "New Delhi",
+                "Ottawa",
+                "Abuja"
+              ],
+              "correct": 3,
+              "why": "Abuja is the capital of Nigeria (Western Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Nigeria",
+                "url": "https://en.wikipedia.org/wiki/Nigeria"
+              }
+            },
+            {
+              "id": "bk-t-1ahf533",
+              "q": "Which of these books was written by Jane Austen?",
+              "a": [
+                "Half of a Yellow Sun",
+                "Pride and Prejudice",
+                "One Hundred Years of Solitude",
+                "The Alchemist"
+              ],
+              "correct": 1,
+              "why": "Jane Austen authored \"Pride and Prejudice\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Pride and Prejudice",
+                "url": "https://openlibrary.org/search?q=Jane%20Austen"
+              }
+            },
+            {
+              "id": "ctry-cap-y6f35m",
+              "q": "What is the capital city of France 🇫🇷?",
+              "a": [
+                "Dodoma",
+                "Paris",
+                "Buenos Aires",
+                "Bern"
+              ],
+              "correct": 1,
+              "why": "Paris is the capital of France (Western Europe).",
+              "hint": "Region: Europe",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "France",
+                "url": "https://en.wikipedia.org/wiki/France"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2027-01-01",
+          "topic": "africa",
+          "generatedAt": "2027-01-01T06:34:04.171Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-1s00evs",
+              "q": "What currency is used in Kenya 🇰🇪?",
+              "a": [
+                "Nigerian naira (₦)",
+                "Ethiopian birr (Br)",
+                "Tanzanian shilling (TSh)",
+                "Kenyan shilling (KSh)"
+              ],
+              "correct": 3,
+              "why": "Kenya uses the Kenyan shilling (KSh), and its capital is Nairobi.",
+              "hint": "Located in Africa.",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Kenya",
+                "url": "https://en.wikipedia.org/wiki/Kenya"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "The Origin of Species",
+                "Frankenstein",
+                "The Hobbit",
+                "A Brief History of Time"
+              ],
+              "correct": 1,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            },
+            {
+              "id": "ctry-cap-1d13u9w",
+              "q": "What is the capital city of Ghana 🇬🇭?",
+              "a": [
+                "Cairo",
+                "Kigali",
+                "Nairobi",
+                "Accra"
+              ],
+              "correct": 3,
+              "why": "Accra is the capital of Ghana (Western Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Ghana",
+                "url": "https://en.wikipedia.org/wiki/Ghana"
+              }
+            },
+            {
+              "id": "ctry-rev-1avyhoy",
+              "q": "Which country has Kigali as its capital in Eastern Africa?",
+              "a": [
+                "Ghana",
+                "Rwanda",
+                "Ethiopia",
+                "South Africa"
+              ],
+              "correct": 1,
+              "why": "Kigali is the capital city of Rwanda 🇷🇼.",
+              "hint": "Flag: 🇷🇼",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Rwanda",
+                "url": "https://en.wikipedia.org/wiki/Kigali"
+              }
+            },
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "The Origin of Species",
+                "The Hobbit",
+                "Sapiens: A Brief History of Humankind",
+                "A Brief History of Time"
+              ],
+              "correct": 0,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2026-12-31",
