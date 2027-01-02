@@ -1,7 +1,952 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T06:34:04.174Z",
+  "updatedAt": "2027-01-02T05:52:23.881Z",
   "packs": [
+    {
+      "schemaVersion": 1,
+      "date": "2027-01-02",
+      "generatedAt": "2027-01-02T05:52:23.877Z",
+      "worker": "qz-daily-internet-worker",
+      "sources": [
+        "Open Trivia DB",
+        "REST Countries (24+ nations)",
+        "Wikipedia Live",
+        "Open Library",
+        "Wikipedia On This Day"
+      ],
+      "mixed": {
+        "date": "2027-01-02",
+        "topic": "mixed",
+        "generatedAt": "2027-01-02T05:52:18.431Z",
+        "mode": "live-web",
+        "offlineNotice": "",
+        "sources": [
+          "Open Trivia DB",
+          "REST Countries (24+ nations)",
+          "Wikipedia Live",
+          "Open Library",
+          "Wikipedia On This Day"
+        ],
+        "questions": [
+          {
+            "id": "wiki-otd-0102-1955-mzn3h",
+            "q": "On January 2, in which year did this happen: \"Following the assassination of the Panamanian president José Antonio Remón Cantera, his deputy, José Ramón Guizado, takes …\"?",
+            "a": [
+              "1932",
+              "1955",
+              "1981",
+              "1920"
+            ],
+            "correct": 1,
+            "why": "Following the assassination of the Panamanian president José Antonio Remón Cantera, his deputy, José Ramón Guizado, takes power, but is quickly deposed after his involvement in Cantera's death is discovered. (1955).",
+            "hint": "This real historical event happened on January 2.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "Panama",
+              "url": "https://en.wikipedia.org/wiki/Panama"
+            }
+          },
+          {
+            "id": "ctry-cap-y6f35m",
+            "q": "What is the capital city of France 🇫🇷?",
+            "a": [
+              "Ottawa",
+              "Paris",
+              "Accra",
+              "Nairobi"
+            ],
+            "correct": 1,
+            "why": "Paris is the capital of France (Western Europe).",
+            "hint": "Region: Europe",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "France",
+              "url": "https://en.wikipedia.org/wiki/France"
+            }
+          },
+          {
+            "id": "otdb-1503ide",
+            "q": "In the superhero anime, \"One Punch Man\", what is the main protagonist's Hero name?",
+            "a": [
+              "Mad Boxer",
+              "Caped Baldy",
+              "Justice Puncher",
+              "Strong Fist"
+            ],
+            "correct": 1,
+            "why": "Verified answer: Caped Baldy. Added to your Entertainment: Japanese Anime & Manga learning notes!",
+            "hint": "Category: Entertainment: Japanese Anime & Manga · Difficulty: hard",
+            "subject": "general",
+            "topic": "entertainment-japanese-anime-manga",
+            "difficulty": "hard",
+            "source": {
+              "label": "Open Trivia DB · Entertainment: Japanese Anime & Manga",
+              "title": "Read more about Caped Baldy",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Caped%20Baldy"
+            }
+          },
+          {
+            "id": "wiki-disc-mixed-2pfyy",
+            "q": "Which topic matches this real Wikipedia summary: \"Albert Emanuel Blumberg (August 10, 1906 – October 8, 1997) was an American philosopher and political activist.\"?",
+            "a": [
+              "Annalisa Tardino",
+              "Geographical renaming",
+              "Geography of Asia",
+              "Albert Blumberg"
+            ],
+            "correct": 3,
+            "why": "Albert Emanuel Blumberg (August 10, 1906 – October 8, 1997) was an American philosopher and political activist. He was an official of the Communist Party for several years before joining the Democratic Party as a district leader.",
+            "hint": "Pay attention to the key details in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Albert Blumberg",
+              "url": "https://en.wikipedia.org/wiki/Albert_Blumberg"
+            }
+          },
+          {
+            "id": "wiki-otd-0102-1981-1o7512v",
+            "q": "On January 2, in which year did this happen: \"One of the largest investigations by a British police force ends when serial killer Peter Sutcliffe, the \"Yorkshire Ripper…\"?",
+            "a": [
+              "1921",
+              "1981",
+              "1967",
+              "1975"
+            ],
+            "correct": 1,
+            "why": "One of the largest investigations by a British police force ends when serial killer Peter Sutcliffe, the \"Yorkshire Ripper\", is arrested in Sheffield, South Yorkshire. (1981).",
+            "hint": "This real historical event happened on January 2.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "United Kingdom",
+              "url": "https://en.wikipedia.org/wiki/United_Kingdom"
+            }
+          },
+          {
+            "id": "ctry-cap-cabrx2",
+            "q": "What is the capital city of Mexico 🇲🇽?",
+            "a": [
+              "Dakar",
+              "Mexico City",
+              "Ottawa",
+              "Dodoma"
+            ],
+            "correct": 1,
+            "why": "Mexico City is the capital of Mexico (North America).",
+            "hint": "Region: Americas",
+            "subject": "general",
+            "topic": "geography",
+            "difficulty": "easy",
+            "source": {
+              "label": "World Countries / Wikipedia",
+              "title": "Mexico",
+              "url": "https://en.wikipedia.org/wiki/Mexico"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-1ykh7pq",
+            "q": "Complete this live Wikipedia fact: \"_____ is a species of brownish-black coloured beetle from Chrysochroinae subfamily which is found in central and eastern USA and Canada, where it feeds on\"",
+            "a": [
+              "Annalisa Tardino",
+              "Dicerca obscura",
+              "Albert Blumberg",
+              "Geography of Asia"
+            ],
+            "correct": 1,
+            "why": "Dicerca obscura is a species of brownish-black coloured beetle from Chrysochroinae subfamily which is found in central and eastern USA and Canada, where it feeds on various persimmon species (including Diospyros virginiana) and staghorn sumac.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "Dicerca obscura",
+              "url": "https://en.wikipedia.org/wiki/Dicerca_obscura"
+            }
+          },
+          {
+            "id": "wiki-otd-0102-1777-mckab8",
+            "q": "On January 2, in which year did this happen: \"American Revolutionary War: American forces under the command of General George Washington repulse a British attack led by…\"?",
+            "a": [
+              "1791",
+              "1818",
+              "1777",
+              "1788"
+            ],
+            "correct": 2,
+            "why": "American Revolutionary War: American forces under the command of General George Washington repulse a British attack led by General Charles Cornwallis at the Battle of the Assunpink Creek near Trenton, New Jersey. (1777).",
+            "hint": "This real historical event happened on January 2.",
+            "subject": "general",
+            "topic": "history",
+            "difficulty": "medium",
+            "source": {
+              "label": "Wikipedia · On This Day",
+              "title": "American Revolutionary War",
+              "url": "https://en.wikipedia.org/wiki/American_Revolutionary_War"
+            }
+          },
+          {
+            "id": "wiki-cloze-mixed-1jo4ap3",
+            "q": "Complete this live Wikipedia fact: \"_____ (December 1584 – 17 December 1650) was a notable Royalist and Cavalier, the second son of Robert Seton, 1st Earl of Winton and 6th L\"",
+            "a": [
+              "Annalisa Tardino",
+              "Geography of Asia",
+              "George Seton, 3rd Earl of Winton",
+              "Albert Blumberg"
+            ],
+            "correct": 2,
+            "why": "George Seton, 3rd Earl of Winton (December 1584 – 17 December 1650) was a notable Royalist and Cavalier, the second son of Robert Seton, 1st Earl of Winton and 6th Lord Seton, by his spouse Margaret, daughter of Hugh Montgomerie, 3rd Earl of Eglinton.",
+            "hint": "Look closely at the subject described in the sentence.",
+            "subject": "general",
+            "topic": "world",
+            "difficulty": "easy",
+            "source": {
+              "label": "Wikipedia Live",
+              "title": "George Seton, 3rd Earl of Winton",
+              "url": "https://en.wikipedia.org/wiki/George_Seton,_3rd_Earl_of_Winton"
+            }
+          },
+          {
+            "id": "otdb-1lu9qtf",
+            "q": "In \"One Piece\", which one of the following is NOT an Ancient Weapon?",
+            "a": [
+              "Jupiter",
+              "Poseidon",
+              "Pluton",
+              "Uranus"
+            ],
+            "correct": 0,
+            "why": "Verified answer: Jupiter. Added to your Entertainment: Japanese Anime & Manga learning notes!",
+            "hint": "Category: Entertainment: Japanese Anime & Manga · Difficulty: medium",
+            "subject": "general",
+            "topic": "entertainment-japanese-anime-manga",
+            "difficulty": "medium",
+            "source": {
+              "label": "Open Trivia DB · Entertainment: Japanese Anime & Manga",
+              "title": "Read more about Jupiter",
+              "url": "https://en.wikipedia.org/wiki/Special:Search?search=Jupiter"
+            }
+          }
+        ]
+      },
+      "topics": {
+        "science": {
+          "date": "2027-01-02",
+          "topic": "science",
+          "generatedAt": "2027-01-02T05:52:22.434Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Open Trivia DB",
+            "World & Library Facts"
+          ],
+          "questions": [
+            {
+              "id": "otdb-1kl2efs",
+              "q": "To the nearest whole number, how many radians are in a whole circle?",
+              "a": [
+                "4",
+                "6",
+                "5",
+                "3"
+              ],
+              "correct": 1,
+              "why": "Verified answer: 6. Added to your Science: Mathematics learning notes!",
+              "hint": "Category: Science: Mathematics · Difficulty: medium",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Mathematics",
+                "title": "Read more about 6",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=6"
+              }
+            },
+            {
+              "id": "otdb-1y5wfrw",
+              "q": "What Greek letter is used to signify summation?",
+              "a": [
+                "Sigma",
+                "Alpha",
+                "Omega",
+                "Delta"
+              ],
+              "correct": 0,
+              "why": "Verified answer: Sigma. Added to your Science: Mathematics learning notes!",
+              "hint": "Category: Science: Mathematics · Difficulty: medium",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Mathematics",
+                "title": "Read more about Sigma",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Sigma"
+              }
+            },
+            {
+              "id": "otdb-athb9z",
+              "q": "What is the alphanumeric representation of the imaginary number?",
+              "a": [
+                "n",
+                "x",
+                "e",
+                "i"
+              ],
+              "correct": 3,
+              "why": "Verified answer: i. Added to your Science: Mathematics learning notes!",
+              "hint": "Category: Science: Mathematics · Difficulty: medium",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Trivia DB · Science: Mathematics",
+                "title": "Read more about i",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=i"
+              }
+            },
+            {
+              "id": "otdb-1rld78l",
+              "q": "What is the derivative of Acceleration with respect to time?",
+              "a": [
+                "Slide",
+                "Jerk",
+                "Shift",
+                "Bump"
+              ],
+              "correct": 1,
+              "why": "Verified answer: Jerk. Added to your Science: Mathematics learning notes!",
+              "hint": "Category: Science: Mathematics · Difficulty: hard",
+              "subject": "physics",
+              "topic": "science",
+              "difficulty": "hard",
+              "source": {
+                "label": "Open Trivia DB · Science: Mathematics",
+                "title": "Read more about Jerk",
+                "url": "https://en.wikipedia.org/wiki/Special:Search?search=Jerk"
+              }
+            },
+            {
+              "id": "ctry-cap-193rgu3",
+              "q": "What is the capital city of Japan 🇯🇵?",
+              "a": [
+                "Tokyo",
+                "Nairobi",
+                "New Delhi",
+                "Pretoria"
+              ],
+              "correct": 0,
+              "why": "Tokyo is the capital of Japan (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Japan",
+                "url": "https://en.wikipedia.org/wiki/Japan"
+              }
+            }
+          ]
+        },
+        "history": {
+          "date": "2027-01-02",
+          "topic": "history",
+          "generatedAt": "2027-01-02T05:52:23.875Z",
+          "mode": "live-web",
+          "offlineNotice": "",
+          "sources": [
+            "Wikipedia Live",
+            "Wikipedia On This Day"
+          ],
+          "questions": [
+            {
+              "id": "wiki-otd-0102-2004-h8cawr",
+              "q": "On January 2, in which year did this happen: \"Stardust successfully flies past Comet Wild 2, collecting samples that are returned to Earth.\"?",
+              "a": [
+                "1993",
+                "1975",
+                "2004",
+                "1959"
+              ],
+              "correct": 2,
+              "why": "Stardust successfully flies past Comet Wild 2, collecting samples that are returned to Earth. (2004).",
+              "hint": "This real historical event happened on January 2.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "Stardust (spacecraft)",
+                "url": "https://en.wikipedia.org/wiki/Stardust_(spacecraft)"
+              }
+            },
+            {
+              "id": "wiki-disc-history-1lljxw9",
+              "q": "Which topic matches this real Wikipedia summary: \"Keklikdüzü is a village in the Bitlis District of Bitlis Province in Turkey.\"?",
+              "a": [
+                "History of rail transport in Estonia",
+                "Keklikdüzü, Bitlis",
+                "Owasso Public Schools",
+                "1917 in jazz"
+              ],
+              "correct": 1,
+              "why": "Keklikdüzü is a village in the Bitlis District of Bitlis Province in Turkey. Its population is 202 (2021).",
+              "hint": "Pay attention to the key details in the sentence.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia Live",
+                "title": "Keklikdüzü, Bitlis",
+                "url": "https://en.wikipedia.org/wiki/Keklikd%C3%BCz%C3%BC,_Bitlis"
+              }
+            },
+            {
+              "id": "wiki-br-0102-we4arg",
+              "q": "Born on January 2 — in what year was Rudolf Clausius born? (Rudolf Clausius, Polish-German physicist and mathematician (died 1888))",
+              "a": [
+                "1822",
+                "1837",
+                "1827",
+                "1866"
+              ],
+              "correct": 0,
+              "why": "Rudolf Clausius was born in 1822. Rudolf Clausius, Polish-German physicist and mathematician (died 1888)",
+              "hint": "Featured on Wikipedia Born On This Day (January 2).",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · Born On This Day",
+                "title": "Rudolf Clausius",
+                "url": "https://en.wikipedia.org/wiki/Rudolf_Clausius"
+              }
+            },
+            {
+              "id": "wiki-otd-ent-0102-oufrr6",
+              "q": "On this day in 2022, which historical topic is linked to: \"Massive nationwide protests and unrest break out in Kazakhstan over the sudden increase of liquefied petroleum g…\"?",
+              "a": [
+                "World War II",
+                "Trunajaya rebellion",
+                "2022 Kazakh unrest",
+                "Northwest Indian War"
+              ],
+              "correct": 2,
+              "why": "Massive nationwide protests and unrest break out in Kazakhstan over the sudden increase of liquefied petroleum gas prices, leading to 238 people dead and thousands injured by January 11.",
+              "hint": "Focus on the main person, place, or event described.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "2022 Kazakh unrest",
+                "url": "https://en.wikipedia.org/wiki/2022_Kazakh_unrest"
+              }
+            },
+            {
+              "id": "wiki-otd-0102-1978-187ab77",
+              "q": "On January 2, in which year did this happen: \"On the orders of the President of Pakistan, Muhammad Zia-ul-Haq, paramilitary forces opened fire on peaceful protesting wo…\"?",
+              "a": [
+                "1988",
+                "1976",
+                "1978",
+                "1920"
+              ],
+              "correct": 2,
+              "why": "On the orders of the President of Pakistan, Muhammad Zia-ul-Haq, paramilitary forces opened fire on peaceful protesting workers in Multan, Pakistan; it is known as 1978 massacre at Multan Colony Textile Mills. (1978).",
+              "hint": "This real historical event happened on January 2.",
+              "subject": "general",
+              "topic": "history",
+              "difficulty": "medium",
+              "source": {
+                "label": "Wikipedia · On This Day",
+                "title": "President of Pakistan",
+                "url": "https://en.wikipedia.org/wiki/President_of_Pakistan"
+              }
+            }
+          ]
+        },
+        "geography": {
+          "date": "2027-01-02",
+          "topic": "geography",
+          "generatedAt": "2027-01-02T05:52:23.876Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cap-193rgu3",
+              "q": "What is the capital city of Japan 🇯🇵?",
+              "a": [
+                "Paris",
+                "Abuja",
+                "Tokyo",
+                "Cairo"
+              ],
+              "correct": 2,
+              "why": "Tokyo is the capital of Japan (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Japan",
+                "url": "https://en.wikipedia.org/wiki/Japan"
+              }
+            },
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "The Origin of Species",
+                "Cosmos",
+                "A Brief History of Time",
+                "Sapiens: A Brief History of Humankind"
+              ],
+              "correct": 0,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            },
+            {
+              "id": "ctry-rev-1fxjuh7",
+              "q": "Which country has Dodoma as its capital in Eastern Africa?",
+              "a": [
+                "South Africa",
+                "Nigeria",
+                "Mexico",
+                "Tanzania"
+              ],
+              "correct": 3,
+              "why": "Dodoma is the capital city of Tanzania 🇹🇿.",
+              "hint": "Flag: 🇹🇿",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Tanzania",
+                "url": "https://en.wikipedia.org/wiki/Dodoma"
+              }
+            },
+            {
+              "id": "ctry-cap-2scw6g",
+              "q": "What is the capital city of South Korea 🇰🇷?",
+              "a": [
+                "Dakar",
+                "Cairo",
+                "Seoul",
+                "Mexico City"
+              ],
+              "correct": 2,
+              "why": "Seoul is the capital of South Korea (Eastern Asia).",
+              "hint": "Region: Asia",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "South Korea",
+                "url": "https://en.wikipedia.org/wiki/South_Korea"
+              }
+            },
+            {
+              "id": "ctry-rev-1teusb3",
+              "q": "Which country has Brasília as its capital in South America?",
+              "a": [
+                "Rwanda",
+                "Brazil",
+                "Australia",
+                "Turkey"
+              ],
+              "correct": 1,
+              "why": "Brasília is the capital city of Brazil 🇧🇷.",
+              "hint": "Flag: 🇧🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Brazil",
+                "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia"
+              }
+            }
+          ]
+        },
+        "tech": {
+          "date": "2027-01-02",
+          "topic": "tech",
+          "generatedAt": "2027-01-02T05:52:23.876Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "ctry-cur-xkek61",
+              "q": "What currency is used in Germany 🇩🇪?",
+              "a": [
+                "Euro (€)",
+                "Indian rupee (₹)",
+                "Kenyan shilling (KSh)",
+                "South African rand (R)"
+              ],
+              "correct": 0,
+              "why": "Germany uses the Euro (€), and its capital is Berlin.",
+              "hint": "Located in Europe.",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Germany",
+                "url": "https://en.wikipedia.org/wiki/Germany"
+              }
+            },
+            {
+              "id": "ctry-cap-1kqa232",
+              "q": "What is the capital city of Argentina 🇦🇷?",
+              "a": [
+                "Accra",
+                "Buenos Aires",
+                "Canberra",
+                "Nairobi"
+              ],
+              "correct": 1,
+              "why": "Buenos Aires is the capital of Argentina (South America).",
+              "hint": "Region: Americas",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Argentina",
+                "url": "https://en.wikipedia.org/wiki/Argentina"
+              }
+            },
+            {
+              "id": "bk-t-9j6v0e",
+              "q": "Which of these books was written by Mary Shelley?",
+              "a": [
+                "Frankenstein",
+                "One Hundred Years of Solitude",
+                "Half of a Yellow Sun",
+                "Things Fall Apart"
+              ],
+              "correct": 0,
+              "why": "Mary Shelley authored \"Frankenstein\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/search?q=Mary%20Shelley"
+              }
+            },
+            {
+              "id": "bk-a-a5b377",
+              "q": "Who wrote the book \"Sapiens: A Brief History of Humankind\" (2011)?",
+              "a": [
+                "Yuval Noah Harari",
+                "Gabriel García Márquez",
+                "Stephen Hawking",
+                "Carl Sagan"
+              ],
+              "correct": 0,
+              "why": "\"Sapiens: A Brief History of Humankind\" was written by Yuval Noah Harari (published 2011).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Sapiens: A Brief History of Humankind",
+                "url": "https://openlibrary.org/search?q=Sapiens%3A%20A%20Brief%20History%20of%20Humankind"
+              }
+            },
+            {
+              "id": "bk-a-gi8639",
+              "q": "Who wrote the book \"Cosmos\" (1980)?",
+              "a": [
+                "Carl Sagan",
+                "Chimamanda Ngozi Adichie",
+                "Yuval Noah Harari",
+                "George Orwell"
+              ],
+              "correct": 0,
+              "why": "\"Cosmos\" was written by Carl Sagan (published 1980).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Cosmos",
+                "url": "https://openlibrary.org/search?q=Cosmos"
+              }
+            }
+          ]
+        },
+        "nature": {
+          "date": "2027-01-02",
+          "topic": "nature",
+          "generatedAt": "2027-01-02T05:52:23.876Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-t-19uhrtc",
+              "q": "Which of these books was written by Charles Darwin?",
+              "a": [
+                "The Origin of Species",
+                "One Hundred Years of Solitude",
+                "The Alchemist",
+                "1984"
+              ],
+              "correct": 0,
+              "why": "Charles Darwin authored \"The Origin of Species\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Origin of Species",
+                "url": "https://openlibrary.org/search?q=Charles%20Darwin"
+              }
+            },
+            {
+              "id": "ctry-rev-jexcrb",
+              "q": "Which country has Ankara as its capital in Western Asia?",
+              "a": [
+                "Turkey",
+                "South Korea",
+                "Tanzania",
+                "Germany"
+              ],
+              "correct": 0,
+              "why": "Ankara is the capital city of Turkey 🇹🇷.",
+              "hint": "Flag: 🇹🇷",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Turkey",
+                "url": "https://en.wikipedia.org/wiki/Ankara"
+              }
+            },
+            {
+              "id": "bk-a-bxwr1o",
+              "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+              "a": [
+                "Mary Shelley",
+                "Chimamanda Ngozi Adichie",
+                "Charles Darwin",
+                "Stephen Hawking"
+              ],
+              "correct": 1,
+              "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+              }
+            },
+            {
+              "id": "ctry-cap-9y7am8",
+              "q": "What is the capital city of New Zealand 🇳🇿?",
+              "a": [
+                "Cairo",
+                "Wellington",
+                "Ottawa",
+                "Buenos Aires"
+              ],
+              "correct": 1,
+              "why": "Wellington is the capital of New Zealand (Australia and New Zealand).",
+              "hint": "Region: Oceania",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "New Zealand",
+                "url": "https://en.wikipedia.org/wiki/New_Zealand"
+              }
+            },
+            {
+              "id": "ctry-rev-1g88zxt",
+              "q": "Which country has Rabat as its capital in Northern Africa?",
+              "a": [
+                "South Africa",
+                "Morocco",
+                "Tanzania",
+                "Ethiopia"
+              ],
+              "correct": 1,
+              "why": "Rabat is the capital city of Morocco 🇲🇦.",
+              "hint": "Flag: 🇲🇦",
+              "subject": "general",
+              "topic": "geography",
+              "difficulty": "medium",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Morocco",
+                "url": "https://en.wikipedia.org/wiki/Rabat"
+              }
+            }
+          ]
+        },
+        "africa": {
+          "date": "2027-01-02",
+          "topic": "africa",
+          "generatedAt": "2027-01-02T05:52:23.877Z",
+          "mode": "offline-procedural",
+          "offlineNotice": "Could not reach live web feeds right now (you may be offline). Reconnect to get brand-new articles and trivia every round.",
+          "sources": [
+            "Offline World & Library Reference"
+          ],
+          "questions": [
+            {
+              "id": "bk-a-bxwr1o",
+              "q": "Who wrote the book \"Half of a Yellow Sun\" (2006)?",
+              "a": [
+                "Mary Shelley",
+                "Stephen Hawking",
+                "Chimamanda Ngozi Adichie",
+                "Paulo Coelho"
+              ],
+              "correct": 2,
+              "why": "\"Half of a Yellow Sun\" was written by Chimamanda Ngozi Adichie (published 2006).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "Half of a Yellow Sun",
+                "url": "https://openlibrary.org/search?q=Half%20of%20a%20Yellow%20Sun"
+              }
+            },
+            {
+              "id": "ctry-cap-1if1pgq",
+              "q": "What is the capital city of Rwanda 🇷🇼?",
+              "a": [
+                "Kigali",
+                "Abuja",
+                "Dodoma",
+                "Nairobi"
+              ],
+              "correct": 0,
+              "why": "Kigali is the capital of Rwanda (Eastern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "Rwanda",
+                "url": "https://en.wikipedia.org/wiki/Rwanda"
+              }
+            },
+            {
+              "id": "bk-t-grx32h",
+              "q": "Which of these books was written by Gabriel García Márquez?",
+              "a": [
+                "Frankenstein",
+                "A Brief History of Time",
+                "One Hundred Years of Solitude",
+                "The Alchemist"
+              ],
+              "correct": 2,
+              "why": "Gabriel García Márquez authored \"One Hundred Years of Solitude\".",
+              "hint": "Look for the title matching this author’s era and subject.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "One Hundred Years of Solitude",
+                "url": "https://openlibrary.org/search?q=Gabriel%20Garc%C3%ADa%20M%C3%A1rquez"
+              }
+            },
+            {
+              "id": "bk-a-oau4fw",
+              "q": "Who wrote the book \"The Alchemist\" (1988)?",
+              "a": [
+                "Chimamanda Ngozi Adichie",
+                "George Orwell",
+                "Paulo Coelho",
+                "Yuval Noah Harari"
+              ],
+              "correct": 2,
+              "why": "\"The Alchemist\" was written by Paulo Coelho (published 1988).",
+              "hint": "Explore more titles by this author on Open Library.",
+              "subject": "general",
+              "topic": "culture",
+              "difficulty": "medium",
+              "source": {
+                "label": "Open Library",
+                "title": "The Alchemist",
+                "url": "https://openlibrary.org/search?q=The%20Alchemist"
+              }
+            },
+            {
+              "id": "ctry-cap-1ckcs88",
+              "q": "What is the capital city of South Africa 🇿🇦?",
+              "a": [
+                "Pretoria",
+                "Dakar",
+                "Nairobi",
+                "Addis Ababa"
+              ],
+              "correct": 0,
+              "why": "Pretoria is the capital of South Africa (Southern Africa).",
+              "hint": "Region: Africa",
+              "subject": "general",
+              "topic": "africa",
+              "difficulty": "easy",
+              "source": {
+                "label": "World Countries / Wikipedia",
+                "title": "South Africa",
+                "url": "https://en.wikipedia.org/wiki/South_Africa"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "schemaVersion": 1,
       "date": "2027-01-01",
